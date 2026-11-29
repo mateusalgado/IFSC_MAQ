@@ -5,7 +5,7 @@
 //
 // Uso:  openscad -D "part=\"segmento\"" -o stl/segmento.stl elevador.scad
 // Pecas: base, segmento, emenda, cabeca, cabine, porta, grampo, tambor, gabarito,
-//        ihm_caixa, ihm_tampa, anel_parada, montagem, colisao
+//        ihm_caixa, ihm_tampa, anel_parada, montagem, colisao, manual (com passo)
 //
 // Unidades em mm. X = largura, Y = frente(-)/fundo(+), Z = altura.
 // A face da frente da coluna fica em y = 0.
@@ -455,7 +455,112 @@ module colisao() {
     }
 }
 
-if (part == "colisao") colisao();
+// ============================================================
+// Manual de montagem: part = "manual" com passo = 1..12 desenha cada etapa.
+// Peca nova em laranja, afastada do encaixe; o que ja foi montado em cinza;
+// parafusos do passo em dourado. Os passos 5, 7 e 10 sao vistas de detalhe.
+// ============================================================
+
+passo = 0;
+
+module etapa(s, ex = [0, 0, 0], cor = "darkorange") {
+    if (passo > s) color("gainsboro") children();
+    else if (passo == s) color(cor) translate(ex) children();
+}
+
+// Parafuso desenhado ao longo de +z: cabeca em z = 0, corpo entrando na peca.
+module parafuso(l) {
+    color("gold") { cylinder(d = 5.5, h = 3); translate([0, 0, 3]) cylinder(d = 3, h = l); }
+}
+
+module motor_mono() {
+    translate([xs - tt_front, motor_y, motor_zc - tt_w/2]) cube([tt_gear_len, tt_t, tt_w]);
+    translate([xs - tt_front + tt_gear_len, motor_y + tt_t/2, motor_zc])
+        rotate([0, 90, 0]) cylinder(d = 20, h = tt_len - tt_gear_len);
+}
+
+module servo_mono() {
+    translate([servo_x0, servo_yc - servo_w/2 + 0.2, cab_h - 15.9]) cube([servo_l - 0.4, servo_w - 0.4, 22.7]);
+    translate([servo_x0 - 4.5, servo_yc - servo_w/2 + 0.2, cab_h]) cube([servo_l + 9, servo_w - 0.4, 2.5]);
+    translate([porta_px, servo_yc, cab_h + 6.8]) cylinder(d = 11.5, h = 4);
+}
+
+module porta_girada(aberta) {
+    translate([porta_px, servo_yc, 0]) rotate([0, 0, aberta ? 90 : 0]) translate([-porta_px, -servo_yc, 0]) porta();
+}
+
+module cabine_conj() { cabine(); servo_mono(); porta_girada(false); }
+
+module sensor_mono(z_centro, lado) {
+    translate([0, 0, z_centro]) scale([lado, 1, lado]) translate([0, 0, -tab_h/2]) {
+        grampo();
+        translate([col_w/2 - 10.6, cab_y + cam_y - 3.2, tab_h/2 - 10]) cube([10.6, 6.4, 20]);
+        translate([col_w/2 - 15.5, cab_y + cam_y - 1.5, tab_h/2 + 4]) rotate([-90, 0, 0]) cylinder(d = 4.5, h = 3);
+    }
+}
+
+sensores = [[z_andar(0) + cam_z, 1], [z_andar(1) + cam_z, 1], [z_andar(2) + cam_z, 1],
+            [z_andar(0) + cam_z - cam_len/2 - cam_h - limit_gap, -1],
+            [z_andar(2) + cam_z + cam_len/2 + cam_h + limit_gap, -1]];
+
+module cabeca_conj() {
+    cabeca(); motor_mono();
+    translate([xs, motor_y - 0.5, motor_zc]) rotate([90, 0, 0]) tambor();
+}
+
+module manual() {
+    if (passo == 5) {
+        // detalhe: servo e porta na cabine, fora da torre
+        color("deepskyblue") cabine();
+        color("darkorange") translate([0, 0, 45]) servo_mono();
+        color("khaki") translate([0, 0, 120]) porta_girada(false);
+        for (s = [-1, 1]) translate([servo_x0 + servo_l/2 + s*servo_tab_sp/2, servo_yc, cab_h + 50]) mirror([0, 0, 1]) parafuso(8);
+    } else if (passo == 7) {
+        // detalhe: motor e tambor na cabeca, vista por baixo
+        color("gainsboro") cabeca();
+        color("darkorange") translate([0, -30, 0]) {
+            motor_mono();
+            for (s = [-1, 1]) translate([xs + tt_hole_dx, motor_y - 8, motor_zc + s*tt_hole_sp/2]) rotate([-90, 0, 0]) parafuso(tt_t + 8);
+        }
+        color("orangered") translate([xs, motor_y - 70, motor_zc]) rotate([90, 0, 0]) tambor();
+    } else {
+        zc = passo >= 10 ? z_andar(1) : z_batente;
+        // 1: base da torre e caixa da IHM
+        etapa(1) base();
+        etapa(1, [-50, 0, 0]) {
+            translate([ihm_cx, ihm_cy, 0]) ihm_caixa();
+            if (passo == 1) for (y = junta_y) translate([-95, y, junta_z]) rotate([0, 90, 0]) parafuso(10);
+        }
+        // 2: segmento de baixo
+        etapa(2, [0, 0, 70]) segmento_montado(col_z0);
+        if (passo == 2) for (sx = [-1, 1]) translate([sx*lock_x, 25, plate_t + lock_z]) rotate([90, 0, 0]) parafuso(8);
+        // 3: segmento de cima e emenda
+        etapa(3, [0, 0, 70]) segmento_montado(col_z0 + seg_len);
+        etapa(3, [0, 40, 0]) {
+            translate([0, col_t, col_z0 + seg_len + 40]) rotate([-90, 0, 0]) emenda();
+            if (passo == 3) for (sx = [-1, 1], dz = [-lock_z, lock_z])
+                translate([sx*lock_x, 16, col_z0 + seg_len + dz]) rotate([90, 0, 0]) parafuso(12);
+        }
+        // 4: grampos com as microchaves
+        for (s = sensores) etapa(passo == 10 ? 99 : 4, [s[1]*25, 0, 0]) sensor_mono(s[0], s[1]);
+        if (passo == 10) for (s = sensores) color("darkorange") sensor_mono(s[0], s[1]);
+        // 6: cabine nos trilhos
+        if (passo >= 6) etapa(6, [0, 0, 120]) translate([0, cab_y, zc]) cabine_conj();
+        // 8: cabeca com motor e tambor no topo
+        etapa(8, [0, 0, 60]) {
+            translate([0, 0, col_top]) cabeca_conj();
+            if (passo == 8) for (sx = [-1, 1]) translate([sx*lock_x, 25, col_top - lock_z]) rotate([90, 0, 0]) parafuso(8);
+        }
+        // 9: linha do tambor ate a alca
+        if (passo >= 9) etapa(9, cor = "red") translate([0, string_y, zc + handle_top])
+            cylinder(d = passo == 9 ? 3 : 1, h = col_top + motor_zc - zc - handle_top);
+        // 11: tampa da IHM com o painel
+        if (passo >= 11) etapa(11, [0, 0, 60]) translate([ihm_cx, ihm_cy, ihm_box_h]) ihm_tampa();
+    }
+}
+
+if (part == "manual") manual();
+else if (part == "colisao") colisao();
 else if (part == "ihm_caixa") ihm_caixa();
 else if (part == "ihm_tampa") rotate([180, 0, 0]) ihm_tampa();
 else if (part == "anel_parada") anel_parada();

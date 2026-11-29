@@ -10,7 +10,7 @@ Mini elevador didático de três andares, desenvolvido por Mateus Salgado Barboz
 - [Firmware de bancada pronto para gravar](elevador/firmware/kit-bancada/README.md).
 - [Documentação com análise, projeto, implementação e testes](elevador/README.md).
 - [Ficha de levantamento da mecânica e das peças](elevador/docs/FICHA_LEVANTAMENTO_ETAPA_2.md).
-- [Peças para impressão 3D](elevador/impressao3d/README.md): torre, cabine, porta, sensores e IHM, tudo impresso, numa base única. Versões anteriores ficam em [arquivo/versoes](elevador/arquivo/versoes/README.md).
+- [Peças para impressão 3D](elevador/impressao3d/README.md): torre, cabine, porta, sensores e IHM, tudo impresso, numa base única. [Manual de montagem](elevador/impressao3d/MANUAL_MONTAGEM.md). Versões anteriores ficam em [arquivo/versoes](elevador/arquivo/versoes/README.md).
 - [Revisão do projeto e próximos passos](elevador/docs/REVISAO_PROJETO_2026-11-25.md).
 
 A primeira montagem funciona com contatos manuais para representar os andares. O perfil de bancada mantém a ponte desabilitada. O acionamento da cabine depende das medidas, da retenção e da seleção de motor, driver e fonte.

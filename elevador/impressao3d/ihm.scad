@@ -19,7 +19,7 @@ eps = 0.01;
 // ---------- Caixa ----------
 box_x   = ihm_box_x;
 box_y   = ihm_box_y;
-box_h   = 50;           // altura da caixa sem a tampa
+box_h   = ihm_box_h;    // altura da caixa sem a tampa
 wall    = 2.5;
 floor_t = 2.5;
 box_r   = 6;

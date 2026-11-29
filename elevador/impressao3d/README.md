@@ -60,15 +60,16 @@ Se algo não servir, ajuste os parâmetros no começo dos arquivos e gere de nov
 
 **Fixação e transmissão:**
 
-- Parafusos M3: 2 × 25 (motor), 3 × 10 (junção base–IHM), 8 × 8 (coluna na base, na emenda e na cabeça), 5 × 8 (grampos) e 4 × 10 (tampa da IHM). Abrem rosca no plástico, sem porca.
+- Parafusos M3: 2 × 25 (motor), 3 × 10 (junção base–IHM), 8 × 8 (coluna na base, na emenda e na cabeça), 5 × 8 (grampos), 4 × 10 (tampa da IHM) e 8 × 6 (LCD e joystick). Abrem rosca no plástico, sem porca.
 - Parafusos M2 × 12 com porca: 10 (microchaves).
-- Parafusos M2,5 × 6: 8 (LCD e joystick).
 - 1 parafuso pequeno para a ponta do eixo do motor.
 - Cerca de 1 m de linha de pesca trançada de 0,3 a 0,5 mm.
 
 **Componentes que encaixam nas peças:** motor TT, servo SG90, 5 microchaves KW12 com rolete, LCD 1602 com backpack I²C, joystick KY-023, 3 botões de pulso de 12 mm, emergência cogumelo de 22 mm com trava, LED de 5 mm, protoboards de 400 e de 170 pontos e 2 jaques P4 de painel. A lista completa de eletrônica está no [hardware](../docs/HARDWARE.md).
 
 ## Montagem
+
+O passo a passo completo, com uma figura por etapa, parafusos de cada passo, ajuste das microchaves e problemas comuns, está no **[manual de montagem](MANUAL_MONTAGEM.md)**. Resumo:
 
 1. Aparafuse a caixa da IHM na flange da base da torre com três M3 × 10, por dentro da caixa. Confira que as duas peças ficam apoiadas por igual na mesa.
 2. Encaixe um segmento na base e trave com dois M3 pelas costas.

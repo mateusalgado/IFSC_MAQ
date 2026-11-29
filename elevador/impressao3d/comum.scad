@@ -7,6 +7,7 @@ base_y0 = -110;          // frente da base
 base_y1 = 60;            // fundo da base
 
 ihm_box_x = 200;                          // largura do modulo da IHM
+ihm_box_h = 50;                           // altura da caixa da IHM sem a tampa
 ihm_box_y = base_y1 - base_y0;            // mesma profundidade da base
 ihm_cx    = -base_x/2 - ihm_box_x/2;      // IHM encostada a esquerda da torre
 ihm_cy    = (base_y0 + base_y1)/2;

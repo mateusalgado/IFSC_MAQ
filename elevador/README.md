@@ -27,7 +27,7 @@ make sanitize
 No PowerShell:
 
 ```powershell
-wsl -d Ubuntu -- make -C /mnt/c/Users/mateu/OneDrive/Documentos/MAQ/elevador test
+wsl -d Ubuntu -- make -C /mnt/c/Users/mateu/IFSC/MAQ/elevador test
 ```
 
 Os testes não dependem de HAL, placa, internet ou FreeRTOS. Simulam sensores,
@@ -43,7 +43,7 @@ indefinido. Não usar `-DNDEBUG`, pois os testes empregam `assert`.
 - [Montagem, calibração e roteiro de bancada](docs/BANCADA.md).
 - [Evidências e limites da validação](docs/VALIDACAO.md).
 - [Validação da porta com servomotor, 18/11/2026](docs/VALIDACAO_PORTA_2026-11-18.md).
-- [Peças para impressão 3D: torre, cabine e IHM numa base única](impressao3d/README.md).
+- [Peças para impressão 3D: torre, cabine e IHM numa base única](impressao3d/README.md) e [manual de montagem](impressao3d/MANUAL_MONTAGEM.md).
 - [Versões anteriores de 3D e hardware](arquivo/versoes/README.md).
 - [Revisão do projeto e próximos passos, 25/11/2026](docs/REVISAO_PROJETO_2026-11-25.md).
 - [Validação da IHM, 25/11/2026](docs/VALIDACAO_IHM_2026-11-25.md).
