@@ -13,7 +13,7 @@ Modelo completo do mini elevador, com a estrutura toda impressa: torre, cabine, 
 - **Acionamento.** O motor TT fica deitado sob o teto da cabeça. O tambor de 20 mm no eixo enrola a linha, que desce até a alça da cabine.
 - **Cabine.** Corre nos trilhos por quatro sapatas, na frente da coluna. Tem um ressalto em cada lateral para acionar as microchaves.
 - **Porta.** Um servo SG90 encaixa por cima na lateral direita da cabine e gira a porta 90°. [Fechada](img/porta_fechada.png) · [aberta](img/porta_aberta.png)
-- **Sensores.** Cinco grampos deslizam nas bordas da coluna, cada um com uma microchave: três de andar à direita e dois fins de curso à esquerda.
+- **Sensores.** Cinco grampos deslizam nas bordas da coluna, cada um com uma microchave KW12: três de andar à direita e dois fins de curso à esquerda. Os terminais da chave ficam voltados para fora da coluna, num vão livre de 12 mm. [Grampo com a chave, visto de cima](img/grampo_chave.png)
 - **IHM.** Na tampa: LCD 1602, joystick, botões de andar T, 1 e 2 em coluna, emergência de 22 mm sobre anel amarelo e LED de falha. Dentro: protoboards da placa STM32 e da ponte H, USB na parede esquerda e dois jaques P4 atrás. Os cabos da torre entram pela passagem na junção, sem ficar soltos por fora.
 - **Percurso.** 110 mm entre andares, 220 mm no total.
 
@@ -30,7 +30,7 @@ Imprima nesta ordem. Todas cabem numa mesa de 220 × 220 mm e foram desenhadas p
 | 5 | [cabeca.stl](stl/cabeca.stl) | 1 | 116 × 80 × 30 | 124 g | Teto na mesa (o STL já vem virado) |
 | 6 | [cabine.stl](stl/cabine.stl) | 1 | 103 × 64 × 83 | 57 g | Piso na mesa |
 | 7 | [porta.stl](stl/porta.stl) | 1 | 81 × 70 × 19 | 13 g | Como está |
-| 8 | [grampo.stl](stl/grampo.stl) | 5 | 16 × 40 × 26 | 4 g cada | Como está |
+| 8 | [grampo.stl](stl/grampo.stl) | 5 | 27 × 30 × 26 | 5 g cada | Como está |
 | 9 | [tambor.stl](stl/tambor.stl) | 1 | Ø28 × 14 | 7 g | Flange reta na mesa |
 | 10 | [ihm_caixa.stl](stl/ihm_caixa.stl) | 1 | 200 × 170 × 50 | 223 g | Fundo na mesa |
 | 11 | [ihm_tampa.stl](stl/ihm_tampa.stl) | 1 | 200 × 170 × 11 | 116 g | Face de cima na mesa (o STL já vem virado) |
@@ -100,4 +100,8 @@ O passo a passo completo, com uma figura por etapa, parafusos de cada passo, aju
 
 Em 26/11/2026 o resultado só teve contatos de volume zero: a cabine apoiada no batente da base. Repita depois de mudar qualquer parâmetro.
 
-Versões anteriores, como a torre com varões de aço e a IHM separada, estão em [arquivo/versoes](../arquivo/versoes/README.md).
+## Revisões
+
+- **01/12/2026 · grampo das microchaves.** Na primeira impressão, os terminais da KW12 batiam na haste do grampo e impediam alinhar a chave para pôr os parafusos. A haste foi afastada e agora deixa 12 mm livres na frente dos terminais (parâmetro `term_folga`). Só o `grampo.stl` mudou: reimprima os cinco.
+
+Versões anteriores, como a torre com varões de aço, a IHM separada e o grampo antigo, estão em [arquivo/versoes](../arquivo/versoes/README.md).

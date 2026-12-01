@@ -76,6 +76,7 @@ porta_aberta = true;     // posicao da porta na vista de montagem
 // ---------- Microchave (nominal tipo KW12, conferir) ----------
 sw_hole_sp = 9.5;
 clip_h = 12;  tab_h = 26;
+term_folga = 12;        // vao livre na frente dos terminais da KW12 (terminais + solda + fio)
 
 // ---------- Cotas derivadas ----------
 xs        = -(drum_r + string_d/2);
@@ -302,6 +303,9 @@ module cabine() {
 
 // Grampo que prende na borda da coluna e leva uma microchave.
 // Modelado para a borda direita (x = +col_w/2); de cabeca para baixo serve a esquerda.
+// Os terminais da KW12 saem na face oposta a alavanca, voltada para fora da
+// coluna (+x). A haste que liga a aba as garras fica term_folga alem dessa face,
+// para que os terminais nao batam nela ao posicionar a chave e soldar os fios.
 module grampo() {
     e = col_w/2;
     difference() {
@@ -310,10 +314,11 @@ module grampo() {
                 translate([e - 7, col_t + 0.2]) square([11, 3.3]);          // garra de tras
                 translate([e + 0.3, -3]) square([3.7, col_t + 6.5]);        // alma
                 translate([e - 7, -3]) square([11, 2.8]);                   // garra da frente
-                translate([e + 1, cab_y + cam_y - 6.4]) square([3, -(cab_y + cam_y - 6.4) - 3 + eps]);
+                translate([e + 0.3, -3]) square([term_folga + 3 - 0.3, 2.8]);   // ponte ate a haste
+                translate([e + term_folga, cab_y + cam_y + 3.3]) square([3, -(cab_y + cam_y + 3.3) - 0.2]);
             }
-            // aba da microchave
-            translate([e - 12, cab_y + cam_y + 3.3, 0]) cube([16, 3, tab_h]);
+            // aba da microchave, estendida ate a haste
+            translate([e - 12, cab_y + cam_y + 3.3, 0]) cube([12 + term_folga + 3, 3, tab_h]);
         }
         translate([e - 3.5, col_t, clip_h/2]) rotate([-90, 0, 0]) cylinder(d = lock_d, h = 6);
         // rasgos para M2 com porca: ajuste fino da distancia ao ressalto
@@ -321,6 +326,21 @@ module grampo() {
             translate([xx, cab_y + cam_y + 2, tab_h/2 + s*sw_hole_sp/2])
                 rotate([-90, 0, 0]) cylinder(d = 2.3, h = 6);
     }
+}
+
+// Visualizacao: grampo com a KW12 (corpo, alavanca com rolete e 3 terminais).
+module grampo_chave() {
+    e = col_w/2;
+    yc = cab_y + cam_y;
+    color("orangered") grampo();
+    color("dimgray") translate([e - 10.6, yc - 3.2, tab_h/2 - 10]) cube([10.6, 6.4, 20]);
+    color("silver") {
+        translate([e - 15.5, yc - 1.5, tab_h/2 + 4]) rotate([-90, 0, 0]) cylinder(d = 4.5, h = 3);
+        translate([e - 13, yc - 1.2, tab_h/2 - 9]) rotate([0, -8, 0]) cube([0.6, 2.4, 15]);
+    }
+    color("gold") for (dz = [-7, 0, 7]) translate([e, yc - 1.6, tab_h/2 + dz - 1.6]) cube([4.2, 0.6, 3.2]);
+    // coluna (referencia)
+    color("lightsteelblue") translate([e - 20, 0, -5]) cube([20, col_t, tab_h + 10]);
 }
 
 module furo_eixo_tt(h) {
@@ -561,6 +581,7 @@ module manual() {
 
 if (part == "manual") manual();
 else if (part == "colisao") colisao();
+else if (part == "grampo_chave") grampo_chave();
 else if (part == "ihm_caixa") ihm_caixa();
 else if (part == "ihm_tampa") rotate([180, 0, 0]) ihm_tampa();
 else if (part == "anel_parada") anel_parada();

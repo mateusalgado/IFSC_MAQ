@@ -11,6 +11,8 @@ As pastas guardam os modelos `.scad`, os scripts `gerar.ps1`, as imagens e os do
 | [v3](v3_2026-11-25_botoeiras-nos-andares/) | 25/11/2026 | Botoeira de chamada presa em cada andar (quarto varão na torre de varões) e primeira caixa de eletrônica, sem botões de andar. | **Não adotada.** A equipe preferiu os botões de andar na IHM, não nos andares. |
 | [v4](v4_2026-11-25_ihm-separada/) | 25/11/2026 | Torres da v2 com verificação de colisão e IHM numa caixa separada, com calços de inclinação. | A equipe quis a IHM na mesma base da torre e nenhum material estrutural além do impresso. |
 
-**Versão atual (v5, 26/11/2026):** [impressao3d](../../impressao3d/README.md). Torre toda impressa e IHM aparafusada na base da torre, formando uma base única; sem varões nem tábua.
+| [v5](v5_2026-11-26_base-unica/) | 26/11/2026 | Torre toda impressa e IHM aparafusada na base da torre, numa base única. Manual de montagem. | Na impressão, os terminais da KW12 batiam na haste do grampo das microchaves. |
+
+**Versão atual (v6, 01/12/2026):** [impressao3d](../../impressao3d/README.md). Igual à v5, com o grampo das microchaves refeito: 12 mm livres na frente dos terminais.
 
 O firmware não é arquivado aqui: o histórico do Git guarda cada versão, e o HEX publicado sempre corresponde à versão atual.

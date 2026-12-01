@@ -56,7 +56,9 @@ Também: cerca de 1 m de linha de pesca trançada de 0,3 a 0,5 mm e, se quiser, 
 
 ![Passo 4](img/manual/passo_04.png)
 
-1. Prenda uma microchave em cada grampo com dois **M2 × 12** e porca, pelos rasgos da aba, com o rolete virado para a cabine. Deixe os parafusos só encostados: a posição se ajusta no passo 10.
+1. Prenda uma microchave em cada grampo com dois **M2 × 12** e porca, pelos rasgos da aba, com o rolete virado para a cabine e os **terminais virados para fora**, no vão livre entre a chave e a haste do grampo. Solde os fios antes, se preferir: o vão tem espaço para a solda. Deixe os parafusos só encostados: a posição se ajusta no passo 10.
+
+   ![Grampo com a KW12 visto de cima: terminais (dourado) no vão livre](img/grampo_chave.png)
 2. Encaixe três grampos na borda **direita** da coluna, um perto de cada andar. São as chaves dos andares.
 3. Encaixe dois grampos de cabeça para baixo na borda **esquerda**: um abaixo do térreo e outro acima do 2º andar. São os fins de curso.
 4. Coloque um **M3 × 8** na garra de trás de cada grampo, sem apertar. Ele aperta a coluna e trava o grampo na altura.
