@@ -11,6 +11,7 @@ typedef struct {
     ElFault fault;
     ElNotice notice;
     int last_floor, current_floor, destination, selection;
+    int speed; /* travel speed level 0 slow, 1 medium, 2 fast */
     bool referenced;
     bool door_open; /* servo command; no position feedback */
     uint32_t state_ms, last_ms, floor_ms, notice_ms, door_ms, revision;
@@ -18,6 +19,8 @@ typedef struct {
 } Elevator;
 void elevator_init(Elevator *e, uint32_t now);
 void elevator_step(Elevator *e, const Sensors *s, InputEvent event, uint32_t now);
+uint16_t elevator_speed_pwm(int speed);
+const char *elevator_speed_name(int speed);
 const char *elevator_state_name(ElState state);
 const char *elevator_fault_name(ElFault fault);
 #endif

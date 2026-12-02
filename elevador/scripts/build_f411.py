@@ -31,7 +31,9 @@ if args.profile == 'kit-operacao':
     if record.get('perfil_verificado') != 'F411CEU6-25MHz-TB6612FNG-20kHz':
         parser.error('this driver requires the verified F411/TB6612 bench profile')
     for key, macro, maximum in [('referencia_pct', 'EL_PWM_HOME', 100),
+                                ('baixa_pct', 'EL_PWM_SLOW', 100),
                                 ('viagem_pct', 'EL_PWM_TRAVEL', 100),
+                                ('alta_pct', 'EL_PWM_FAST', 100),
                                 ('teto_pct', 'EL_PWM_MAX', 100),
                                 ('rampa_pct_s', 'EL_RAMP_PER_SECOND', 100),
                                 ('reversao_ms', 'EL_REVERSE_MS', 60000)]:
@@ -39,8 +41,10 @@ if args.profile == 'kit-operacao':
         if type(value) is not int or not 1 <= value <= maximum:
             parser.error(f'{key} must be an integer between 1 and {maximum}')
         power_flags.append(f'-D{macro}={value if key == "reversao_ms" else value * 10}u')
-    if max(record['referencia_pct'], record['viagem_pct']) > record['teto_pct']:
+    if max(record['referencia_pct'], record['alta_pct']) > record['teto_pct']:
         parser.error('reference and travel PWM exceed the hardware ceiling')
+    if not record['baixa_pct'] <= record['viagem_pct'] <= record['alta_pct']:
+        parser.error('speed levels must satisfy baixa_pct <= viagem_pct <= alta_pct')
     power_flags.append('-DKIT_POWER_COMMISSIONED')
 elif args.hardware:
     parser.error('--hardware applies only to kit-operacao')

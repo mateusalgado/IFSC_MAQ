@@ -29,6 +29,7 @@ static void fail(Elevator *e, ElFault f, uint32_t now) {
 void elevator_init(Elevator *e, uint32_t now) {
     memset(e, 0, sizeof *e);
     e->last_floor = e->current_floor = e->destination = -1;
+    e->speed = 1;
     e->last_ms = e->state_ms = e->door_ms = now;
     motor_init(&e->motor, now);
 }
@@ -62,6 +63,8 @@ static void idle(Elevator *e, InputEvent event, uint32_t now) {
     door(e, true, now);
     if (event == EV_UP && e->selection < 2) { ++e->selection; ++e->revision; }
     if (event == EV_DOWN && e->selection > 0) { --e->selection; ++e->revision; }
+    if (event == EV_RIGHT && e->speed < 2) { ++e->speed; ++e->revision; }
+    if (event == EV_LEFT && e->speed > 0) { --e->speed; ++e->revision; }
     if (event >= EV_CALL0 && event <= EV_CALL2) {
         /* An HMI floor button is a selected and confirmed request for that floor. */
         e->selection = (int)(event - EV_CALL0); ++e->revision;
@@ -100,7 +103,7 @@ static void moving(Elevator *e, InputEvent event, uint32_t now) {
     if (e->current_floor >= 0 && (uint32_t)(now - e->floor_ms) >= EL_DEPART_TIMEOUT_MS) {
         fail(e, FAULT_SENSOR, now); return;
     }
-    motor_step(&e->motor, now, direction, EL_PWM_TRAVEL);
+    motor_step(&e->motor, now, direction, elevator_speed_pwm(e->speed));
 }
 static void arrival(Elevator *e, InputEvent event, uint32_t now) {
     if (event != EV_NONE) notice(e, NOTICE_BUSY, now);
@@ -138,6 +141,12 @@ void elevator_step(Elevator *e, const Sensors *s, InputEvent event, uint32_t now
     if (!s->ready) { motor_stop(&e->motor, now, MOTOR_NORMAL); return; }
     if ((unsigned)e->state >= EL_STATE_COUNT) { fail(e, FAULT_SENSOR, now); return; }
     handlers[e->state](e, event, now);
+}
+uint16_t elevator_speed_pwm(int speed) {
+    return speed <= 0 ? EL_PWM_SLOW : speed == 1 ? EL_PWM_TRAVEL : EL_PWM_FAST;
+}
+const char *elevator_speed_name(int speed) {
+    return speed <= 0 ? "baixa" : speed == 1 ? "media" : "alta";
 }
 const char *elevator_state_name(ElState s) {
     static const char *const names[] = {"INICIO", "REFERENCIA", "PARADO", "FECHANDO", "SUBIDA", "DESCIDA", "CHEGADA", "FALHA"};

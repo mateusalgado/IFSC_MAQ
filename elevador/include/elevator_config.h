@@ -15,11 +15,13 @@
 #ifndef KIT_POWER_COMMISSIONED
 #define EL_PWM_MAX 300u /* permille, command only; NOT measured speed */
 #define EL_PWM_HOME 150u
-#define EL_PWM_TRAVEL 250u
+#define EL_PWM_SLOW 200u   /* speed level 0 */
+#define EL_PWM_TRAVEL 250u /* speed level 1, the default */
+#define EL_PWM_FAST 300u   /* speed level 2 */
 #define EL_RAMP_PER_SECOND 200u
 #define EL_REVERSE_MS 300u
 #else
-#if !defined(EL_PWM_MAX) || !defined(EL_PWM_HOME) || !defined(EL_PWM_TRAVEL) || !defined(EL_RAMP_PER_SECOND) || !defined(EL_REVERSE_MS)
+#if !defined(EL_PWM_MAX) || !defined(EL_PWM_HOME) || !defined(EL_PWM_TRAVEL) || !defined(EL_PWM_SLOW) || !defined(EL_PWM_FAST) || !defined(EL_RAMP_PER_SECOND) || !defined(EL_REVERSE_MS)
 #error Missing commissioned motor parameters
 #endif
 #endif
@@ -29,7 +31,8 @@
 #define EL_LCD_MS 100u
 #define EL_LOG_QUEUE_LENGTH 16u
 #define EL_LOG_PERIOD_MS 1000u
-#if EL_PWM_HOME > EL_PWM_MAX || EL_PWM_TRAVEL > EL_PWM_MAX || EL_PWM_MAX > 1000
+#if EL_PWM_HOME > EL_PWM_MAX || EL_PWM_TRAVEL > EL_PWM_MAX || EL_PWM_SLOW > EL_PWM_TRAVEL || \
+    EL_PWM_TRAVEL > EL_PWM_FAST || EL_PWM_FAST > EL_PWM_MAX || EL_PWM_MAX > 1000
 #error Invalid provisional motor limits
 #endif
 #endif

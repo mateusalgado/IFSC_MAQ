@@ -10,9 +10,9 @@ As pastas guardam os modelos `.scad`, os scripts `gerar.ps1`, as imagens e os do
 | [v2](v2_2026-11-18_porta-com-servo/) | 18/11/2026 | v1 com a porta e o alojamento do servo SG90 na cabine. Pinos com servo em PB8. | Entrou a IHM. A torre toda impressa desta versão é a base da atual. |
 | [v3](v3_2026-11-25_botoeiras-nos-andares/) | 25/11/2026 | Botoeira de chamada presa em cada andar (quarto varão na torre de varões) e primeira caixa de eletrônica, sem botões de andar. | **Não adotada.** A equipe preferiu os botões de andar na IHM, não nos andares. |
 | [v4](v4_2026-11-25_ihm-separada/) | 25/11/2026 | Torres da v2 com verificação de colisão e IHM numa caixa separada, com calços de inclinação. | A equipe quis a IHM na mesma base da torre e nenhum material estrutural além do impresso. |
-
 | [v5](v5_2026-11-26_base-unica/) | 26/11/2026 | Torre toda impressa e IHM aparafusada na base da torre, numa base única. Manual de montagem. | Na impressão, os terminais da KW12 batiam na haste do grampo das microchaves. |
+| [v6](v6_2026-12-01_grampo-novo/) | 01/12/2026 | v5 com o grampo das microchaves refeito (12 mm livres na frente dos terminais). Dois motores. Aqui só o manual, o README e os documentos de hardware: os modelos são os mesmos da versão atual. | O enunciado exige três motores. Entraram o ventilador da cabine e as três velocidades. |
 
-**Versão atual (v6, 01/12/2026):** [impressao3d](../../impressao3d/README.md). Igual à v5, com o grampo das microchaves refeito: 12 mm livres na frente dos terminais.
+**Versão atual (v7, 02/12/2026):** [impressao3d](../../impressao3d/README.md). Mesmas peças impressas da v6. O microventilador BLDC é colado na cabine, PA1 lê o eixo de velocidade do joystick e PB9 comanda o ventilador pelo canal B da ponte.
 
 O firmware não é arquivado aqui: o histórico do Git guarda cada versão, e o HEX publicado sempre corresponde à versão atual.

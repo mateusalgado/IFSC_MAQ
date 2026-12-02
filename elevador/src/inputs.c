@@ -6,16 +6,28 @@ static bool debounce(Debounce *d, bool raw, uint32_t now) {
     if ((uint32_t)(now - d->since) >= EL_DEBOUNCE_MS) d->stable = raw;
     return d->stable;
 }
+/* A filtered axis gives one -1/+1 per deflection; it re-arms only at center. */
+static int axis(int32_t *filtered, bool *centered, uint16_t raw) {
+    *filtered += ((int32_t)raw - *filtered) / 4;
+    int delta = (int)*filtered - EL_ADC_CENTER;
+    if (delta >= -EL_ADC_DEADZONE && delta <= EL_ADC_DEADZONE &&
+        raw >= EL_ADC_CENTER - EL_ADC_DEADZONE && raw <= EL_ADC_CENTER + EL_ADC_DEADZONE) *centered = true;
+    if (*centered && (delta > EL_ADC_TRIGGER || delta < -EL_ADC_TRIGGER)) {
+        *centered = false;
+        return delta > 0 ? 1 : -1;
+    }
+    return 0;
+}
 void inputs_init(Inputs *i, uint32_t now) {
     memset(i, 0, sizeof *i);
     i->boot_ms = now;
-    i->filtered = EL_ADC_CENTER;
+    i->filtered = i->filtered_x = EL_ADC_CENTER;
     for (unsigned n = 0; n < 3; ++n) i->floors[n].since = i->calls[n].since = now;
     i->button.since = now;
 }
 InputEvent inputs_step(Inputs *i, const RawInputs *r, uint32_t now, Sensors *s) {
     *s = (Sensors){0};
-    s->valid = r->valid && r->joystick <= 4095;
+    s->valid = r->valid && r->joystick <= 4095 && r->joystick_x <= 4095;
     s->coherent = r->floors <= 7 && !(r->floors & (r->floors - 1u));
     /* Safety assertions bypass debounce; a fault latches any sampled pulse. */
     s->stop = r->stop; s->lower_limit = r->lower_limit; s->upper_limit = r->upper_limit;
@@ -41,15 +53,10 @@ InputEvent inputs_step(Inputs *i, const RawInputs *r, uint32_t now, Sensors *s) 
         if (debounce(&i->calls[n], (r->calls & (1u << n)) != 0, now) && !was)
             i->pending_calls |= (uint8_t)(1u << n);
     }
-    i->filtered += ((int32_t)r->joystick - i->filtered) / 4;
-    int delta = (int)i->filtered - EL_ADC_CENTER;
-    if (delta >= -EL_ADC_DEADZONE && delta <= EL_ADC_DEADZONE &&
-        r->joystick >= EL_ADC_CENTER - EL_ADC_DEADZONE &&
-        r->joystick <= EL_ADC_CENTER + EL_ADC_DEADZONE) i->centered = true;
-    if (i->centered && (delta > EL_ADC_TRIGGER || delta < -EL_ADC_TRIGGER)) {
-        i->centered = false;
-        if (event == EV_NONE) event = delta > 0 ? EV_UP : EV_DOWN;
-    }
+    int y = axis(&i->filtered, &i->centered, r->joystick);
+    int x = axis(&i->filtered_x, &i->centered_x, r->joystick_x);
+    if (event == EV_NONE && y) event = y > 0 ? EV_UP : EV_DOWN;
+    if (event == EV_NONE && x) event = x > 0 ? EV_RIGHT : EV_LEFT;
     if (event == EV_NONE && i->pending_calls) {
         unsigned n = i->pending_calls & 1u ? 0u : i->pending_calls & 2u ? 1u : 2u;
         i->pending_calls &= (uint8_t)~(1u << n);

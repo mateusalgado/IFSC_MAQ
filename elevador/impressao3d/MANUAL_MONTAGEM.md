@@ -24,7 +24,7 @@ Nas figuras, a peça do passo aparece em **laranja**, afastada do encaixe. O que
 | Do servo SG90 (2 das abas e 1 do braço) | 3 | 5 |
 | Da ponta do eixo do motor TT | 1 | 7 |
 
-Também: cerca de 1 m de linha de pesca trançada de 0,3 a 0,5 mm e, se quiser, lubrificante seco de PTFE em spray.
+Também: fita dupla-face espessa para o ventilador, cerca de 1 m de linha de pesca trançada de 0,3 a 0,5 mm e, se quiser, lubrificante seco de PTFE em spray.
 
 ---
 
@@ -72,7 +72,8 @@ Também: cerca de 1 m de linha de pesca trançada de 0,3 a 0,5 mm e, se quiser, 
 2. Leve o servo à posição de **porta fechada** antes de montar a porta. O jeito seguro é ligar só o servo à eletrônica com o firmware de bancada: ao ligar, ele vai para a posição fechada (pulso de 1,0 ms). Se ainda não tiver a eletrônica, encaixe a porta sem o parafuso central e acerte a posição depois.
 3. Encaixe o braço reto do servo no rebaixo da porta, com a porta cobrindo a frente da cabine, e prenda pelo parafuso central.
 4. Gire a porta com a mão, devagar, até a posição aberta e volte. Ela não pode raspar na cabine.
-5. Deixe o cabo do servo solto, sem prender ainda.
+5. **Ventilador.** Cole o microventilador (25 × 25 × 10 mm) com fita dupla-face espessa por dentro da parede do fundo da cabine, centrado e com o topo abaixo da alça, soprando para a frente. Confira que ele não encosta na alça nem na linha. Junte os dois fios do ventilador ao cabo do servo.
+6. Deixe o cabo do servo e os fios do ventilador soltos, sem prender ainda.
 
 ## Passo 6 · Cabine nos trilhos
 
@@ -122,7 +123,7 @@ Também: cerca de 1 m de linha de pesca trançada de 0,3 a 0,5 mm e, se quiser, 
 
 ![Passo 11](img/manual/passo_11.png)
 
-1. Passe os cabos da torre (motor, servo e 5 microchaves) pela passagem da junção para dentro da caixa. Prenda o cabo do servo na cabine e no meio da coluna com abraçadeiras, num laço por trás, com folga para todo o curso.
+1. Passe os cabos da torre (motor, servo, ventilador e 5 microchaves) pela passagem da junção para dentro da caixa. Prenda o cabo do servo, junto com os fios do ventilador, na cabine e no meio da coluna com abraçadeiras, num laço por trás, com folga para todo o curso.
 2. Cole as protoboards de 400 e de 170 pontos nos encaixes do fundo e monte a eletrônica conforme o [passo a passo do colega](../docs/INSTRUCOES_COLEGA.md) e o [diagrama pino a pino](../docs/DIAGRAMA_KIT_BANCADA.svg).
 3. Na tampa: prenda o LCD e o joystick nos pilares com **M3 × 6**. Rosqueie os botões T, 1 e 2 e a emergência, com o anel amarelo embaixo dela. Encaixe o LED.
 4. Feche a tampa com quatro **M3 × 10** nos pilares dos cantos.
@@ -137,6 +138,7 @@ Também: cerca de 1 m de linha de pesca trançada de 0,3 a 0,5 mm e, se quiser, 
 - [ ] Cada chave de andar clica no meio do ressalto; os fins de curso atuam antes dos batentes.
 - [ ] A linha enrola pelo lado do centro e os nós aguentam o dobro da carga.
 - [ ] Nenhum cabo fica no caminho da cabine ou da porta.
+- [ ] O ventilador está firme na parede do fundo e não toca a alça nem a linha.
 
 Depois da conferência, siga o [roteiro de bancada](../docs/KIT_BANCADA.md) com o firmware de bancada, que mantém o motor desligado. O primeiro movimento com o motor só acontece depois de preencher o registro de hardware, como descreve a [revisão do projeto](../docs/REVISAO_PROJETO_2026-11-25.md#firmware).
 

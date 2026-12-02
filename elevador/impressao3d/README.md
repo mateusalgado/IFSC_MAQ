@@ -13,6 +13,7 @@ Modelo completo do mini elevador, com a estrutura toda impressa: torre, cabine, 
 - **Acionamento.** O motor TT fica deitado sob o teto da cabeça. O tambor de 20 mm no eixo enrola a linha, que desce até a alça da cabine.
 - **Cabine.** Corre nos trilhos por quatro sapatas, na frente da coluna. Tem um ressalto em cada lateral para acionar as microchaves.
 - **Porta.** Um servo SG90 encaixa por cima na lateral direita da cabine e gira a porta 90°. [Fechada](img/porta_fechada.png) · [aberta](img/porta_aberta.png)
+- **Ventilador.** Um microventilador de 25 × 25 × 10 mm é colado com fita dupla-face por dentro da parede do fundo da cabine, abaixo da alça, soprando para a frente. Não exige peça nova. O peso fica do lado dos trilhos e compensa em parte o servo e a porta, que ficam na frente.
 - **Sensores.** Cinco grampos deslizam nas bordas da coluna, cada um com uma microchave KW12: três de andar à direita e dois fins de curso à esquerda. Os terminais da chave ficam voltados para fora da coluna, num vão livre de 12 mm. [Grampo com a chave, visto de cima](img/grampo_chave.png)
 - **IHM.** Na tampa: LCD 1602, joystick, botões de andar T, 1 e 2 em coluna, emergência de 22 mm sobre anel amarelo e LED de falha. Dentro: protoboards da placa STM32 e da ponte H, USB na parede esquerda e dois jaques P4 atrás. Os cabos da torre entram pela passagem na junção, sem ficar soltos por fora.
 - **Percurso.** 110 mm entre andares, 220 mm no total.
@@ -65,7 +66,7 @@ Se algo não servir, ajuste os parâmetros no começo dos arquivos e gere de nov
 - 1 parafuso pequeno para a ponta do eixo do motor.
 - Cerca de 1 m de linha de pesca trançada de 0,3 a 0,5 mm.
 
-**Componentes que encaixam nas peças:** motor TT, servo SG90, 5 microchaves KW12 com rolete, LCD 1602 com backpack I²C, joystick KY-023, 3 botões de pulso de 12 mm, emergência cogumelo de 22 mm com trava, LED de 5 mm, protoboards de 400 e de 170 pontos e 2 jaques P4 de painel. A lista completa de eletrônica está no [hardware](../docs/HARDWARE.md).
+**Componentes que encaixam nas peças:** motor TT, servo SG90, microventilador de 25 × 25 × 10 mm (fixado com fita dupla-face), 5 microchaves KW12 com rolete, LCD 1602 com backpack I²C, joystick KY-023, 3 botões de pulso de 12 mm, emergência cogumelo de 22 mm com trava, LED de 5 mm, protoboards de 400 e de 170 pontos e 2 jaques P4 de painel. A lista completa de eletrônica está no [hardware](../docs/HARDWARE.md).
 
 ## Montagem
 
@@ -102,6 +103,7 @@ Em 26/11/2026 o resultado só teve contatos de volume zero: a cabine apoiada no 
 
 ## Revisões
 
+- **02/12/2026 · ventilador da cabine.** Terceiro motor do projeto, exigido pelo enunciado. Colado na parede do fundo da cabine, sem mudar nenhuma peça: nada precisa ser reimpresso. Os dois fios do ventilador acompanham o cabo do servo.
 - **01/12/2026 · grampo das microchaves.** Na primeira impressão, os terminais da KW12 batiam na haste do grampo e impediam alinhar a chave para pôr os parafusos. A haste foi afastada e agora deixa 12 mm livres na frente dos terminais (parâmetro `term_folga`). Só o `grampo.stl` mudou: reimprima os cinco.
 
 Versões anteriores, como a torre com varões de aço, a IHM separada e o grampo antigo, estão em [arquivo/versoes](../arquivo/versoes/README.md).

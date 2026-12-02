@@ -23,7 +23,7 @@ Os nomes são os pinos do **STM32**, independentemente da posição nos conector
 
 | Função | Pino do STM32 | Ligação e leitura esperada |
 |---|---|---|
-| Joystick | PA0 (VRy ou VRx), PA2 (SW) | Alimente o joystick a **3,3 V**. Escolha o eixo cuja leitura cresce em “subir”. SW fecha para GND. Eixo livre perto de 2048 em 12 bits. |
+| Joystick | PA0 (VRy), PA1 (VRx), PA2 (SW) | Alimente o joystick a **3,3 V**. VRy escolhe o andar: use o eixo cuja leitura cresce em “subir”. VRx escolhe a velocidade: leitura crescente para a direita sobe a velocidade. SW fecha para GND. Eixos livres perto de 2048 em 12 bits (`adc` e `adc_x` no USB). |
 | Térreo, 1º e 2º | PA3, PA4, PA5 | Contatos NA individuais para GND. Em repouso abertos. Uma chave fechada produz máscara USB 1, 2 ou 4. |
 | Limites inferior e superior | PB0, PB1 | Cada contato NF entre entrada e GND. Em repouso fechado. Ao abrir, o limite acusa 1. |
 | Parada | PB10 | Contato NF de diagnóstico para GND. Ao abrir, acusa 1. Limites e parada usam pull-up interno. |
@@ -31,7 +31,7 @@ Os nomes são os pinos do **STM32**, independentemente da posição nos conector
 | Botões de andar (IHM) | PB3, PB4, PB15 | Botões NA T, 1 e 2 para GND. Em repouso abertos. Um botão apertado produz `calls` 1, 2 ou 4 no USB. Opcionais nesta bancada. |
 | Servo da porta | PB8 | Sinal de 50 Hz para o fio de comando do servo. Pulso de 1,0 ms com a porta fechada e 2,0 ms com a porta aberta. Para só medir, ligue o instrumento em PB8 e GND. Para ligar um servo, alimente-o em 5 V por fonte própria com GND comum. |
 | Indicadores | PC13, PB5 | LED da placa ativo baixo indica PARADO, se a variante tiver esse LED. PB5 sobe em FALHA. Buzzer ativo opcional via estágio de acionamento adequado ao módulo. |
-| Sinais para instrumento | PA8=PWMA, PB12=AIN1, PB13=AIN2, PB14=STBY | Comece com a ponte desconectada. Referência do instrumento em GND. STBY deve permanecer baixo em todas as etapas. |
+| Sinais para instrumento | PA8=PWMA, PB12=AIN1, PB13=AIN2, PB14=STBY, PB9=PWMB | PB9 é o comando do ventilador da cabine (canal B): sobe junto com a direção durante a viagem. Na ponte, BIN1 vai a 3,3 V e BIN2 a GND. Comece com a ponte desconectada. Referência do instrumento em GND. STBY deve permanecer baixo em todas as etapas. |
 
 Para conferir a interface lógica com um módulo TB6612FNG identificado, use VCC lógico em 3,3 V e GND comum. Confira que STBY não tem jumper para VCC e preveja pull-down externo, inclusive durante reset. Mantenha VM e A01/A02 sem ligação de potência. O motor TT, o tambor, a retenção e a fonte só entram depois do dimensionamento da [ficha](FICHA_LEVANTAMENTO_ETAPA_2.md).
 

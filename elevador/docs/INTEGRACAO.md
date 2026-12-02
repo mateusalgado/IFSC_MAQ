@@ -21,7 +21,7 @@ $py = "$env:USERPROFILE\.cache\codex-runtimes\codex-primary-runtime\dependencies
 | `perfil_verificado` | Identificação exata `F411CEU6-25MHz-TB6612FNG-20kHz` após conferir placa, frequência e interface em bancada. |
 | `motor`, `transmissao`, `fonte`, `retencao`, `corte_independente` | Texto identificando cada peça ou montagem real, com referência à ficha. |
 | `registro_bancada` | Referência ao ensaio de sinais e aos limites adotados para iniciar com o motor desacoplado. |
-| `referencia_pct`, `viagem_pct`, `teto_pct` | Percentuais inteiros de 1 a 100. Referência e viagem limitadas pelo teto dimensionado para o conjunto. |
+| `referencia_pct`, `baixa_pct`, `viagem_pct`, `alta_pct`, `teto_pct` | Percentuais inteiros de 1 a 100. `viagem_pct` é a velocidade média, a de partida. Exige `baixa_pct` ≤ `viagem_pct` ≤ `alta_pct`, com referência e velocidade alta limitadas pelo teto dimensionado para o conjunto. |
 | `rampa_pct_s`, `reversao_ms` | Rampa em pontos percentuais por segundo (inteiro de 1 a 100) e espera mínima em zero antes de inverter (inteiro de 1 a 60000 ms). |
 
 Esse perfil grava sua imagem exclusivamente em `build/f411/kit-operacao/`. A liberação para ensaio com potência exige dimensionamento, retenção, proteção de corrente e corte independente verificados. O primeiro ensaio é com motor fixado e desacoplado. [Sequência de bancada](BANCADA.md)

@@ -5,9 +5,12 @@
 #include "kit_signals.h"
 
 #define DIRECTION_PINS (GPIO_PIN_12 | GPIO_PIN_13)
+#define FAN GPIO_PIN_9 /* PWMB of the TB6612, cabin fan */
 #define STANDBY GPIO_PIN_14
 #define SAFETY_PINS (GPIO_PIN_0 | GPIO_PIN_1 | GPIO_PIN_10)
 static uint32_t sample_started;
+static uint16_t joystick[2] = {2048u, 2048u}; /* ADC1 channel 0 (Y, PA0) and 1 (X, PA1) */
+static uint8_t channel, converted;
 static volatile uint32_t safety_edges;
 
 static void pins(GPIO_TypeDef *port, uint32_t mask, uint32_t mode, uint32_t pull) {
@@ -17,8 +20,8 @@ static void pins(GPIO_TypeDef *port, uint32_t mask, uint32_t mode, uint32_t pull
 
 void board_safe_init(void) {
     __HAL_RCC_GPIOB_CLK_ENABLE();
-    HAL_GPIO_WritePin(GPIOB, DIRECTION_PINS | STANDBY | GPIO_PIN_5, GPIO_PIN_RESET);
-    pins(GPIOB, DIRECTION_PINS | STANDBY | GPIO_PIN_5, GPIO_MODE_OUTPUT_PP, GPIO_NOPULL);
+    HAL_GPIO_WritePin(GPIOB, DIRECTION_PINS | STANDBY | FAN | GPIO_PIN_5, GPIO_PIN_RESET);
+    pins(GPIOB, DIRECTION_PINS | STANDBY | FAN | GPIO_PIN_5, GPIO_MODE_OUTPUT_PP, GPIO_NOPULL);
 }
 
 void board_peripherals_init(void) {
@@ -26,7 +29,7 @@ void board_peripherals_init(void) {
     __HAL_RCC_GPIOC_CLK_ENABLE();
     HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_SET);
     pins(GPIOC, GPIO_PIN_13, GPIO_MODE_OUTPUT_PP, GPIO_NOPULL);
-    pins(GPIOA, GPIO_PIN_0, GPIO_MODE_ANALOG, GPIO_NOPULL);
+    pins(GPIOA, GPIO_PIN_0 | GPIO_PIN_1, GPIO_MODE_ANALOG, GPIO_NOPULL);
     pins(GPIOA, GPIO_PIN_2 | GPIO_PIN_3 | GPIO_PIN_4 | GPIO_PIN_5, GPIO_MODE_INPUT, GPIO_PULLUP);
     pins(GPIOB, SAFETY_PINS, GPIO_MODE_IT_RISING, GPIO_PULLUP);
     /* HMI floor buttons T, 1, 2. PB3/PB4 leave JTAG; SWD on PA13/PA14 is unaffected. */
@@ -63,7 +66,8 @@ void board_peripherals_init(void) {
 
     __HAL_RCC_ADC1_CLK_ENABLE();
     ADC1_COMMON->CCR = ADC_CCR_ADCPRE_0; /* APB2 / 4 = 24 MHz */
-    ADC1->SMPR2 = ADC_SMPR2_SMP0; /* channel 0, 480 cycles */
+    ADC1->SMPR2 = ADC_SMPR2_SMP0 | ADC_SMPR2_SMP1; /* channels 0 and 1, 480 cycles */
+    ADC1->SQR3 = 0u; /* one conversion per control cycle, alternating Y and X */
     ADC1->CR2 = ADC_CR2_ADON;
     HAL_Delay(1);
     ADC1->CR2 |= ADC_CR2_SWSTART;
@@ -90,15 +94,19 @@ RawInputs board_read_inputs(void) {
     uint32_t status = ADC1->SR, now = HAL_GetTick();
     bool fresh = (status & ADC_SR_EOC) && !(status & ADC_SR_OVR) &&
                  now - sample_started <= EL_MAX_GAP_MS;
-    RawInputs raw = kit_decode(pa, pb, (uint16_t)ADC1->DR, fresh);
+    if (fresh) { joystick[channel] = (uint16_t)ADC1->DR; converted |= (uint8_t)(1u << channel); }
+    else converted = 0; /* a stale axis must not survive a failed conversion */
+    RawInputs raw = kit_decode(pa, pb, joystick[0], joystick[1], fresh && converted == 3u);
     ADC1->SR = 0;
+    channel ^= 1u;
+    ADC1->SQR3 = channel;
     ADC1->CR2 |= ADC_CR2_SWSTART;
     sample_started = now;
     return raw;
 }
 
 void board_fault_disable(void) {
-    GPIOB->BSRR = (uint32_t)(STANDBY | DIRECTION_PINS) << 16;
+    GPIOB->BSRR = (uint32_t)(STANDBY | DIRECTION_PINS | FAN) << 16;
     if (RCC->APB2ENR & RCC_APB2ENR_TIM1EN) TIM1->CCR1 = 0;
 }
 

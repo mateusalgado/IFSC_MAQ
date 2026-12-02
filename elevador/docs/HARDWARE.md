@@ -19,11 +19,15 @@ FreeRTOS usa SysTick. Não utilizar configuração F103 de `washmachine`.
 - **Porta:** servomotor de posição pequeno, tipo SG90 (9 g), alimentado em 5 V.
   Sinal de 50 Hz com pulso de 1,0 a 2,0 ms. Confirmar modelo, curso, corrente
   de pico e sentido de giro. Não alimentar o servo pelo regulador de 3,3 V.
+- **Ventilação da cabine:** microventilador BLDC (cooler de 2 fios) de 25 × 25 × 10 mm
+  ou 30 × 30 × 10 mm, com tensão igual à de VM (5 V se VM for 5 V). Fica no canal B
+  da TB6612FNG: B01/B02 no ventilador, BIN1 em 3,3 V, BIN2 em GND e PWMB em PB9.
+  Respeitar a polaridade do cooler (vermelho em B01). Compartilha STBY com a cabine.
 - **Potência:** ponte H com entradas compatíveis com 3,3 V, proteção e
   dissipação adequadas. Modelo, número de sinais e brake/coast pendentes.
 - **Alimentação:** fonte do motor dimensionada após a escolha do motor;
   alimentação regulada da lógica, desacoplamento, proteção e retorno de corrente.
-- **Interface:** joystick analógico com botão; LCD 16×2 e módulo I²C a confirmar.
+- **Interface:** joystick analógico de dois eixos com botão (Y escolhe o andar, X a velocidade); LCD 16×2 e módulo I²C a confirmar.
   Ficam na tampa da [IHM](../impressao3d/README.md), com os botões de andar e a emergência.
   Conferir tensão, endereço e mapeamento do expansor; não assumir 0x27/PCF8574.
 - **Posição:** três sensores pontuais, um por andar; escolher contato, óptico ou
@@ -45,7 +49,8 @@ e funções alternativas do [datasheet ST, DS10314 Rev. 8](https://www.st.com/re
 As funções abaixo não se sobrepõem na proposta. A exposição nos headers da placa,
 pull-ups, polaridades e conflitos do esquema físico continuam pendentes.
 
-- PA0: eixo usado do joystick, ADC1 canal 0; PA1 reservado ao segundo eixo.
+- PA0: eixo Y do joystick (andar), ADC1 canal 0; PA1: eixo X (velocidade), ADC1 canal 1.
+  Um canal é convertido por ciclo de controle, alternando os dois.
 - PA2: botão do joystick, GPIO.
 - PA3, PA4, PA5: sensores dos andares 0, 1 e 2, GPIO.
 - PB0 e PB1: limites inferior e superior, GPIO/EXTI0 e EXTI1 se necessário.
@@ -58,7 +63,7 @@ pull-ups, polaridades e conflitos do esquema físico continuam pendentes.
 - PB3, PB4, PB15: botões T, 1 e 2 da IHM, GPIO com pull-up.
   PB3 e PB4 deixam a função JTAG; a gravação por SWD (PA13/PA14) continua igual.
 - PB8: sinal do servo da porta, TIM10_CH1, AF3, 50 Hz. Implementado no perfil
-  de bancada. PB9 (TIM11_CH1) fica livre.
+  de bancada. PB9: comando liga/desliga do ventilador da cabine, ligado em PWMB da TB6612FNG.
 - PC13: LED da base, polaridade/corrente a verificar.
 - PA6/PA7: reserva possível para TIM3 encoder futuro; não habilitado.
 - PA11/PA12: preservar USB DM/DP; PA13/PA14: preservar SWD.
@@ -97,7 +102,8 @@ e retenção ao desligar. NEMA 17 é uma referência de formato de motor de pass
 a interface PWM/direção de motor CC desta base não é um driver STEP/DIR.
 Se o grupo escolher motor de passo, preservar FSM e entradas e substituir a
 interface de acionamento com requisitos e testes próprios. O segundo tipo de
-motor do projeto é o servo da porta, descrito acima.
+motor do projeto é o servo da porta, e o terceiro é o microventilador BLDC da cabine,
+ambos descritos acima.
 
 ## Uso do material de MAQ
 

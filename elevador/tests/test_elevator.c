@@ -128,7 +128,9 @@ static void test_motor(void) {
     motor_stop(&m, t, MOTOR_FAULT); assert(m.out.pwm == 0 && m.out.stop == MOTOR_FAULT);
     motor_step(&m, t + 10, 1, 250); assert(m.out.pwm == 0);
 }
-static RawInputs neutral(void) { return (RawInputs){.valid = true, .joystick = EL_ADC_CENTER}; }
+static RawInputs neutral(void) {
+    return (RawInputs){.valid = true, .joystick = EL_ADC_CENTER, .joystick_x = EL_ADC_CENTER};
+}
 static void test_joystick(void) {
     Inputs i; Sensors out; RawInputs r = neutral(); inputs_init(&i, 0);
     unsigned count = 0; uint32_t t;
@@ -300,6 +302,40 @@ static void test_call_trip_raw(void) {
     raw_wait(&c, &raw, &time, 500); assert(c.elevator.state == EL_IDLE && c.elevator.last_floor == 1);
     assert(c.elevator.destination == -1);
 }
+/* Three travel speeds chosen with joystick X while stopped; medium by default. */
+static uint16_t travel_pwm(void) {
+    to_second(); tick(EV_DOWN); tick(EV_DOWN); depart(EL_DOWN);
+    s.floors = 0; wait_ms(3000); assert(e.state == EL_DOWN);
+    return e.motor.out.pwm;
+}
+static void test_speed(void) {
+    char lines[2][17];
+    home(); assert(e.speed == 1);
+    display_format(&e, 0, lines); assert(strstr(lines[1], "V:media"));
+    tick(EV_LEFT); tick(EV_LEFT); assert(e.speed == 0);
+    display_format(&e, 0, lines); assert(strstr(lines[1], "V:baixa") && strlen(lines[1]) == 16);
+    tick(EV_RIGHT); tick(EV_RIGHT); tick(EV_RIGHT); assert(e.speed == 2);
+    display_format(&e, 0, lines); assert(strstr(lines[1], "V:alta"));
+    assert(EL_PWM_SLOW < EL_PWM_TRAVEL && EL_PWM_TRAVEL < EL_PWM_FAST && EL_PWM_FAST <= EL_PWM_MAX);
+    assert(travel_pwm() == EL_PWM_TRAVEL);
+    /* to_second() re-homes, which keeps the speed of a fresh start: set it after. */
+    to_second(); tick(EV_LEFT); tick(EV_DOWN); tick(EV_DOWN); depart(EL_DOWN);
+    s.floors = 0; wait_ms(3000); assert(e.motor.out.pwm == EL_PWM_SLOW);
+    to_second(); tick(EV_RIGHT); tick(EV_DOWN); tick(EV_DOWN); depart(EL_DOWN);
+    s.floors = 0; wait_ms(3000); assert(e.motor.out.pwm == EL_PWM_FAST);
+    /* The level cannot change during a trip; the request is refused. */
+    tick(EV_LEFT); assert(e.speed == 2 && e.notice == NOTICE_BUSY);
+}
+static void test_speed_inputs(void) {
+    Inputs i; Sensors out; RawInputs r = neutral(); inputs_init(&i, 0);
+    unsigned seen[EV_COUNT] = {0}; uint32_t t;
+    for (t = 0; t < 200; t += 10) assert(inputs_step(&i, &r, t, &out) == EV_NONE);
+    r.joystick_x = 4095; for (; t < 1200; t += 10) ++seen[inputs_step(&i, &r, t, &out)];
+    r.joystick_x = EL_ADC_CENTER; for (; t < 1700; t += 10) ++seen[inputs_step(&i, &r, t, &out)];
+    r.joystick_x = 0; for (; t < 2700; t += 10) ++seen[inputs_step(&i, &r, t, &out)];
+    assert(seen[EV_RIGHT] == 1 && seen[EV_LEFT] == 1 && seen[EV_UP] == 0 && seen[EV_DOWN] == 0);
+    r.joystick_x = 5000; (void)inputs_step(&i, &r, t, &out); assert(!out.valid);
+}
 #define RUN(fn) do { fn(); ++tests; puts("PASS " #fn); } while (0)
 int main(void) {
     RUN(test_boot); RUN(test_home); RUN(test_existing_ground); RUN(test_both_directions);
@@ -310,5 +346,6 @@ int main(void) {
     RUN(test_display); RUN(test_safety_sweep); RUN(test_integrated_raw_trip);
     RUN(test_fault_requires_new_press); RUN(test_door); RUN(test_door_display);
     RUN(test_calls); RUN(test_call_inputs); RUN(test_call_trip_raw);
+    RUN(test_speed); RUN(test_speed_inputs);
     printf("%u test groups passed\n", tests); return 0;
 }

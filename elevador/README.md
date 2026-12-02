@@ -2,14 +2,14 @@
 
 # Mini elevador didático de três andares
 
-## Máquinas e Acionamentos · Cabine com motor CC e porta com servomotor, STM32F411 e FreeRTOS
+## Máquinas e Acionamentos · Cabine com motor CC, porta com servomotor e ventilador BLDC, STM32F411 e FreeRTOS
 
 > Aluno: Mateus Salgado Barboza Costa  
 > Instituto Federal de Santa Catarina · 04/11/2026
 
-A cabine atende térreo, primeiro e segundo andar. O projeto usa dois tipos de motor: um motor CC com redução sobe e desce a cabine, e um servomotor abre e fecha a porta. O operador usa uma IHM ao lado da torre: escolhe o destino pelo joystick ou por um botão de andar, acompanha a viagem no LCD e tem um botão de emergência. O experimento de MAQ compara como carga e sentido afetam corrente, tempo e deslocamento após a detecção do andar.
+A cabine atende térreo, primeiro e segundo andar. O projeto usa três motores de três tipos: um motor CC com redução sobe e desce a cabine em três velocidades, um servomotor abre e fecha a porta e um microventilador BLDC ventila a cabine durante a viagem. O operador usa uma IHM ao lado da torre: escolhe o destino pelo joystick ou por um botão de andar, escolhe a velocidade pelo eixo lateral do joystick, acompanha a viagem no LCD e tem um botão de emergência. O [atendimento a cada requisito do enunciado](docs/ATENDIMENTO_REQUISITOS.md) está num documento próprio. O experimento de MAQ compara como carga e sentido afetam corrente, tempo e deslocamento após a detecção do andar.
 
-**Para montar agora:** siga o [passo a passo do colega](docs/INSTRUCOES_COLEGA.md), desde o download até a montagem, gravação e percurso com chaves manuais. O [HEX de bancada pronto](firmware/kit-bancada/README.md) acompanha o repositório. Nesse perfil os sinais PWM e direção chegam aos pontos de medição, STBY permanece baixo o sinal do servo da porta sai em PB8 e os botões de andar da IHM entram em PB3, PB4 e PB15. O fechamento da mecânica e da alimentação está na [ficha da etapa 2](docs/FICHA_LEVANTAMENTO_ETAPA_2.md).
+**Para montar agora:** siga o [passo a passo do colega](docs/INSTRUCOES_COLEGA.md), desde o download até a montagem, gravação e percurso com chaves manuais. O [HEX de bancada pronto](firmware/kit-bancada/README.md) acompanha o repositório. Nesse perfil os sinais PWM e direção chegam aos pontos de medição, STBY permanece baixo, o sinal do servo da porta sai em PB8, o comando do ventilador sai em PB9, o eixo de velocidade do joystick entra em PA1 e os botões de andar da IHM entram em PB3, PB4 e PB15. O fechamento da mecânica e da alimentação está na [ficha da etapa 2](docs/FICHA_LEVANTAMENTO_ETAPA_2.md).
 
 <p align="center"><strong>SUMÁRIO</strong></p>
 
@@ -68,8 +68,12 @@ docs/                 Relatório, montagem, decisões e evidências
 5. Com a cabine parada, mover o joystick uma vez para selecionar o andar;
    voltar ao centro antes de outra seleção. Clique curto confirma. Os botões
    T, 1 e 2 da IHM têm o mesmo efeito que selecionar e confirmar aquele andar.
+   Com a cabine parada, mover o joystick para a esquerda ou para a direita
+   escolhe a velocidade da viagem: baixa, média (ao ligar) ou alta. O LCD mostra
+   `P:aberta V:media`.
 6. A porta fecha e, 0,8 s depois, a viagem começa. O motor da cabine nunca
-   recebe comando com a porta comandada aberta.
+   recebe comando com a porta comandada aberta. O ventilador da cabine gira
+   enquanto o motor da cabine está energizado e para com ele.
 7. Pedidos pelo joystick ou pelos botões durante referência, fechamento, viagem ou chegada são recusados e descartados.
 8. Em falha, a porta fica onde estava. Corrigir a causa, liberar a parada/limites e
    segurar/soltar para reconhecer. Isso fecha a porta e retorna à inicialização sem
