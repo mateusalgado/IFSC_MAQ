@@ -20,7 +20,7 @@ Separe:
 - 1 placa com **STM32F411CEU6 e cristal externo de 25 MHz**, protoboard e jumpers. Confira o chip e o cristal antes de gravar. O cristal é premissa desta imagem.
 - 1 ST-LINK compatível com a placa e 1 cabo USB de dados para o conector USB do STM32.
 - 1 joystick analógico com botão, tipo KY-023.
-- 1 LCD 1602 com backpack I²C **PCF8574 ou PCF8574A** (o endereço é detectado sozinho) e 1 conversor de nível I²C bidirecional 3,3/5 V com pull-ups nos dois lados.
+- 1 LCD 1602 com backpack I²C **PCF8574 ou PCF8574A** (o endereço é detectado sozinho; o módulo do projeto é um PCF8574AT com A0–A2 abertos, em 0x3F, e o USB deve mostrar `lcd=0x3f`) e 1 conversor de nível I²C bidirecional 3,3/5 V com pull-ups nos dois lados.
 - 3 chaves com contato normalmente aberto (NA), uma por andar. Podem ser botões, desde que você mantenha o botão do andar atual apertado quando a cabine estiver parada.
 - 2 chaves com contato normalmente fechado (NF), para limite inferior e superior, e 1 botão com contato NF, para parada. Para representar manualmente um NF, também serve uma chave de duas posições que você mantenha fechada em repouso.
 - Alimentação de 5 V regulados para o LCD, multímetro e, se disponível, osciloscópio ou analisador lógico compatível com 3,3 V.

@@ -25,7 +25,7 @@ Os IDs abaixo identificam **candidatos de projeto**. A coluna de estoque só dev
 | F1 · fonte | Lógica regulada e alimentação de motor a dimensionar por corrente de partida, bloqueio e dissipação. [Plano](PLANO_DE_RETOMADA_MAQ.md) | Pendente |
 | S0/S1/S2 e LI/LS | Necessários 3 sensores de andar e 2 fins de curso independentes. Perfil de bancada com contatos secos. [Hardware](HARDWARE.md) · [Perfil](KIT_BANCADA.md) | Pendente |
 | P1 · parada | Botão acessível, contato de diagnóstico e corte da potência independente do software. [Hardware](HARDWARE.md) | Pendente |
-| J1 / LCD1 | Joystick analógico com botão e LCD 16×2. Para o kit, joystick tipo KY-023 e backpack PCF8574T. [Hardware](HARDWARE.md) · [Perfil](KIT_BANCADA.md) | Pendente |
+| J1 / LCD1 | Joystick analógico com botão e LCD 16×2. Para o kit, joystick tipo KY-023 e backpack PCF8574AT (A0–A2 abertos, endereço 0x3F, detectado sozinho). [Hardware](HARDWARE.md) · [Perfil](KIT_BANCADA.md) | Pendente |
 | Indicadores | LED e buzzer ativo com acionamento compatível. [Hardware](HARDWARE.md) | Pendente |
 
 ## 2. O que medir na maquete
