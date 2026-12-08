@@ -13,5 +13,6 @@ void board_door_write(bool open) { (void)open; }
 void board_indicators(ElState state) { (void)state; }
 void board_floor_indicator_write(int floor) { (void)floor; }
 void board_lcd_write(const char *row0, const char *row1) { (void)row0; (void)row1; }
+uint8_t board_lcd_address(void) { return 0u; }
 void board_fault_disable(void) { }
 void board_watchdog_refresh(void) { }

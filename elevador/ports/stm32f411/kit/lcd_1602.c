@@ -1,4 +1,6 @@
-/* Display task only. PCF8574T at 0x27, P0 RS, P1 R/W, P2 E, P3 backlight. */
+/* Display task only. I2C backpack with PCF8574 (0x20..0x27) or PCF8574A
+ * (0x38..0x3F); the address is found at start-up, 0x27 and 0x3F first.
+ * Pins P0 RS, P1 R/W, P2 E, P3 backlight, P4..P7 D4..D7. */
 #include "board_port.h"
 #include "display.h"
 #include "main.h"
@@ -6,7 +8,7 @@
 #include "task.h"
 
 static bool ready;
-#define LCD_ADDR 0x27u
+static uint8_t lcd_addr;
 #define LCD_BACKLIGHT 8u
 #define LCD_ENABLE 4u
 
@@ -41,7 +43,7 @@ static bool send_bytes(const uint8_t *data, unsigned count) {
     I2C1->CR1 |= I2C_CR1_START;
     bool ok = wait_flag(I2C_SR1_SB, start);
     if (ok) {
-        I2C1->DR = LCD_ADDR << 1;
+        I2C1->DR = (uint8_t)(lcd_addr << 1);
         ok = wait_flag(I2C_SR1_ADDR, start);
         if (ok) (void)I2C1->SR2;
     }
@@ -64,9 +66,26 @@ static bool lcd_byte(uint8_t value, bool rs) {
     return nibble(value & 0xf0u, rs) && nibble((uint8_t)(value << 4), rs);
 }
 
+/* The first address that acknowledges a write of "backlight on, E low". */
+static bool find_backpack(void) {
+    static const uint8_t first[] = {0x27u, 0x3fu};
+    const uint8_t idle = LCD_BACKLIGHT;
+    for (unsigned i = 0; i < sizeof first; ++i) {
+        lcd_addr = first[i];
+        if (send_bytes(&idle, 1)) return true;
+    }
+    for (unsigned base = 0x20u; base <= 0x38u; base += 0x18u)
+        for (unsigned a = base; a < base + 8u; ++a) {
+            lcd_addr = (uint8_t)a;
+            if (send_bytes(&idle, 1)) return true;
+        }
+    return false;
+}
+
 static bool lcd_init(void) {
     bus_init();
     vTaskDelay(pdMS_TO_TICKS(50));
+    if (!find_backpack()) return false;
     for (unsigned i = 0; i < 3; ++i) {
         if (!nibble(0x30, false)) return false;
         vTaskDelay(pdMS_TO_TICKS(6));
@@ -87,6 +106,8 @@ static bool row(uint8_t address, const char *text) {
         if (!lcd_byte((uint8_t)text[i], true)) return false;
     return true;
 }
+
+uint8_t board_lcd_address(void) { return ready ? lcd_addr : 0u; }
 
 void board_lcd_write(const char *row0, const char *row1) {
     if (!ready && !lcd_init()) return;
