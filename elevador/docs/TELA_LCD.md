@@ -27,11 +27,11 @@ Exemplos:
 | Texto | Quando aparece |
 |---|---|
 | `REF: SEGURE 1s` | Ao ligar ou depois de reconhecer uma falha. Segurar o botão do joystick por 1 s inicia a referência |
-| `REF    PWM 15%` | Referência em andamento |
+| `REF    PWM  50%` | Referência em andamento |
 | `PRONTO ↕AND ↔VEL` | Parado e pronto. Joystick para cima/baixo escolhe o andar, para os lados escolhe a velocidade, clique confirma. Segurar 1 s abre o ajuste do PWM |
 | `FECHANDO PORTA` | 0,8 s entre o clique e a partida |
-| `ANDAR  PWM 25%` | Viajando, com a cabine sobre um sensor de andar |
-| `ENTRE  PWM 25%` | Viajando entre dois andares |
+| `ANDAR  PWM  80%` | Viajando, com a cabine sobre um sensor de andar |
+| `ENTRE  PWM  80%` | Viajando entre dois andares |
 | `CHEGOU` | Confirmação de chegada, 0,3 s |
 | `OCUPADO` | Um botão foi apertado durante a referência ou a viagem; o pedido foi descartado. Some em 1,5 s |
 | `JA ESTA AQUI` | Pedido para o andar onde a cabine já está |
@@ -44,7 +44,7 @@ Mexer o joystick durante a viagem não mostra `OCUPADO`: só os botões contam c
 Com a cabine parada e a tela em `PRONTO`, segurar o botão do joystick por 1 s e soltar abre o ajuste:
 
 ```
-AJUSTE V██_  25%
+AJUSTE V██_  80%
 ↕PWM ↔NIV CLQ=OK
 ```
 
@@ -55,7 +55,7 @@ AJUSTE V██_  25%
 | Clique curto ou nova pressão longa | Sai do ajuste, sem mover a cabine |
 | Botão T, 1 ou 2 da IHM | Sai do ajuste e atende o chamado |
 
-Limites: mínimo 10%, máximo 30% (teto do firmware) e sempre baixa ≤ média ≤ alta. O nível que estiver na tela ao sair passa a ser a velocidade da próxima viagem. Os valores valem até desligar a placa; ao ligar voltam a 20, 25 e 30%. Qualquer falha encerra o ajuste. A referência usa sempre 15% e não muda. O USB mostra os três valores em `lv=20/25/30` e `adj=1` enquanto o ajuste está aberto.
+Limites: mínimo 30%, máximo 100% e sempre baixa ≤ média ≤ alta. O nível que estiver na tela ao sair passa a ser a velocidade da próxima viagem. Os valores valem até desligar a placa; ao ligar voltam a 60, 80 e 100%. Qualquer falha encerra o ajuste. A referência usa sempre 50% e não muda. O USB mostra os três valores em `lv=60/80/100` e `adj=1` enquanto o ajuste está aberto.
 
 ## Falhas
 

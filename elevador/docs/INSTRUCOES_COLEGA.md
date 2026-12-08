@@ -124,7 +124,7 @@ Use a sequência abaixo com os contatos NF fechados. A chave do andar atual deve
 6. **Volta ao térreo.** Mova para baixo duas vezes, voltando ao centro entre elas. Confirme com clique curto. Abra 2 em menos de 2 s, feche e abra 1 por cerca de 0,2 s e feche T até PARADO.
 7. **Parada no 1º.** A partir do térreo, selecione apenas um andar acima e confirme. Abra T, feche 1 e mantenha fechado até PARADO. Volte ao térreo da mesma forma. Isso verifica a parada no andar intermediário.
 
-Se tiver instrumento, meça PA8 em referência ao GND. Durante viagem ele apresenta PWM de 5 kHz, com rampa até o comando da velocidade escolhida (20, 25 ou 30%). **PB12 e PB13 devem permanecer baixos em todo o teste**: na bancada o firmware não aciona a direção. A subida e a descida aparecem no USB (`state=SUBIDA` ou `DESCIDA`).
+Se tiver instrumento, meça PA8 em referência ao GND. Durante viagem ele apresenta PWM de 1 kHz, com rampa até o comando da velocidade escolhida (60, 80 ou 100%). **PB12 e PB13 devem permanecer baixos em todo o teste**: na bancada o firmware não aciona a direção. A subida e a descida aparecem no USB (`state=SUBIDA` ou `DESCIDA`).
 
 ## 6. Teste a falha e entregue o registro
 

@@ -13,19 +13,19 @@
 #define EL_DOOR_MS 800u /* servo travel allowance; the door has no sensor */
 #define EL_NOTICE_MS 1500u
 #ifndef KIT_POWER_COMMISSIONED
-#define EL_PWM_MAX 300u /* permille, command only; NOT measured speed */
-#define EL_PWM_HOME 150u
-#define EL_PWM_SLOW 200u   /* speed level 0 */
-#define EL_PWM_TRAVEL 250u /* speed level 1, the default */
-#define EL_PWM_FAST 300u   /* speed level 2 */
-#define EL_RAMP_PER_SECOND 200u
+#define EL_PWM_MAX 1000u /* permille, command only; NOT measured speed */
+#define EL_PWM_HOME 500u /* the L298N drops 2-3 V: low duty does not move the TT motor */
+#define EL_PWM_SLOW 600u   /* speed level 0 */
+#define EL_PWM_TRAVEL 800u /* speed level 1, the default */
+#define EL_PWM_FAST 1000u  /* speed level 2 */
+#define EL_RAMP_PER_SECOND 1000u /* 0 to 80 % in 0.8 s, well inside the 2 s departure check */
 #define EL_REVERSE_MS 300u
 #else
 #if !defined(EL_PWM_MAX) || !defined(EL_PWM_HOME) || !defined(EL_PWM_TRAVEL) || !defined(EL_PWM_SLOW) || !defined(EL_PWM_FAST) || !defined(EL_RAMP_PER_SECOND) || !defined(EL_REVERSE_MS)
 #error Missing commissioned motor parameters
 #endif
 #endif
-#define EL_PWM_ADJ_MIN 100u /* lowest level PWM accepted by the HMI adjust mode */
+#define EL_PWM_ADJ_MIN 300u /* lowest level PWM accepted by the HMI adjust mode */
 #define EL_PWM_ADJ_STEP 10u /* one joystick move = 1 % */
 #define EL_ADC_CENTER 2048
 #define EL_ADC_DEADZONE 250

@@ -38,6 +38,9 @@ static bool wait_flag(uint32_t flag, uint32_t start) {
 
 static bool send_bytes(const uint8_t *data, unsigned count) {
     uint32_t start = HAL_GetTick();
+    /* AF/ARLO/BERR are rc_w0 and stay set after a NACK (e.g. probing 0x27 on a
+     * PCF8574A board); clear them or every later transfer fails at once. */
+    I2C1->SR1 = 0;
     while (I2C1->SR2 & I2C_SR2_BUSY)
         if (HAL_GetTick() - start >= 5u) return false;
     I2C1->CR1 |= I2C_CR1_START;
@@ -86,12 +89,16 @@ static bool lcd_init(void) {
     bus_init();
     vTaskDelay(pdMS_TO_TICKS(50));
     if (!find_backpack()) return false;
+    /* Same sequence as the LiquidCrystal_I2C example: three times 0x3, then 0x2
+     * (4-bit mode), function set 2 lines 5x8, display on, clear, entry mode. */
     for (unsigned i = 0; i < 3; ++i) {
         if (!nibble(0x30, false)) return false;
-        vTaskDelay(pdMS_TO_TICKS(6));
+        vTaskDelay(pdMS_TO_TICKS(5));
     }
-    if (!(nibble(0x20, false) && lcd_byte(0x28, false) &&
-          lcd_byte(0x06, false) && lcd_byte(0x0c, false))) return false;
+    if (!(nibble(0x20, false) && lcd_byte(0x28, false) && lcd_byte(0x0c, false) &&
+          lcd_byte(0x01, false))) return false;
+    vTaskDelay(pdMS_TO_TICKS(3)); /* clear display takes 1.52 ms */
+    if (!lcd_byte(0x06, false)) return false;
     /* Custom symbols for the HMI screen: CGRAM slot n is character code n. */
     if (!lcd_byte(0x40, false)) return false;
     for (unsigned g = 0; g < DISPLAY_GLYPHS; ++g)

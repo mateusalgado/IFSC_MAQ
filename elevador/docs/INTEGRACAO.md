@@ -18,7 +18,7 @@ $py = "$env:USERPROFILE\.cache\codex-runtimes\codex-primary-runtime\dependencies
 
 | Chaves do JSON | Conteúdo exigido |
 |---|---|
-| `perfil_verificado` | Identificação exata `F411CEU6-25MHz-L298N-5kHz` após conferir placa, frequência e interface em bancada. |
+| `perfil_verificado` | Identificação exata `F411CEU6-25MHz-L298N-1kHz` após conferir placa, frequência e interface em bancada. |
 | `motor`, `transmissao`, `fonte`, `retencao`, `corte_independente` | Texto identificando cada peça ou montagem real, com referência à ficha. |
 | `registro_bancada` | Referência ao ensaio de sinais e aos limites adotados para iniciar com o motor desacoplado. |
 | `referencia_pct`, `baixa_pct`, `viagem_pct`, `alta_pct`, `teto_pct` | Percentuais inteiros de 1 a 100. `viagem_pct` é a velocidade média, a de partida. Exige `baixa_pct` ≤ `viagem_pct` ≤ `alta_pct`, com referência e velocidade alta limitadas pelo teto dimensionado para o conjunto. |

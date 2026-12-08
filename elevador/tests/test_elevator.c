@@ -124,7 +124,7 @@ static void test_motor(void) {
     } while (m.out.pwm);
     zero = t;
     while (t + 10 < zero + EL_REVERSE_MS) { t += 10; motor_step(&m, t, -1, EL_PWM_TRAVEL); assert(m.out.pwm == 0); }
-    t += 10; motor_step(&m, t, -1, EL_PWM_TRAVEL); assert(m.out.direction == -1 && m.out.pwm <= 2);
+    t += 10; motor_step(&m, t, -1, EL_PWM_TRAVEL); assert(m.out.direction == -1 && m.out.pwm <= EL_RAMP_PER_SECOND * EL_CONTROL_MS / 1000u);
     motor_stop(&m, t, MOTOR_FAULT); assert(m.out.pwm == 0 && m.out.stop == MOTOR_FAULT);
     motor_step(&m, t + 10, 1, 250); assert(m.out.pwm == 0);
 }
@@ -344,17 +344,17 @@ static void test_adjust(void) {
     char lines[2][17];
     home(); tick(EV_LONG); assert(e.adjusting && e.state == EL_IDLE && e.door_open);
     display_format(&e, 0, lines);
-    assert(!strcmp(lines[0], "AJUSTE V\xff\xff_  25%") && !strcmp(lines[1], "\x05PWM \x06NIV CLQ=OK"));
+    assert(!strcmp(lines[0], "AJUSTE V\xff\xff_  80%") && !strcmp(lines[1], "\x05PWM \x06NIV CLQ=OK"));
     tick(EV_UP); assert(e.level_pwm[1] == EL_PWM_TRAVEL + 10 && e.selection == 0);
-    for (int n = 0; n < 20; ++n) tick(EV_UP);
+    for (int n = 0; n < 80; ++n) tick(EV_UP);
     assert(e.level_pwm[1] == e.level_pwm[2]); /* medium never passes fast */
     tick(EV_RIGHT); assert(e.speed == 2);
-    for (int n = 0; n < 20; ++n) tick(EV_UP);
+    for (int n = 0; n < 80; ++n) tick(EV_UP);
     assert(e.level_pwm[2] == EL_PWM_MAX); /* never above the build cap */
     tick(EV_LEFT); tick(EV_LEFT); assert(e.speed == 0);
-    for (int n = 0; n < 30; ++n) tick(EV_DOWN);
+    for (int n = 0; n < 80; ++n) tick(EV_DOWN);
     assert(e.level_pwm[0] == EL_PWM_ADJ_MIN);
-    display_format(&e, 0, lines); assert(!strcmp(lines[0], "AJUSTE V\xff__  10%"));
+    display_format(&e, 0, lines); assert(!strcmp(lines[0], "AJUSTE V\xff__  30%"));
     /* A click leaves without starting a trip. */
     tick(EV_CONFIRM); assert(!e.adjusting && e.state == EL_IDLE && e.notice == NOTICE_NONE);
     tick(EV_UP); assert(e.selection == 1 && e.level_pwm[0] == EL_PWM_ADJ_MIN);

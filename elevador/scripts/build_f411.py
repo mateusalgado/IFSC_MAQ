@@ -28,7 +28,7 @@ if args.profile == 'kit-operacao':
     for key in ('motor', 'transmissao', 'fonte', 'retencao', 'corte_independente', 'registro_bancada'):
         if not isinstance(record.get(key), str) or not record[key].strip():
             parser.error(f'missing hardware identification: {key}')
-    if record.get('perfil_verificado') != 'F411CEU6-25MHz-L298N-5kHz':
+    if record.get('perfil_verificado') != 'F411CEU6-25MHz-L298N-1kHz':
         parser.error('this driver requires the verified F411/L298N bench profile')
     for key, macro, maximum in [('referencia_pct', 'EL_PWM_HOME', 100),
                                 ('baixa_pct', 'EL_PWM_SLOW', 100),

@@ -30,7 +30,8 @@ int main(void) {
                 assert((s.port_b_bsrr & 0xffffu) == pins);
                 assert((s.port_b_bsrr >> 16) == (KIT_DIRECTION_BITS ^ pins));
                 assert(s.compare == (active ? pwm * KIT_PWM_COUNTS / 1000u : 0u));
-                assert(s.compare < KIT_PWM_COUNTS && KIT_PWM_COUNTS <= 65536u);
+                /* compare == counts at 100 %: CCR1 > ARR keeps ENA high the whole period. */
+                assert(s.compare <= KIT_PWM_COUNTS && KIT_PWM_COUNTS <= 65536u);
             }
         }
     }

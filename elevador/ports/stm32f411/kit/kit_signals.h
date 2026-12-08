@@ -9,7 +9,11 @@
  * The L298 has no standby pin: ENA low (compare 0) is the inhibit, and the outputs coast. */
 #define KIT_CALL_PINS ((1u << 3) | (1u << 4) | (1u << 15)) /* port B, NO to ground */
 #define KIT_DIRECTION_BITS ((1u << 12) | (1u << 13))
-#define KIT_PWM_COUNTS 19200u /* TIM1 at 96 MHz, 5 kHz: the bipolar L298 switches slowly */
+/* TIM1 at 96 MHz / 5 = 19.2 MHz, 19200 counts: 1 kHz, close to the Arduino
+ * analogWrite examples for the L298N. The bipolar L298 switches slowly, so a
+ * low frequency keeps the useful part of each pulse. */
+#define KIT_PWM_PRESCALER 5u
+#define KIT_PWM_COUNTS 19200u
 /* Door servo on TIM10_CH1 (PB8): 1 MHz tick, 50 Hz frame, compare in microseconds.
  * Provisional end points; calibrate with the real servo and door. */
 #define KIT_SERVO_PRESCALER 96u /* TIM10 at 96 MHz */

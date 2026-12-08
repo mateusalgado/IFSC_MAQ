@@ -45,6 +45,7 @@ void board_peripherals_init(void) {
     HAL_NVIC_EnableIRQ(EXTI15_10_IRQn);
 
     __HAL_RCC_TIM1_CLK_ENABLE();
+    TIM1->PSC = KIT_PWM_PRESCALER - 1u;
     TIM1->ARR = KIT_PWM_COUNTS - 1u;
     TIM1->CCR1 = 0;
     TIM1->CCMR1 = TIM_CCMR1_OC1M_2 | TIM_CCMR1_OC1M_1; /* PWM mode 1 */

@@ -54,11 +54,11 @@ void display_format(const Elevator *e, uint32_t now, char lines[2][17]) {
     /* Row 1: status in a few letters. */
     switch (e->state) {
     case EL_INIT:    snprintf(b, sizeof b, "REF: SEGURE 1s"); break;
-    case EL_HOME:    snprintf(b, sizeof b, "REF    PWM %2u%%", e->motor.out.pwm / 10u); break;
+    case EL_HOME:    snprintf(b, sizeof b, "REF    PWM %3u%%", e->motor.out.pwm / 10u); break;
     case EL_IDLE:    snprintf(b, sizeof b, "PRONTO %cAND %cVEL", (char)GLYPH_UPDOWN, (char)GLYPH_LEFTRIGHT); break;
     case EL_CLOSING: snprintf(b, sizeof b, "FECHANDO PORTA"); break;
     case EL_UP:
-    case EL_DOWN:    snprintf(b, sizeof b, "%s PWM %2u%%", e->current_floor < 0 ? "ENTRE " : "ANDAR ",
+    case EL_DOWN:    snprintf(b, sizeof b, "%s PWM %3u%%", e->current_floor < 0 ? "ENTRE " : "ANDAR ",
                               e->motor.out.pwm / 10u); break;
     case EL_ARRIVAL: snprintf(b, sizeof b, "CHEGOU"); break;
     default:         snprintf(b, sizeof b, " "); break;
@@ -67,8 +67,8 @@ void display_format(const Elevator *e, uint32_t now, char lines[2][17]) {
     if (e->notice == NOTICE_SAME_FLOOR) snprintf(b, sizeof b, "JA ESTA AQUI");
     if (e->notice == NOTICE_NEED_HOME) snprintf(b, sizeof b, "SEM REF:SEGURE1s");
     if (e->state == EL_IDLE && e->adjusting) {
-        /* "AJUSTE V##_  25%" and the controls. */
-        snprintf(a, sizeof a, "AJUSTE V%s  %2u%%", bars, e->level_pwm[e->speed < 0 ? 0 : e->speed > 2 ? 2 : e->speed] / 10u);
+        /* "AJUSTE V##_  80%" and the controls. */
+        snprintf(a, sizeof a, "AJUSTE V%s %3u%%", bars, e->level_pwm[e->speed < 0 ? 0 : e->speed > 2 ? 2 : e->speed] / 10u);
         snprintf(b, sizeof b, "%cPWM %cNIV CLQ=OK", (char)GLYPH_UPDOWN, (char)GLYPH_LEFTRIGHT);
     }
     if (e->state == EL_FAULT) {

@@ -22,7 +22,7 @@ FreeRTOS usa SysTick. Não utilizar configuração F103 de `washmachine`.
 - **Indicador de andar:** segundo servo SG90, sobre a tampa da IHM, com ponteiro e
   mostrador impressos. Sinal em PB9 (TIM11_CH1, 50 Hz). Alimentar em 5 V pela mesma
   fonte do servo da porta, com GND comum.
-- **Potência:** módulo de ponte H dupla L298N. Canal A: ENA em PA8 (PWM de 5 kHz),
+- **Potência:** módulo de ponte H dupla L298N. Canal A: ENA em PA8 (PWM de 1 kHz),
   IN1 em PB12, IN2 em PB13, OUT1/OUT2 no motor TT. Tirar o jumper de ENA e pôr um
   resistor de 10 kΩ de ENA para GND (o canal B fica livre, com o jumper): durante o reset os pinos do STM32
   flutuam e a entrada da L298 lida como alta ligaria a ponte. Entradas aceitam 3,3 V
@@ -60,7 +60,7 @@ pull-ups, polaridades e conflitos do esquema físico continuam pendentes.
 - PA3, PA4, PA5: sensores dos andares 0, 1 e 2, GPIO.
 - PB0 e PB1: limites inferior e superior, GPIO/EXTI0 e EXTI1 se necessário.
 - PB10: parada, GPIO/EXTI10 se necessário.
-- PA8: ENA da L298N, PWM TIM1_CH1, AF1, 5 kHz (ARR 19200 a 96 MHz). Fica em saída
+- PA8: ENA da L298N, PWM TIM1_CH1, AF1, 1 kHz (PSC 5, ARR 19200 a 96 MHz), como os exemplos de analogWrite. Fica em saída
   baixa desde o início do boot até o TIM1 assumir.
 - PB12/PB13: IN1/IN2 da L298N (direção). PB14 fica livre: a L298 não tem pino de espera.
 - PB6/PB7: I²C1 SCL/SDA, AF4, para o LCD.
