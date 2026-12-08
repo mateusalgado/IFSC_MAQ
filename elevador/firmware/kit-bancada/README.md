@@ -9,7 +9,7 @@ Esta imagem usa STM32F411CEU6, cristal externo de 25 MHz, joystick em PA0 (andar
 **SHA-256**
 
 ```text
-236d6924cca23ea9fd07bfdff5f5f2ec3b68583e801c013ca87bd7a7d0fcb904
+6b6a6904fd2a74a458f31893b5338933939e41e1fd6ba9a521ea7df5bc6a8076
 ```
 
 Para conferir o arquivo no Windows, execute na pasta `elevador`:
@@ -18,6 +18,6 @@ Para conferir o arquivo no Windows, execute na pasta `elevador`:
 Get-FileHash firmware/kit-bancada/elevador-kit-bancada.hex -Algorithm SHA256
 ```
 
-O HEX contém endereços de Flash a partir de `0x08000000`. Tamanho do arquivo, com os finais de linha originais do compilador, 79.920 bytes. Os resultados de testes e compilação desta versão estão no [registro da nova tela do LCD](../../docs/VALIDACAO_LCD_2026-12-08.md). O indicador de andar está no [registro do indicador](../../docs/VALIDACAO_INDICADOR_2026-12-08.md). A troca para a L298N está no [registro da L298N](../../docs/VALIDACAO_L298N_2026-12-08.md). A versão com a TB6612 está no [registro das velocidades e do ventilador](../../docs/VALIDACAO_VELOCIDADE_VENTILADOR_2026-12-02.md), e a anterior, sem ventilador, está no [registro da IHM](../../docs/VALIDACAO_IHM_2026-11-25.md). A versão anterior, sem porta, está no [registro da publicação](../../docs/VALIDACAO_PUBLICACAO_2026-11-06.md).
+O HEX contém endereços de Flash a partir de `0x08000000`. Tamanho do arquivo, com os finais de linha originais do compilador, 81.106 bytes. Os resultados de testes e compilação desta versão estão no [registro da nova tela do LCD e do ajuste de PWM](../../docs/VALIDACAO_LCD_2026-12-08.md). O indicador de andar está no [registro do indicador](../../docs/VALIDACAO_INDICADOR_2026-12-08.md). A troca para a L298N está no [registro da L298N](../../docs/VALIDACAO_L298N_2026-12-08.md). A versão com a TB6612 está no [registro das velocidades e do ventilador](../../docs/VALIDACAO_VELOCIDADE_VENTILADOR_2026-12-02.md), e a anterior, sem ventilador, está no [registro da IHM](../../docs/VALIDACAO_IHM_2026-11-25.md). A versão anterior, sem porta, está no [registro da publicação](../../docs/VALIDACAO_PUBLICACAO_2026-11-06.md).
 
 Para recompilar, execute `python scripts/build_f411.py --profile kit-bancada --cc <compilador>` na pasta `elevador`. A saída fica em `build/f411/kit-bancada/`. Atualize o HEX distribuído e seu hash sempre que publicar uma nova versão das fontes.

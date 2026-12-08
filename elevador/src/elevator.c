@@ -6,6 +6,7 @@ static int floor_number(uint8_t bits) {
 }
 static void state(Elevator *e, ElState next, uint32_t now) {
     e->state = next; e->state_ms = now; ++e->revision;
+    e->adjusting = false; /* adjust mode never survives leaving EL_IDLE */
 }
 static void notice(Elevator *e, ElNotice n, uint32_t now) {
     e->notice = n; e->notice_ms = now; ++e->revision;
@@ -36,6 +37,7 @@ void elevator_init(Elevator *e, uint32_t now) {
     memset(e, 0, sizeof *e);
     e->last_floor = e->current_floor = e->destination = -1;
     e->speed = 1;
+    for (int n = 0; n < 3; ++n) e->level_pwm[n] = elevator_speed_pwm(n);
     e->last_ms = e->state_ms = e->door_ms = now;
     motor_init(&e->motor, now);
 }
@@ -62,11 +64,36 @@ static void homing(Elevator *e, InputEvent event, uint32_t now) {
     if (!door_closed(e, now)) { motor_stop(&e->motor, now, MOTOR_NORMAL); return; }
     motor_step(&e->motor, now, -1, EL_PWM_HOME);
 }
+/* HMI adjust mode: up/down change the PWM of the chosen level by 1 %, left/right
+ * choose the level, a click or a long press leaves. Levels stay ordered
+ * slow <= medium <= fast inside [EL_PWM_ADJ_MIN, EL_PWM_MAX].
+ * Returns false only for a floor call, which leaves the mode and is served. */
+static bool adjust(Elevator *e, InputEvent event) {
+    int n = e->speed;
+    unsigned low = n > 0 ? e->level_pwm[n - 1] : EL_PWM_ADJ_MIN;
+    unsigned high = n < 2 ? e->level_pwm[n + 1] : EL_PWM_MAX;
+    unsigned pwm = e->level_pwm[n];
+    switch (event) {
+    case EV_UP:    pwm = pwm + EL_PWM_ADJ_STEP > high ? high : pwm + EL_PWM_ADJ_STEP; break;
+    case EV_DOWN:  pwm = pwm < low + EL_PWM_ADJ_STEP ? low : pwm - EL_PWM_ADJ_STEP; break;
+    case EV_RIGHT: if (n < 2) ++e->speed; break;
+    case EV_LEFT:  if (n > 0) --e->speed; break;
+    case EV_CONFIRM:
+    case EV_LONG:  e->adjusting = false; break;
+    case EV_CALL0: case EV_CALL1: case EV_CALL2: e->adjusting = false; return false;
+    default: return true;
+    }
+    e->level_pwm[n] = (uint16_t)pwm; ++e->revision;
+    return true;
+}
 static void idle(Elevator *e, InputEvent event, uint32_t now) {
     if (e->current_floor != e->last_floor || !e->referenced) {
         fail(e, FAULT_POSITION, now); return;
     }
     door(e, true, now);
+    if (e->adjusting) {
+        if (adjust(e, event)) return; /* a floor call leaves the mode and is served */
+    } else if (event == EV_LONG) { e->adjusting = true; ++e->revision; return; }
     if (event == EV_UP && e->selection < 2) { ++e->selection; ++e->revision; }
     if (event == EV_DOWN && e->selection > 0) { --e->selection; ++e->revision; }
     if (event == EV_RIGHT && e->speed < 2) { ++e->speed; ++e->revision; }
@@ -109,7 +136,7 @@ static void moving(Elevator *e, InputEvent event, uint32_t now) {
     if (e->current_floor >= 0 && (uint32_t)(now - e->floor_ms) >= EL_DEPART_TIMEOUT_MS) {
         fail(e, FAULT_SENSOR, now); return;
     }
-    motor_step(&e->motor, now, direction, elevator_speed_pwm(e->speed));
+    motor_step(&e->motor, now, direction, e->level_pwm[e->speed < 0 ? 0 : e->speed > 2 ? 2 : e->speed]);
 }
 static void arrival(Elevator *e, InputEvent event, uint32_t now) {
     refuse(e, event, now);

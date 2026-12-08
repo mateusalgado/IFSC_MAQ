@@ -339,6 +339,36 @@ static void test_speed(void) {
     /* The level cannot change during a trip; joystick moves are ignored. */
     tick(EV_LEFT); assert(e.speed == 2 && e.notice == NOTICE_NONE);
 }
+/* HMI adjust mode: long press while stopped, 1 % steps, ordered levels, 10..30 %. */
+static void test_adjust(void) {
+    char lines[2][17];
+    home(); tick(EV_LONG); assert(e.adjusting && e.state == EL_IDLE && e.door_open);
+    display_format(&e, 0, lines);
+    assert(!strcmp(lines[0], "AJUSTE V\xff\xff_  25%") && !strcmp(lines[1], "\x05PWM \x06NIV CLQ=OK"));
+    tick(EV_UP); assert(e.level_pwm[1] == EL_PWM_TRAVEL + 10 && e.selection == 0);
+    for (int n = 0; n < 20; ++n) tick(EV_UP);
+    assert(e.level_pwm[1] == e.level_pwm[2]); /* medium never passes fast */
+    tick(EV_RIGHT); assert(e.speed == 2);
+    for (int n = 0; n < 20; ++n) tick(EV_UP);
+    assert(e.level_pwm[2] == EL_PWM_MAX); /* never above the build cap */
+    tick(EV_LEFT); tick(EV_LEFT); assert(e.speed == 0);
+    for (int n = 0; n < 30; ++n) tick(EV_DOWN);
+    assert(e.level_pwm[0] == EL_PWM_ADJ_MIN);
+    display_format(&e, 0, lines); assert(!strcmp(lines[0], "AJUSTE V\xff__  10%"));
+    /* A click leaves without starting a trip. */
+    tick(EV_CONFIRM); assert(!e.adjusting && e.state == EL_IDLE && e.notice == NOTICE_NONE);
+    tick(EV_UP); assert(e.selection == 1 && e.level_pwm[0] == EL_PWM_ADJ_MIN);
+    /* The adjusted level is used on the next trip and kept after re-homing. */
+    depart(EL_UP); s.floors = 0; wait_ms(3000);
+    assert(e.state == EL_UP && e.motor.out.pwm == EL_PWM_ADJ_MIN);
+    s.floors = 2; tick(EV_NONE); wait_ms(EL_ARRIVAL_MS + 10); assert(e.state == EL_IDLE);
+    /* A floor call leaves the mode and is served. */
+    tick(EV_LONG); assert(e.adjusting);
+    tick(EV_CALL0); assert(!e.adjusting && e.state == EL_CLOSING && e.destination == 0);
+    /* Any fault ends the mode. */
+    home(); tick(EV_LONG); assert(e.adjusting);
+    s.stop = true; tick(EV_NONE); assert(e.state == EL_FAULT && !e.adjusting);
+}
 static void test_speed_inputs(void) {
     Inputs i; Sensors out; RawInputs r = neutral(); inputs_init(&i, 0);
     unsigned seen[EV_COUNT] = {0}; uint32_t t;
@@ -371,6 +401,6 @@ int main(void) {
     RUN(test_display); RUN(test_safety_sweep); RUN(test_integrated_raw_trip);
     RUN(test_fault_requires_new_press); RUN(test_door); RUN(test_door_display);
     RUN(test_calls); RUN(test_call_inputs); RUN(test_call_trip_raw);
-    RUN(test_speed); RUN(test_speed_inputs); RUN(test_indicator);
+    RUN(test_speed); RUN(test_adjust); RUN(test_speed_inputs); RUN(test_indicator);
     printf("%u test groups passed\n", tests); return 0;
 }

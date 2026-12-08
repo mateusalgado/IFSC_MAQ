@@ -12,6 +12,10 @@ typedef struct {
     ElNotice notice;
     int last_floor, current_floor, destination, selection;
     int speed; /* travel speed level 0 slow, 1 medium, 2 fast */
+    /* PWM command of each level, permille. Starts at the build values and can be
+     * changed from the HMI in adjust mode; kept until power-off. */
+    uint16_t level_pwm[3];
+    bool adjusting; /* adjust mode, only while EL_IDLE */
     bool referenced;
     bool door_open; /* servo command; no position feedback */
     uint32_t state_ms, last_ms, floor_ms, notice_ms, door_ms, revision;
@@ -22,6 +26,7 @@ void elevator_step(Elevator *e, const Sensors *s, InputEvent event, uint32_t now
 /* Floor shown by the dial servo in the HMI: the last confirmed floor while
  * referenced, -1 ("?") before referencing and in faults. */
 int elevator_indicator(const Elevator *e);
+/* Build-time PWM of a speed level, permille. */
 uint16_t elevator_speed_pwm(int speed);
 const char *elevator_speed_name(int speed);
 const char *elevator_state_name(ElState state);

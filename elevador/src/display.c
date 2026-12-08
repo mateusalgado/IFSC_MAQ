@@ -66,6 +66,11 @@ void display_format(const Elevator *e, uint32_t now, char lines[2][17]) {
     if (e->notice == NOTICE_BUSY) snprintf(b, sizeof b, "OCUPADO");
     if (e->notice == NOTICE_SAME_FLOOR) snprintf(b, sizeof b, "JA ESTA AQUI");
     if (e->notice == NOTICE_NEED_HOME) snprintf(b, sizeof b, "SEM REF:SEGURE1s");
+    if (e->state == EL_IDLE && e->adjusting) {
+        /* "AJUSTE V##_  25%" and the controls. */
+        snprintf(a, sizeof a, "AJUSTE V%s  %2u%%", bars, e->level_pwm[e->speed < 0 ? 0 : e->speed > 2 ? 2 : e->speed] / 10u);
+        snprintf(b, sizeof b, "%cPWM %cNIV CLQ=OK", (char)GLYPH_UPDOWN, (char)GLYPH_LEFTRIGHT);
+    }
     if (e->state == EL_FAULT) {
         snprintf(a, sizeof a, "!%s %s", display_fault_code(e->fault), fault_text(e->fault));
         snprintf(b, sizeof b, "SEGURE 1s=RESET");

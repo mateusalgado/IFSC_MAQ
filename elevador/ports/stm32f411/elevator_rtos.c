@@ -78,11 +78,13 @@ static void log_task(void *arg) {
         taskEXIT_CRITICAL();
         if (!available) { ++usb_dropped; continue; }
         int len = snprintf((char *)tx, sizeof tx,
-            "ms=%lu state=%s fault=%s last=%d dest=%d pwm=%u door=%u speed=%d ind=%d notice=%u lost=%lu usb_lost=%lu "
+            "ms=%lu state=%s fault=%s last=%d dest=%d pwm=%u door=%u speed=%d lv=%u/%u/%u adj=%u ind=%d notice=%u lost=%lu usb_lost=%lu "
             "adc=%u adc_x=%u btn=%u floors=%u calls=%u low=%u high=%u stop=%u valid=%u\r\n",
             (unsigned long)s.now, elevator_state_name(s.elevator.state),
             elevator_fault_name(s.elevator.fault), s.elevator.last_floor,
-            s.elevator.destination, s.elevator.motor.out.pwm / 10u, (unsigned)s.elevator.door_open, s.elevator.speed, elevator_indicator(&s.elevator),
+            s.elevator.destination, s.elevator.motor.out.pwm / 10u, (unsigned)s.elevator.door_open, s.elevator.speed,
+            s.elevator.level_pwm[0] / 10u, s.elevator.level_pwm[1] / 10u, s.elevator.level_pwm[2] / 10u,
+            (unsigned)s.elevator.adjusting, elevator_indicator(&s.elevator),
             (unsigned)s.elevator.notice, (unsigned long)s.dropped, (unsigned long)usb_dropped,
             (unsigned)s.raw.joystick, (unsigned)s.raw.joystick_x, (unsigned)s.raw.button, (unsigned)s.raw.floors, (unsigned)s.raw.calls,
             (unsigned)s.raw.lower_limit, (unsigned)s.raw.upper_limit, (unsigned)s.raw.stop,

@@ -25,12 +25,17 @@
 #error Missing commissioned motor parameters
 #endif
 #endif
+#define EL_PWM_ADJ_MIN 100u /* lowest level PWM accepted by the HMI adjust mode */
+#define EL_PWM_ADJ_STEP 10u /* one joystick move = 1 % */
 #define EL_ADC_CENTER 2048
 #define EL_ADC_DEADZONE 250
 #define EL_ADC_TRIGGER 700
 #define EL_LCD_MS 100u
 #define EL_LOG_QUEUE_LENGTH 16u
 #define EL_LOG_PERIOD_MS 1000u
+#if EL_PWM_ADJ_MIN > EL_PWM_SLOW || EL_PWM_ADJ_STEP == 0
+#error "the HMI PWM adjustment limits are inconsistent"
+#endif
 #if EL_PWM_HOME > EL_PWM_MAX || EL_PWM_TRAVEL > EL_PWM_MAX || EL_PWM_SLOW > EL_PWM_TRAVEL || \
     EL_PWM_TRAVEL > EL_PWM_FAST || EL_PWM_FAST > EL_PWM_MAX || EL_PWM_MAX > 1000
 #error Invalid provisional motor limits
