@@ -1,5 +1,17 @@
-/ELETRICA-PREDIAL/
-/PWM/
+# --- material de terceiros: nao vai para o repositorio ---
+# Normas ABNT e Celesc sao publicacoes pagas; a apostila e as apresentacoes sao
+# do Prof. Mussoi; os desenhos de referencia sao de outros alunos.
+/ELETRICA-PREDIAL/NORMAS/
+/ELETRICA-PREDIAL/MATERIAL/
+/ELETRICA-PREDIAL/DESENHOS_REF/
+/ELETRICA-PREDIAL/ESTUDO_TRANSFORMADORES/
+*.docm
+
+# --- gerados pelos scripts: refazer com 90_SCRIPTS/ ---
+**/tmp/
+_*.png
+
+# --- comuns ---
 **/build/
 **/__pycache__/
 *.pyc

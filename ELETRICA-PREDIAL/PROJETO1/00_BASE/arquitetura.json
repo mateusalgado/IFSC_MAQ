@@ -1,0 +1,98 @@
+{
+  "_comentario": "Base arquitetonica do galpao. Unidades em METROS. Origem (0,0) = quina EXTERNA superior-esquerda. X cresce para a direita, Y cresce para BAIXO (convencao de imagem). O gerador inverte Y para o DXF.",
+  "edificacao": { "largura": 15.00, "altura": 12.00, "espessura_parede": 0.15, "pe_direito": 4.00, "pe_direito_escritorio": 2.80 },
+
+  "eixos_x": {
+    "ext_esq": 0.00, "int_esq": 0.15,
+    "div_com_tec_a": 4.09, "div_com_tec_b": 4.25,
+    "pilar_centro": 7.69,
+    "div_tec_reu_a": 8.90, "div_tec_reu_b": 9.04,
+    "vao_prod_a": 9.35, "vao_prod_b": 10.37,
+    "copa_esq_a": 11.00, "copa_esq_b": 11.13,
+    "reu_dir_a": 11.75, "reu_dir_b": 11.89,
+    "banh_esq_a": 12.73, "banh_esq_b": 12.83,
+    "div_copa_almox_a": 13.25, "div_copa_almox_b": 13.39,
+    "boxe_chuveiro": 14.02,
+    "int_dir": 14.85, "ext_dir": 15.00
+  },
+  "eixos_y": {
+    "ext_sup": 0.00, "int_sup": 0.17,
+    "interm_a": 5.56, "interm_b": 5.71,
+    "ini_div_com_tec": 6.70,
+    "fim_div_copa_almox": 7.20,
+    "banh_sup_a": 8.25, "banh_sup_b": 8.39,
+    "div_banh_a": 9.71, "div_banh_b": 9.84,
+    "int_inf": 11.83, "ext_inf": 12.00
+  },
+
+  "paredes": [
+    { "id": "PE-N",  "nome": "Parede externa Norte",        "x1": 0.00,  "y1": 0.00,  "x2": 15.00, "y2": 0.17 },
+    { "id": "PE-S",  "nome": "Parede externa Sul",          "x1": 0.00,  "y1": 11.83, "x2": 15.00, "y2": 12.00 },
+    { "id": "PE-O",  "nome": "Parede externa Oeste",        "x1": 0.00,  "y1": 0.00,  "x2": 0.15,  "y2": 12.00 },
+    { "id": "PE-L",  "nome": "Parede externa Leste",        "x1": 14.85, "y1": 0.00,  "x2": 15.00, "y2": 12.00 },
+    { "id": "PI-1a", "nome": "Parede intermediaria (oeste do vao)", "x1": 0.00, "y1": 5.56, "x2": 9.35, "y2": 5.71 },
+    { "id": "PI-1b", "nome": "Parede intermediaria (leste do vao)", "x1": 10.37, "y1": 5.56, "x2": 15.00, "y2": 5.71 },
+    { "id": "DV-1",  "nome": "Divisoria Comercial|Tecnico", "x1": 4.09,  "y1": 6.70,  "x2": 4.25,  "y2": 11.83 },
+    { "id": "DV-2",  "nome": "Divisoria Tecnico|Reuniao",   "x1": 8.90,  "y1": 8.19,  "x2": 9.04,  "y2": 11.83 },
+    { "id": "DV-3",  "nome": "Parede esquerda da Copa",     "x1": 11.00, "y1": 5.71,  "x2": 11.13, "y2": 7.20 },
+    { "id": "DV-4",  "nome": "Divisoria Copa|Almoxarifado", "x1": 13.25, "y1": 5.71,  "x2": 13.39, "y2": 7.20 },
+    { "id": "DV-5",  "nome": "Parede superior da Reuniao",  "x1": 9.72,  "y1": 8.25,  "x2": 11.89, "y2": 8.39 },
+    { "id": "DV-6",  "nome": "Parede direita da Reuniao",   "x1": 11.75, "y1": 8.39,  "x2": 11.89, "y2": 11.83 },
+    { "id": "DV-7",  "nome": "Parede superior dos Banheiros","x1": 12.73, "y1": 8.25, "x2": 14.85, "y2": 8.39 },
+    { "id": "DV-8",  "nome": "Jamba esq. Banheiro 1",       "x1": 12.73, "y1": 8.25,  "x2": 12.83, "y2": 8.85 },
+    { "id": "DV-9",  "nome": "Divisoria Banheiro 1|2",      "x1": 12.73, "y1": 9.71,  "x2": 14.85, "y2": 9.84 },
+    { "id": "DV-10", "nome": "Jamba esq. Banheiro 2",       "x1": 12.73, "y1": 9.84,  "x2": 12.83, "y2": 10.45 }
+  ],
+
+  "divisorias_leves": [
+    { "id": "BX-1", "nome": "Divisoria do boxe do chuveiro", "x1": 14.00, "y1": 9.84, "x2": 14.04, "y2": 11.83 }
+  ],
+
+  "pilares": [
+    { "cx": 0.15,  "cy": 0.15,  "lado": 0.31 },
+    { "cx": 7.69,  "cy": 0.15,  "lado": 0.31 },
+    { "cx": 14.85, "cy": 0.15,  "lado": 0.31 },
+    { "cx": 0.15,  "cy": 5.63,  "lado": 0.31 },
+    { "cx": 7.69,  "cy": 5.63,  "lado": 0.31 },
+    { "cx": 14.85, "cy": 5.63,  "lado": 0.31 },
+    { "cx": 0.15,  "cy": 11.85, "lado": 0.31 },
+    { "cx": 14.85, "cy": 11.85, "lado": 0.31 }
+  ],
+
+  "esquadrias": [
+    { "tipo": "janela", "parede": "PE-N", "x1": 1.34,  "x2": 3.26,  "y": 0.085, "ambiente": "Producao" },
+    { "tipo": "janela", "parede": "PE-N", "x1": 4.95,  "x2": 6.81,  "y": 0.085, "ambiente": "Producao" },
+    { "tipo": "janela", "parede": "PE-N", "x1": 8.55,  "x2": 10.42, "y": 0.085, "ambiente": "Producao" },
+    { "tipo": "janela", "parede": "PE-N", "x1": 11.91, "x2": 13.67, "y": 0.085, "ambiente": "Producao" },
+    { "tipo": "janela", "parede": "PE-S", "x1": 1.34,  "x2": 3.26,  "y": 11.915, "ambiente": "Dept. Comercial" },
+    { "tipo": "janela", "parede": "PE-S", "x1": 4.95,  "x2": 6.81,  "y": 11.915, "ambiente": "Dept. Tecnico" },
+    { "tipo": "janela", "parede": "PE-S", "x1": 9.60,  "x2": 11.20, "y": 11.915, "ambiente": "Reuniao" }
+  ],
+
+  "vaos_passagem": [
+    { "id": "V-1", "nome": "Vao Producao <-> Escritorios", "x1": 9.35, "x2": 10.37, "y1": 5.56, "y2": 5.71, "largura": 1.02 },
+    { "id": "V-2", "nome": "Vao Comercial <-> Tecnico",    "x1": 4.09, "x2": 4.25, "y1": 5.71, "y2": 6.70, "largura": 0.99 },
+    { "id": "V-3", "nome": "Porta Tecnico -> Reuniao",     "x1": 9.04, "x2": 9.72, "y1": 8.25, "y2": 8.39, "largura": 0.68 },
+    { "id": "V-4", "nome": "Porta Banheiro 1",             "x1": 12.73, "x2": 12.83, "y1": 8.85, "y2": 9.71, "largura": 0.86 },
+    { "id": "V-5", "nome": "Porta Banheiro 2",             "x1": 12.73, "x2": 12.83, "y1": 10.45, "y2": 11.83, "largura": 0.90 },
+    { "id": "V-6", "nome": "Abertura Copa",                "x1": 11.13, "x2": 13.25, "y1": 7.20, "y2": 8.25, "largura": 2.12 },
+    { "id": "V-7", "nome": "Abertura Almoxarifado",        "x1": 13.39, "x2": 14.85, "y1": 7.20, "y2": 8.25, "largura": 1.46 }
+  ],
+
+  "ambientes": [
+    { "id": "PROD",  "nome": "PRODUCAO",        "x1": 0.15,  "y1": 0.17, "x2": 14.85, "y2": 5.56,  "area": 79.38, "perimetro": 40.20, "zona": "producao",   "temp_amb": 40 },
+    { "id": "COM",   "nome": "DEPT. COMERCIAL", "x1": 0.15,  "y1": 5.71, "x2": 4.09,  "y2": 11.83, "area": 24.10, "perimetro": 20.10, "zona": "escritorio", "temp_amb": 30 },
+    { "id": "TEC",   "nome": "DEPT. TECNICO",   "x1": 4.25,  "y1": 5.71, "x2": 8.90,  "y2": 11.83, "area": 28.37, "perimetro": 21.50, "zona": "escritorio", "temp_amb": 30 },
+    { "id": "REU",   "nome": "REUNIAO",         "x1": 9.04,  "y1": 8.39, "x2": 11.75, "y2": 11.83, "area": 9.32,  "perimetro": 12.30, "zona": "escritorio", "temp_amb": 30 },
+    { "id": "COPA",  "nome": "COPA",            "x1": 11.13, "y1": 5.71, "x2": 13.25, "y2": 8.25,  "area": 5.41,  "perimetro": 9.34,  "zona": "escritorio", "temp_amb": 30 },
+    { "id": "ALMOX", "nome": "ALMOXARIFADO",    "x1": 13.39, "y1": 5.71, "x2": 14.85, "y2": 8.25,  "area": 3.70,  "perimetro": 8.00,  "zona": "escritorio", "temp_amb": 30 },
+    { "id": "BAN1",  "nome": "BANHEIRO 1",      "x1": 12.83, "y1": 8.39, "x2": 14.85, "y2": 9.71,  "area": 2.70,  "perimetro": 6.70,  "zona": "escritorio", "temp_amb": 30 },
+    { "id": "BAN2",  "nome": "BANHEIRO 2",      "x1": 12.83, "y1": 9.84, "x2": 14.85, "y2": 11.83, "area": 4.00,  "perimetro": 8.00,  "zona": "escritorio", "temp_amb": 30, "obs": "possui boxe de chuveiro em x>=14.02" },
+    { "id": "CIRC",  "nome": "CIRCULACAO",      "x1": 9.04,  "y1": 5.71, "x2": 11.00, "y2": 8.25,  "area": 8.00,  "perimetro": 17.90, "zona": "escritorio", "temp_amb": 30, "obs": "ambiente em L: trecho A x[9.04;11.00] y[5.71;8.25] + trecho B x[11.89;12.73] y[8.25;11.83]" }
+  ],
+
+  "pontos_notaveis": {
+    "QM":  { "x": 4.00,  "y": -0.35, "descricao": "Quadro de Medicao - face EXTERNA da parede Norte, conforme planta do descritivo" },
+    "chuveiro": { "x": 14.00, "y": 10.90, "descricao": "Ponto de chuveiro indicado na planta (boxe do Banheiro 2)" }
+  }
+}

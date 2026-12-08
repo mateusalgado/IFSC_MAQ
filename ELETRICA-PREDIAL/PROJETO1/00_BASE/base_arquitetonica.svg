@@ -1,0 +1,87 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1020.00' height='840.00' viewBox='0 0 1020.00 840.00'>
+<rect width='100%' height='100%' fill='white'/>
+<g id='paredes' fill='#111' stroke='none'>
+<rect x='0.00' y='0.00' width='900.00' height='10.20'><title>PE-N - Parede externa Norte</title></rect>
+<rect x='0.00' y='721.63' width='900.00' height='10.20'><title>PE-S - Parede externa Sul</title></rect>
+<rect x='0.00' y='0.00' width='9.00' height='720.00'><title>PE-O - Parede externa Oeste</title></rect>
+<rect x='905.85' y='0.00' width='9.00' height='720.00'><title>PE-L - Parede externa Leste</title></rect>
+<rect x='0.00' y='339.16' width='561.00' height='9.00'><title>PI-1a - Parede intermediaria (oeste do vao)</title></rect>
+<rect x='632.57' y='339.16' width='277.80' height='9.00'><title>PI-1b - Parede intermediaria (leste do vao)</title></rect>
+<rect x='249.49' y='408.70' width='9.60' height='307.80'><title>DV-1 - Divisoria Comercial|Tecnico</title></rect>
+<rect x='542.90' y='499.59' width='8.40' height='218.40'><title>DV-2 - Divisoria Tecnico|Reuniao</title></rect>
+<rect x='671.00' y='348.31' width='7.80' height='89.40'><title>DV-3 - Parede esquerda da Copa</title></rect>
+<rect x='808.25' y='348.31' width='8.40' height='89.40'><title>DV-4 - Divisoria Copa|Almoxarifado</title></rect>
+<rect x='592.92' y='503.25' width='130.20' height='8.40'><title>DV-5 - Parede superior da Reuniao</title></rect>
+<rect x='716.75' y='511.79' width='8.40' height='206.40'><title>DV-6 - Parede direita da Reuniao</title></rect>
+<rect x='776.53' y='503.25' width='127.20' height='8.40'><title>DV-7 - Parede superior dos Banheiros</title></rect>
+<rect x='776.53' y='503.25' width='6.00' height='36.00'><title>DV-8 - Jamba esq. Banheiro 1</title></rect>
+<rect x='776.53' y='592.31' width='127.20' height='7.80'><title>DV-9 - Divisoria Banheiro 1|2</title></rect>
+<rect x='776.53' y='600.24' width='6.00' height='36.60'><title>DV-10 - Jamba esq. Banheiro 2</title></rect>
+</g>
+<g id='divisorias_leves' fill='#666'>
+<rect x='854.00' y='600.24' width='2.40' height='119.40'/>
+</g>
+<g id='pilares' fill='#000'>
+<rect x='-0.30' y='-0.30' width='18.60' height='18.60'/>
+<rect x='147.69' y='-0.10' width='5.77' height='5.77'/>
+<rect x='99.49' y='-0.03' width='1.79' height='1.79'/>
+<rect x='-0.01' y='15.28' width='0.55' height='0.55'/>
+<rect x='11.68' y='8.49' width='0.17' height='0.17'/>
+<rect x='17.19' y='6.41' width='0.05' height='0.05'/>
+<rect x='-0.01' y='12.28' width='0.02' height='0.02'/>
+<rect x='14.99' y='11.93' width='0.01' height='0.01'/>
+</g>
+<g id='esquadrias' stroke='#0a0' stroke-width='2' fill='none'>
+<line x1='1.35' y1='0.09' x2='3.29' y2='0.09'/>
+<line x1='5.00' y1='0.09' x2='6.88' y2='0.09'/>
+<line x1='8.64' y1='0.09' x2='10.52' y2='0.09'/>
+<line x1='12.03' y1='0.09' x2='13.81' y2='0.09'/>
+<line x1='1.35' y1='12.03' x2='3.29' y2='12.03'/>
+<line x1='5.00' y1='12.03' x2='6.88' y2='12.03'/>
+<line x1='9.70' y1='12.03' x2='11.31' y2='12.03'/>
+</g>
+<g id='vaos' stroke='#e60' stroke-width='2' fill='none' stroke-dasharray='6 4'>
+<rect x='9.44' y='5.62' width='0.01' height='0.00'><title>V-1 - Vao Producao <-> Escritorios (1.02 m)</title></rect>
+<rect x='4.13' y='5.77' width='0.00' height='0.01'><title>V-2 - Vao Comercial <-> Tecnico (0.99 m)</title></rect>
+<rect x='9.13' y='8.33' width='0.01' height='0.00'><title>V-3 - Porta Tecnico -> Reuniao (0.68 m)</title></rect>
+<rect x='12.86' y='8.94' width='0.00' height='0.01'><title>V-4 - Porta Banheiro 1 (0.86 m)</title></rect>
+<rect x='12.86' y='10.55' width='0.00' height='0.01'><title>V-5 - Porta Banheiro 2 (0.90 m)</title></rect>
+<rect x='11.24' y='7.27' width='0.02' height='0.01'><title>V-6 - Abertura Copa (2.12 m)</title></rect>
+<rect x='13.52' y='7.27' width='0.01' height='0.01'><title>V-7 - Abertura Almoxarifado (1.46 m)</title></rect>
+</g>
+<g id='ambientes'>
+<rect x='0.15' y='0.17' width='0.15' height='0.05' fill='#fff3e0' opacity='0.55'/>
+<text x='0.22' y='0.20' font-family='Arial' font-size='13' text-anchor='middle' fill='#222'>PRODUCAO</text>
+<text x='0.22' y='15.20' font-family='Arial' font-size='11' text-anchor='middle' fill='#666'>79.38 m2 | perim 40.20 m</text>
+<rect x='0.15' y='5.77' width='0.04' height='0.06' fill='#e3f2fd' opacity='0.55'/>
+<text x='0.17' y='5.80' font-family='Arial' font-size='13' text-anchor='middle' fill='#222'>DEPT. COMERCIAL</text>
+<text x='0.17' y='20.80' font-family='Arial' font-size='11' text-anchor='middle' fill='#666'>24.10 m2 | perim 20.10 m</text>
+<rect x='4.29' y='5.77' width='0.05' height='0.06' fill='#e3f2fd' opacity='0.55'/>
+<text x='4.32' y='5.80' font-family='Arial' font-size='13' text-anchor='middle' fill='#222'>DEPT. TECNICO</text>
+<text x='4.32' y='20.80' font-family='Arial' font-size='11' text-anchor='middle' fill='#666'>28.37 m2 | perim 21.50 m</text>
+<rect x='9.13' y='8.47' width='0.03' height='0.03' fill='#e3f2fd' opacity='0.55'/>
+<text x='9.14' y='8.48' font-family='Arial' font-size='13' text-anchor='middle' fill='#222'>REUNIAO</text>
+<text x='9.14' y='23.48' font-family='Arial' font-size='11' text-anchor='middle' fill='#666'>9.32 m2 | perim 12.30 m</text>
+<rect x='11.24' y='5.77' width='0.02' height='0.03' fill='#e3f2fd' opacity='0.55'/>
+<text x='11.25' y='5.78' font-family='Arial' font-size='13' text-anchor='middle' fill='#222'>COPA</text>
+<text x='11.25' y='20.78' font-family='Arial' font-size='11' text-anchor='middle' fill='#666'>5.41 m2 | perim 9.34 m</text>
+<rect x='13.52' y='5.77' width='0.01' height='0.03' fill='#e3f2fd' opacity='0.55'/>
+<text x='13.52' y='5.78' font-family='Arial' font-size='13' text-anchor='middle' fill='#222'>ALMOXARIFADO</text>
+<text x='13.52' y='20.78' font-family='Arial' font-size='11' text-anchor='middle' fill='#666'>3.70 m2 | perim 8.00 m</text>
+<rect x='12.96' y='8.47' width='0.02' height='0.01' fill='#e3f2fd' opacity='0.55'/>
+<text x='12.97' y='8.48' font-family='Arial' font-size='13' text-anchor='middle' fill='#222'>BANHEIRO 1</text>
+<text x='12.97' y='23.48' font-family='Arial' font-size='11' text-anchor='middle' fill='#666'>2.70 m2 | perim 6.70 m</text>
+<rect x='12.96' y='9.94' width='0.02' height='0.02' fill='#e3f2fd' opacity='0.55'/>
+<text x='12.97' y='9.95' font-family='Arial' font-size='13' text-anchor='middle' fill='#222'>BANHEIRO 2</text>
+<text x='12.97' y='24.95' font-family='Arial' font-size='11' text-anchor='middle' fill='#666'>4.00 m2 | perim 8.00 m</text>
+<rect x='9.13' y='5.77' width='0.02' height='0.03' fill='#e3f2fd' opacity='0.55'/>
+<text x='9.14' y='5.78' font-family='Arial' font-size='13' text-anchor='middle' fill='#222'>CIRCULACAO</text>
+<text x='9.14' y='20.78' font-family='Arial' font-size='11' text-anchor='middle' fill='#666'>8.00 m2 | perim 17.90 m</text>
+</g>
+<rect x='3.64' y='-0.50' width='0.01' height='0.00' fill='#f5e6c8' stroke='#000' stroke-width='1.5'/>
+<text x='4.04' y='-6.50' font-family='Arial' font-size='13' text-anchor='middle' fill='#000'>QM</text>
+<line x1='0.00' y1='12.73' x2='15.15' y2='12.73' stroke='#c00' stroke-width='1'/>
+<text x='7.58' y='7.73' font-family='Arial' font-size='13' text-anchor='middle' fill='#c00'>15,00 m</text>
+<line x1='15.76' y1='0.00' x2='15.76' y2='12.12' stroke='#c00' stroke-width='1'/>
+<text x='20.76' y='6.06' font-family='Arial' font-size='13' fill='#c00'>12,00 m</text>
+</svg>

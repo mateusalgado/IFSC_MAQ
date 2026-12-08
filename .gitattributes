@@ -1,0 +1,17 @@
+# core.autocrlf esta ligado nesta maquina. Sem estas regras o Git classifica
+# PDF e DXF como texto e troca LF por CRLF ao indexar, corrompendo o arquivo:
+# a prancha em PDF perdia 10 kB e o DXF perdia 64 kB.
+#
+# As regras sao limitadas ao projeto eletrico e ao PWM de proposito. O elevador
+# ja tem o seu proprio .gitattributes e os STL dele sao ASCII, entao uma regra
+# global so reescreveria aqueles arquivos sem necessidade.
+
+ELETRICA-PREDIAL/**/*.pdf  -text
+ELETRICA-PREDIAL/**/*.dxf  -text
+ELETRICA-PREDIAL/**/*.png  -text
+ELETRICA-PREDIAL/**/*.svg  -text
+ELETRICA-PREDIAL/**/*.md   text eol=lf
+ELETRICA-PREDIAL/**/*.json text eol=lf
+ELETRICA-PREDIAL/**/*.ps1  text eol=crlf
+
+PWM/**/*.pdsprj -text

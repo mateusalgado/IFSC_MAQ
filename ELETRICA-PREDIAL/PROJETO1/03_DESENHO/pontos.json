@@ -1,0 +1,150 @@
+{
+  "_comentario": "Pontos eletricos. Coordenadas em METROS, origem na quina EXTERNA superior-esquerda, Y para BAIXO. 'cmd' = letra do interruptor que comanda o ponto.",
+
+  "quadros": [
+    {"id":"QM",    "nome":"QUADRO DE MEDICAO",        "x":4.00,  "y":-0.30, "larg":0.80, "alt":0.30, "tipo":"medicao","amb":"PROD"},
+    {"id":"QGBT",  "nome":"QUADRO GERAL DE BT",       "x":4.00,  "y":0.42,  "larg":0.70, "alt":0.25, "tipo":"geral","amb":"PROD"},
+    {"id":"QDT-P", "nome":"QDT PRODUCAO",             "x":5.90,  "y":0.42,  "larg":0.55, "alt":0.22, "tipo":"terminal","amb":"PROD"},
+    {"id":"CCM",   "nome":"CENTRO DE CONTROLE DE MOTORES","x":7.00,"y":0.45,"larg":0.70,"alt":0.28, "tipo":"ccm","amb":"PROD"},
+    {"id":"QDT-E", "nome":"QDT ESCRITORIOS",          "x":7.50,  "y":5.90,  "larg":0.55, "alt":0.22, "tipo":"terminal","amb":"TEC"}
+  ],
+
+  "maquinas": [
+    {"id":"MAQ1","nome":"MAQUINA 1","x1":1.90,"y1":2.00,"x2":5.20,"y2":4.00},
+    {"id":"MAQ2","nome":"MAQUINA 2","x1":8.40,"y1":2.10,"x2":11.10,"y2":3.90},
+    {"id":"MAQ3","nome":"MAQUINA 3","x1":12.40,"y1":2.40,"x2":14.10,"y2":3.60}
+  ],
+
+  "luminarias": [
+    {"id":"L01","x":2.60,"y":1.52,"circ":"P1","cmd":"a","tipo":"highbay","w":70,"amb":"PROD"},
+    {"id":"L02","x":7.50,"y":1.52,"circ":"P1","cmd":"a","tipo":"highbay","w":70,"amb":"PROD"},
+    {"id":"L03","x":12.40,"y":1.52,"circ":"P1","cmd":"a","tipo":"highbay","w":70,"amb":"PROD"},
+    {"id":"L04","x":2.60,"y":4.21,"circ":"P2","cmd":"a","tipo":"highbay","w":70,"amb":"PROD"},
+    {"id":"L05","x":7.50,"y":4.21,"circ":"P2","cmd":"a","tipo":"highbay","w":70,"amb":"PROD"},
+    {"id":"L06","x":12.40,"y":4.21,"circ":"P2","cmd":"a","tipo":"highbay","w":70,"amb":"PROD"},
+
+    {"id":"L07","x":1.14,"y":6.73,"circ":"E1","cmd":"b","tipo":"painel","w":36,"amb":"COM"},
+    {"id":"L08","x":3.11,"y":6.73,"circ":"E1","cmd":"b","tipo":"painel","w":36,"amb":"COM"},
+    {"id":"L09","x":1.14,"y":8.77,"circ":"E1","cmd":"b","tipo":"painel","w":36,"amb":"COM"},
+    {"id":"L10","x":3.11,"y":8.77,"circ":"E1","cmd":"c","tipo":"painel","w":36,"amb":"COM"},
+    {"id":"L11","x":1.14,"y":10.81,"circ":"E1","cmd":"c","tipo":"painel","w":36,"amb":"COM"},
+    {"id":"L12","x":3.11,"y":10.81,"circ":"E1","cmd":"c","tipo":"painel","w":36,"amb":"COM"},
+    {"id":"L13","x":10.02,"y":6.98,"circ":"E1","cmd":"s1","tipo":"plafon","w":18,"amb":"CIRC"},
+    {"id":"L14","x":12.31,"y":10.04,"circ":"E1","cmd":"s2","tipo":"plafon","w":18,"amb":"CIRC"},
+
+    {"id":"L15","x":5.41,"y":6.48,"circ":"E2","cmd":"d","tipo":"painel","w":36,"amb":"TEC"},
+    {"id":"L16","x":7.74,"y":6.48,"circ":"E2","cmd":"d","tipo":"painel","w":36,"amb":"TEC"},
+    {"id":"L17","x":5.41,"y":8.01,"circ":"E2","cmd":"d","tipo":"painel","w":36,"amb":"TEC"},
+    {"id":"L18","x":7.74,"y":8.01,"circ":"E2","cmd":"d","tipo":"painel","w":36,"amb":"TEC"},
+    {"id":"L19","x":5.41,"y":9.53,"circ":"E2","cmd":"e","tipo":"painel","w":36,"amb":"TEC"},
+    {"id":"L20","x":7.74,"y":9.53,"circ":"E2","cmd":"e","tipo":"painel","w":36,"amb":"TEC"},
+    {"id":"L21","x":5.41,"y":11.07,"circ":"E2","cmd":"e","tipo":"painel","w":36,"amb":"TEC"},
+    {"id":"L22","x":7.74,"y":11.07,"circ":"E2","cmd":"e","tipo":"painel","w":36,"amb":"TEC"},
+    {"id":"L23","x":9.72,"y":9.25,"circ":"E2","cmd":"f","tipo":"painel","w":24,"amb":"REU"},
+    {"id":"L24","x":11.07,"y":9.25,"circ":"E2","cmd":"f","tipo":"painel","w":24,"amb":"REU"},
+    {"id":"L25","x":9.72,"y":10.97,"circ":"E2","cmd":"f","tipo":"painel","w":24,"amb":"REU"},
+    {"id":"L26","x":11.07,"y":10.97,"circ":"E2","cmd":"f","tipo":"painel","w":24,"amb":"REU"},
+
+    {"id":"L27","x":12.19,"y":6.35,"circ":"E3","cmd":"g","tipo":"plafon","w":18,"amb":"COPA"},
+    {"id":"L28","x":12.19,"y":7.61,"circ":"E3","cmd":"g","tipo":"plafon","w":18,"amb":"COPA"},
+    {"id":"L29","x":14.12,"y":6.98,"circ":"E3","cmd":"h","tipo":"plafon","w":18,"amb":"ALMOX"},
+    {"id":"L30","x":13.84,"y":9.05,"circ":"E3","cmd":"i","tipo":"plafon","w":18,"amb":"BAN1"},
+    {"id":"L31","x":13.40,"y":10.84,"circ":"E3","cmd":"j","tipo":"plafon","w":18,"amb":"BAN2"},
+    {"id":"L32","x":14.44,"y":10.84,"circ":"E3","cmd":"k","tipo":"plafon","w":18,"amb":"BAN2","obs":"IP44 - sobre o boxe"}
+  ],
+
+  "tomadas": [
+    {"id":"TP01","x":2.00,"y":0.17,"circ":"P3","h":0.30,"va":200,"amb":"PROD"},
+    {"id":"TP02","x":5.00,"y":0.17,"circ":"P3","h":0.30,"va":200,"amb":"PROD"},
+    {"id":"TP03","x":8.20,"y":0.17,"circ":"P3","h":0.30,"va":200,"amb":"PROD"},
+    {"id":"TP04","x":10.40,"y":0.17,"circ":"P3","h":0.30,"va":200,"amb":"PROD"},
+    {"id":"TP05","x":13.40,"y":0.17,"circ":"P3","h":0.30,"va":200,"amb":"PROD"},
+    {"id":"TP06","x":0.15,"y":2.00,"circ":"P3","h":0.30,"va":200,"amb":"PROD"},
+    {"id":"TP07","x":14.85,"y":2.00,"circ":"P3","h":0.30,"va":200,"amb":"PROD"},
+    {"id":"TP08","x":0.15,"y":4.20,"circ":"P4","h":0.30,"va":200,"amb":"PROD"},
+    {"id":"TP09","x":14.85,"y":4.20,"circ":"P4","h":0.30,"va":200,"amb":"PROD"},
+    {"id":"TP10","x":2.00,"y":5.56,"circ":"P4","h":0.30,"va":200,"amb":"PROD"},
+    {"id":"TP11","x":5.00,"y":5.56,"circ":"P4","h":0.30,"va":200,"amb":"PROD"},
+    {"id":"TP12","x":8.20,"y":5.56,"circ":"P4","h":0.30,"va":200,"amb":"PROD"},
+    {"id":"TP13","x":11.00,"y":5.56,"circ":"P4","h":0.30,"va":200,"amb":"PROD"},
+    {"id":"TP14","x":13.40,"y":5.56,"circ":"P4","h":0.30,"va":200,"amb":"PROD"},
+
+    {"id":"TC01","x":0.15,"y":6.60,"circ":"E4","h":0.30,"va":200,"amb":"COM"},
+    {"id":"TC02","x":0.15,"y":8.30,"circ":"E4","h":0.30,"va":200,"amb":"COM"},
+    {"id":"TC03","x":0.15,"y":10.00,"circ":"E4","h":0.30,"va":200,"amb":"COM"},
+    {"id":"TC04","x":0.15,"y":11.30,"circ":"E4","h":0.30,"va":200,"amb":"COM"},
+    {"id":"TC05","x":1.30,"y":11.83,"circ":"E4","h":0.30,"va":200,"amb":"COM"},
+    {"id":"TC06","x":2.80,"y":11.83,"circ":"E4","h":0.30,"va":200,"amb":"COM"},
+    {"id":"TC07","x":4.09,"y":8.50,"circ":"E4","h":0.30,"va":200,"amb":"COM"},
+
+    {"id":"TT01","x":4.25,"y":6.60,"circ":"E5","h":0.30,"va":200,"amb":"TEC"},
+    {"id":"TT02","x":4.25,"y":8.50,"circ":"E5","h":0.30,"va":200,"amb":"TEC"},
+    {"id":"TT03","x":4.25,"y":10.40,"circ":"E5","h":0.30,"va":200,"amb":"TEC"},
+    {"id":"TT04","x":5.20,"y":11.83,"circ":"E5","h":0.30,"va":200,"amb":"TEC"},
+    {"id":"TT05","x":6.30,"y":11.83,"circ":"E5","h":0.30,"va":200,"amb":"TEC"},
+    {"id":"TT06","x":8.00,"y":11.83,"circ":"E5","h":0.30,"va":200,"amb":"TEC"},
+    {"id":"TT07","x":8.90,"y":9.50,"circ":"E5","h":0.30,"va":200,"amb":"TEC"},
+    {"id":"TT08","x":8.90,"y":11.00,"circ":"E5","h":0.30,"va":200,"amb":"TEC"},
+
+    {"id":"TR01","x":9.04,"y":9.30,"circ":"E6","h":0.30,"va":200,"amb":"REU"},
+    {"id":"TR02","x":9.04,"y":10.90,"circ":"E6","h":0.30,"va":200,"amb":"REU"},
+    {"id":"TR03","x":9.90,"y":11.83,"circ":"E6","h":0.30,"va":200,"amb":"REU"},
+    {"id":"TR04","x":10.90,"y":11.83,"circ":"E6","h":0.30,"va":200,"amb":"REU"},
+    {"id":"TR05","x":11.75,"y":10.10,"circ":"E6","h":0.30,"va":200,"amb":"REU"},
+    {"id":"TX01","x":10.00,"y":5.71,"circ":"E6","h":0.30,"va":200,"amb":"CIRC"},
+
+    {"id":"TK01","x":11.60,"y":5.71,"circ":"E7","h":1.20,"va":600,"amb":"COPA"},
+    {"id":"TK02","x":12.70,"y":5.71,"circ":"E7","h":1.20,"va":600,"amb":"COPA"},
+    {"id":"TK03","x":13.25,"y":6.90,"circ":"E7","h":1.20,"va":600,"amb":"COPA"},
+
+    {"id":"TA01","x":14.10,"y":5.71,"circ":"E8","h":0.30,"va":200,"amb":"ALMOX"},
+    {"id":"TA02","x":14.85,"y":6.50,"circ":"E8","h":0.30,"va":200,"amb":"ALMOX"},
+    {"id":"TA03","x":14.85,"y":7.60,"circ":"E8","h":0.30,"va":200,"amb":"ALMOX"},
+    {"id":"TB01","x":14.30,"y":8.39,"circ":"E8","h":1.30,"va":600,"amb":"BAN1"},
+    {"id":"TB02","x":13.30,"y":9.84,"circ":"E8","h":1.30,"va":600,"amb":"BAN2","obs":"a 0,72 m do limite do boxe (min. 0,60 m)"}
+  ],
+
+  "tue": [
+    {"id":"TUE1","x":14.44,"y":9.95,"circ":"E9","h":2.20,"w":5000,"desc":"CHUVEIRO ELETRICO 5000 W","amb":"BAN2"},
+    {"id":"TUE2","x":2.10,"y":11.83,"circ":"E10","h":2.20,"w":1750,"desc":"AR-COND. 18000 BTU","amb":"COM"},
+    {"id":"TUE3","x":7.20,"y":11.83,"circ":"E11","h":2.20,"w":2200,"desc":"AR-COND. 24000 BTU","amb":"TEC"},
+    {"id":"TUE4","x":10.40,"y":11.83,"circ":"E12","h":2.20,"w":900,"desc":"AR-COND. 9000 BTU","amb":"REU"}
+  ],
+
+  "tomadas_altas": [
+    {"id":"TE01","x":3.00,"y":0.17,"circ":"P5","h":2.25,"va":100,"amb":"PROD"},
+    {"id":"TE02","x":11.00,"y":0.17,"circ":"P5","h":2.25,"va":100,"amb":"PROD"},
+    {"id":"TE03","x":0.15,"y":7.50,"circ":"E13","h":2.25,"va":100,"amb":"COM"},
+    {"id":"TE04","x":4.25,"y":7.50,"circ":"E13","h":2.25,"va":100,"amb":"TEC"},
+    {"id":"TE05","x":9.04,"y":9.80,"circ":"E13","h":2.25,"va":100,"amb":"REU"},
+    {"id":"TE06","x":11.13,"y":6.50,"circ":"E13","h":2.25,"va":100,"amb":"COPA"},
+    {"id":"TE07","x":13.39,"y":6.50,"circ":"E13","h":2.25,"va":100,"amb":"ALMOX"},
+    {"id":"TE08","x":12.83,"y":8.80,"circ":"E13","h":2.25,"va":100,"amb":"BAN1"},
+    {"id":"TE09","x":12.83,"y":10.30,"circ":"E13","h":2.25,"va":100,"amb":"BAN2"},
+    {"id":"TE10","x":11.00,"y":7.00,"circ":"E13","h":2.25,"va":100,"amb":"CIRC"}
+  ],
+
+  "interruptores": [
+    {"id":"S01","x":0.40,"y":2.00,"cmd":"a","tipo":"paralelo","h":1.30,"amb":"PROD","obs":"PARALELO - par com S02"},
+    {"id":"S02","x":10.20,"y":5.56,"cmd":"a","tipo":"paralelo","h":1.30,"amb":"PROD","obs":"PARALELO - par com S01"},
+    {"id":"S03","x":4.09,"y":7.00,"cmd":"bc","tipo":"2secoes","h":1.30,"amb":"COM"},
+    {"id":"S04","x":8.90,"y":8.60,"cmd":"de","tipo":"2secoes","h":1.30,"amb":"TEC"},
+    {"id":"S05","x":9.20,"y":8.60,"cmd":"f","tipo":"simples","h":1.30,"amb":"REU"},
+    {"id":"S06","x":11.13,"y":5.90,"cmd":"g","tipo":"simples","h":1.30,"amb":"COPA"},
+    {"id":"S07","x":13.39,"y":5.90,"cmd":"h","tipo":"simples","h":1.30,"amb":"ALMOX"},
+    {"id":"S08","x":12.90,"y":8.60,"cmd":"i","tipo":"simples","h":1.30,"amb":"BAN1"},
+    {"id":"S09","x":12.90,"y":10.10,"cmd":"jk","tipo":"2secoes","h":1.30,"amb":"BAN2"},
+    {"id":"S10","x":10.02,"y":6.98,"cmd":"s1","tipo":"sensor","h":"teto","amb":"CIRC","obs":"SENSOR DE PRESENCA"},
+    {"id":"S11","x":12.31,"y":10.04,"cmd":"s2","tipo":"sensor","h":"teto","amb":"CIRC","obs":"SENSOR DE PRESENCA"}
+  ],
+
+  "motores": [
+    {"id":"M1","x":2.50,"y":2.50,"circ":"M1","cv":1,"desc":"MOTOR 1 CV 3~","maq":"MAQ1"},
+    {"id":"M2","x":4.60,"y":2.50,"circ":"M2","cv":1,"desc":"MOTOR 1 CV 3~","maq":"MAQ1"},
+    {"id":"M3","x":2.50,"y":3.60,"circ":"M3","cv":1,"desc":"MOTOR 1 CV 3~","maq":"MAQ1"},
+    {"id":"M4","x":4.60,"y":3.60,"circ":"M4","cv":1,"desc":"MOTOR 1 CV 3~","maq":"MAQ1"},
+    {"id":"M5","x":9.00,"y":3.00,"circ":"M5","cv":2,"desc":"MOTOR 2 CV 3~","maq":"MAQ2"},
+    {"id":"M6","x":10.50,"y":3.00,"circ":"M6","cv":2,"desc":"MOTOR 2 CV 3~","maq":"MAQ2"},
+    {"id":"R1","x":13.25,"y":3.00,"circ":"R1","cv":0,"desc":"AQUECEDOR RESISTIVO 3 kW 3~","maq":"MAQ3"}
+  ]
+}
