@@ -21,10 +21,17 @@ FreeRTOS usa SysTick. Não utilizar configuração F103 de `washmachine`.
   de pico e sentido de giro. Não alimentar o servo pelo regulador de 3,3 V.
 - **Ventilação da cabine:** microventilador BLDC (cooler de 2 fios) de 25 × 25 × 10 mm
   ou 30 × 30 × 10 mm, com tensão igual à de VM (5 V se VM for 5 V). Fica no canal B
-  da TB6612FNG: B01/B02 no ventilador, BIN1 em 3,3 V, BIN2 em GND e PWMB em PB9.
-  Respeitar a polaridade do cooler (vermelho em B01). Compartilha STBY com a cabine.
-- **Potência:** ponte H com entradas compatíveis com 3,3 V, proteção e
-  dissipação adequadas. Modelo, número de sinais e brake/coast pendentes.
+  da L298N: OUT3/OUT4 no ventilador, IN3 em 3,3 V, IN4 em GND e ENB (sem o jumper) em PB9.
+  Respeitar a polaridade do cooler (vermelho em OUT3). Como a L298 perde cerca de 2 V,
+  um cooler de 5 V funciona com VM de 7 a 7,5 V.
+- **Potência:** módulo de ponte H dupla L298N. Canal A: ENA em PA8 (PWM de 5 kHz),
+  IN1 em PB12, IN2 em PB13, OUT1/OUT2 no motor TT. Tirar os jumpers de ENA e ENB e pôr
+  um resistor de 10 kΩ de cada enable para GND: durante o reset os pinos do STM32
+  flutuam e a entrada da L298 lida como alta ligaria a ponte. Entradas aceitam 3,3 V
+  (nível alto mínimo de 2,3 V). GND da ponte comum com a lógica. VM de 7 a 7,5 V no
+  borne de 12 V, com o jumper do regulador colocado; não usar a saída de 5 V do módulo
+  para o STM32 nem para o servo. Parada normal e falha deixam ENA baixo, com o motor
+  solto (sem freio). A ponte não mede nem limita corrente.
 - **Alimentação:** fonte do motor dimensionada após a escolha do motor;
   alimentação regulada da lógica, desacoplamento, proteção e retorno de corrente.
 - **Interface:** joystick analógico de dois eixos com botão (Y escolhe o andar, X a velocidade); LCD 16×2 e módulo I²C a confirmar.
@@ -55,15 +62,15 @@ pull-ups, polaridades e conflitos do esquema físico continuam pendentes.
 - PA3, PA4, PA5: sensores dos andares 0, 1 e 2, GPIO.
 - PB0 e PB1: limites inferior e superior, GPIO/EXTI0 e EXTI1 se necessário.
 - PB10: parada, GPIO/EXTI10 se necessário.
-- PA8: candidato PWM TIM1_CH1, AF1. Frequência, prescaler e ARR ainda indefinidos.
-- PB12/PB13: candidatos a sinais de direção da ponte; PB14 reservado ao enable
-  independente. Reavaliar totalmente se a ponte usar outra interface.
+- PA8: ENA da L298N, PWM TIM1_CH1, AF1, 5 kHz (ARR 19200 a 96 MHz). Fica em saída
+  baixa desde o início do boot até o TIM1 assumir.
+- PB12/PB13: IN1/IN2 da L298N (direção). PB14 fica livre: a L298 não tem pino de espera.
 - PB6/PB7: I²C1 SCL/SDA, AF4, para o LCD.
 - PB5: buzzer ativo com driver externo, se necessário.
 - PB3, PB4, PB15: botões T, 1 e 2 da IHM, GPIO com pull-up.
   PB3 e PB4 deixam a função JTAG; a gravação por SWD (PA13/PA14) continua igual.
 - PB8: sinal do servo da porta, TIM10_CH1, AF3, 50 Hz. Implementado no perfil
-  de bancada. PB9: comando liga/desliga do ventilador da cabine, ligado em PWMB da TB6612FNG.
+  de bancada. PB9: comando liga/desliga do ventilador da cabine, ligado em ENB da L298N.
 - PC13: LED da base, polaridade/corrente a verificar.
 - PA6/PA7: reserva possível para TIM3 encoder futuro; não habilitado.
 - PA11/PA12: preservar USB DM/DP; PA13/PA14: preservar SWD.

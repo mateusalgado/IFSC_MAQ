@@ -32,7 +32,7 @@ pass_d  = 3.4;          // M3 passante
 bb_gap  = 0.6;
 bb_rim  = 2;
 bb1 = [83, 55];  bb1_c = [-52, -30];   // 400 pontos: placa STM32
-bb2 = [47, 35];  bb2_c = [ 55, -38];   // 170 pontos: TB6612FNG e conversor de nivel
+bb2 = [47, 35];  bb2_c = [ 55, -38];   // 170 pontos: conversor de nivel (a L298N vai colada atras, a direita)
 
 // ---------- Furos das paredes ----------
 usb_w = 14;  usb_z0 = 13;  usb_z1 = 25;   // USB da placa, parede esquerda

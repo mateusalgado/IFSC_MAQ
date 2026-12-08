@@ -2,7 +2,7 @@
 
 Roteiro para o colega de equipe · 06/11/2026
 
-Ao terminar este roteiro, você terá joystick, LCD e seis chaves ligados ao STM32. Vai representar a posição da cabine apertando as chaves e testar uma viagem do térreo ao 2º andar e de volta. **Faça esta primeira montagem com o motor, a ponte e a alimentação do motor desconectados.** O firmware de bancada mantém STBY baixo.
+Ao terminar este roteiro, você terá joystick, LCD e seis chaves ligados ao STM32. Vai representar a posição da cabine apertando as chaves e testar uma viagem do térreo ao 2º andar e de volta. **Faça esta primeira montagem com o motor, a ponte e a alimentação do motor desconectados.** O firmware de bancada nunca liga IN1 e IN2 da ponte L298N: o motor fica freado mesmo que a alimentação dele seja ligada por engano.
 
 ## 1. Baixe o projeto e separe as peças
 
@@ -124,7 +124,7 @@ Use a sequência abaixo com os contatos NF fechados. A chave do andar atual deve
 6. **Volta ao térreo.** Mova para baixo duas vezes, voltando ao centro entre elas. Confirme com clique curto. Abra 2 em menos de 2 s, feche e abra 1 por cerca de 0,2 s e feche T até PARADO.
 7. **Parada no 1º.** A partir do térreo, selecione apenas um andar acima e confirme. Abra T, feche 1 e mantenha fechado até PARADO. Volte ao térreo da mesma forma. Isso verifica a parada no andar intermediário.
 
-Se tiver instrumento, meça PA8 em referência ao GND. Durante viagem ele apresenta PWM de 20 kHz, com rampa até o comando provisório de 25%. PB12 indica subida, PB13 descida, e **PB14 deve permanecer baixo em todo o teste**.
+Se tiver instrumento, meça PA8 em referência ao GND. Durante viagem ele apresenta PWM de 5 kHz, com rampa até o comando da velocidade escolhida (20, 25 ou 30%). PB9 sobe durante a viagem. **PB12 e PB13 devem permanecer baixos em todo o teste**: na bancada o firmware não aciona a direção. A subida e a descida aparecem no USB (`state=SUBIDA` ou `DESCIDA`).
 
 ## 6. Teste a falha e entregue o registro
 

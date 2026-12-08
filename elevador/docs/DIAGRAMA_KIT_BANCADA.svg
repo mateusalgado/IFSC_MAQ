@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1160" height="1448" viewBox="0 0 1160 1448" role="img" aria-labelledby="title desc" font-family="Segoe UI, Arial, sans-serif">
 <title id="title">Kit de bancada do elevador — ligações da protoboard</title>
-<desc id="desc">Diagrama por nome de pino do STM32F411. Inclui alimentação, joystick, seis contatos, LCD com conversor de nível e pontos de medição da ponte desabilitada.</desc>
+<desc id="desc">Diagrama por nome de pino do STM32F411. Inclui alimentação, joystick, seis contatos, LCD com conversor de nível e pontos de medição da ponte L298N, com IN1 e IN2 baixos na bancada.</desc>
 <rect x="0" y="0" width="1160" height="1448" rx="0" fill="#f5f7f5" stroke="none"/>
 <rect x="0" y="0" width="1160" height="122" rx="0" fill="#183832" stroke="none"/>
 <text x="32" y="31" font-size="15" font-weight="700" fill="#a9dccc" text-anchor="start">MÁQUINAS E ACIONAMENTOS   /   MINI ELEVADOR</text>
@@ -186,25 +186,25 @@
 <text x="90" y="1094" font-size="16" font-weight="700" fill="#183832" text-anchor="middle">PA8</text>
 <line x1="125" y1="1088" x2="160" y2="1088" stroke="#147963" stroke-width="2.5"/>
 <circle cx="160" cy="1088" r="4" fill="#147963"/>
-<text x="172" y="1095" font-size="17" font-weight="700" fill="#183832" text-anchor="start">PWMA</text>
-<text x="55" y="1126" font-size="16" font-weight="400" fill="#183832" text-anchor="start">PWM de 20 kHz em viagem</text>
+<text x="172" y="1095" font-size="17" font-weight="700" fill="#183832" text-anchor="start">ENA</text>
+<text x="55" y="1126" font-size="16" font-weight="400" fill="#183832" text-anchor="start">PWM de 5 kHz em viagem</text>
 <rect x="325" y="1073" width="70" height="30" rx="6" fill="#e8f3ee" stroke="none"/>
 <text x="360" y="1094" font-size="16" font-weight="700" fill="#183832" text-anchor="middle">PB12</text>
 <line x1="395" y1="1088" x2="430" y2="1088" stroke="#147963" stroke-width="2.5"/>
 <circle cx="430" cy="1088" r="4" fill="#147963"/>
-<text x="442" y="1095" font-size="17" font-weight="700" fill="#183832" text-anchor="start">AIN1</text>
+<text x="442" y="1095" font-size="17" font-weight="700" fill="#183832" text-anchor="start">IN1</text>
 <text x="325" y="1126" font-size="16" font-weight="400" fill="#183832" text-anchor="start">alto na subida</text>
 <rect x="595" y="1073" width="70" height="30" rx="6" fill="#e8f3ee" stroke="none"/>
 <text x="630" y="1094" font-size="16" font-weight="700" fill="#183832" text-anchor="middle">PB13</text>
 <line x1="665" y1="1088" x2="700" y2="1088" stroke="#147963" stroke-width="2.5"/>
 <circle cx="700" cy="1088" r="4" fill="#147963"/>
-<text x="712" y="1095" font-size="17" font-weight="700" fill="#183832" text-anchor="start">AIN2</text>
+<text x="712" y="1095" font-size="17" font-weight="700" fill="#183832" text-anchor="start">IN2</text>
 <text x="595" y="1126" font-size="16" font-weight="400" fill="#183832" text-anchor="start">alto na descida</text>
 <rect x="865" y="1073" width="70" height="30" rx="6" fill="#e8f3ee" stroke="none"/>
-<text x="900" y="1094" font-size="16" font-weight="700" fill="#183832" text-anchor="middle">PB14</text>
+<text x="900" y="1094" font-size="16" font-weight="700" fill="#183832" text-anchor="middle">PB9</text>
 <line x1="935" y1="1088" x2="970" y2="1088" stroke="#147963" stroke-width="2.5"/>
 <circle cx="970" cy="1088" r="4" fill="#147963"/>
-<text x="982" y="1095" font-size="17" font-weight="700" fill="#183832" text-anchor="start">STBY</text>
+<text x="982" y="1095" font-size="17" font-weight="700" fill="#183832" text-anchor="start">ENB</text>
 <text x="865" y="1126" font-size="16" font-weight="400" fill="#183832" text-anchor="start">baixo em todo o ensaio</text>
 <text x="53" y="1158" font-size="17" font-weight="400" fill="#49645d" text-anchor="start">Conecte o GND do instrumento ao GND comum. Deixe a alimentação VM e os terminais do motor sem ligação.</text>
 <rect x="26" y="1197" width="1108" height="167" rx="14" fill="#ffffff" stroke="#c8d7d0"/>

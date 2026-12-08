@@ -14,19 +14,18 @@ RawInputs kit_decode(uint32_t port_a, uint32_t port_b, uint16_t adc_y, uint16_t 
     };
 }
 
-KitSignals kit_signals(MotorOutput command) {
+KitSignals kit_signals(MotorOutput command, bool power) {
     uint32_t direction = 0, compare = 0, fan = 0;
     if ((command.direction == 1 || command.direction == -1) &&
         command.pwm && command.pwm <= EL_PWM_MAX &&
         (command.stop == MOTOR_NORMAL || command.stop == MOTOR_REVERSAL)) {
-        direction = command.direction == 1 ? (1u << 12) : (1u << 13);
+        if (power) direction = command.direction == 1 ? (1u << 12) : (1u << 13);
         compare = (uint32_t)command.pwm * KIT_PWM_COUNTS / 1000u;
         fan = KIT_FAN_BIT; /* the fan runs with the hoist, during travel only */
     }
-    /* BSRR high half clears pins. STBY is cleared in every possible state. */
+    /* BSRR: low half sets, high half clears. Every pin not driven is cleared. */
     uint32_t driven = direction | fan;
-    return (KitSignals){((KIT_STANDBY_BIT | ((KIT_DIRECTION_BITS | KIT_FAN_BIT) ^ driven)) << 16)
-                         | driven, compare};
+    return (KitSignals){(((KIT_DIRECTION_BITS | KIT_FAN_BIT) ^ driven) << 16) | driven, compare};
 }
 
 uint32_t kit_servo_compare(bool open) {

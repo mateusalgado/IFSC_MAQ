@@ -21,7 +21,7 @@ Os IDs abaixo identificam **candidatos de projeto**. A coluna de estoque só dev
 | E1 · IHM | Caixa impressa com LCD, joystick, botões, emergência, LED, protoboards e jaques. [IHM](../impressao3d/README.md) | Pendente |
 | R1 · retenção | Deve sustentar a cabine sem alimentação. Mecanismo e capacidade pendentes. [Bancada](BANCADA.md) | Pendente |
 | C1 · controle | Alvo STM32F411CEU6, HSE 25 MHz, com SWD e USB. Conferir marcação, cristal, regulador e pinos expostos. [Hardware](HARDWARE.md) · [Clock do firmware](../ports/stm32f411/main.c) | Pendente |
-| D1 · driver | Perfil TB6612FNG, canal A, lógica prevista de 3,3 V. [Perfil de bancada](KIT_BANCADA.md) | Pendente |
+| D1 · driver | Módulo L298N, canal A (cabine) e canal B (ventilador), entradas acionadas em 3,3 V. [Perfil de bancada](KIT_BANCADA.md) | Pendente |
 | F1 · fonte | Lógica regulada e alimentação de motor a dimensionar por corrente de partida, bloqueio e dissipação. [Plano](PLANO_DE_RETOMADA_MAQ.md) | Pendente |
 | S0/S1/S2 e LI/LS | Necessários 3 sensores de andar e 2 fins de curso independentes. Perfil de bancada com contatos secos. [Hardware](HARDWARE.md) · [Perfil](KIT_BANCADA.md) | Pendente |
 | P1 · parada | Botão acessível, contato de diagnóstico e corte da potência independente do software. [Hardware](HARDWARE.md) | Pendente |
@@ -73,7 +73,7 @@ Preencha uma linha por modelo e cite a foto ou a página da ficha técnica. Copi
 
 **Referências para comparação.** O fornecedor do exemplar TT 3777 informa redução 48:1 e operação de 3 a 6 V. Em um exemplar a 4,5 V, o fornecedor mediu 155 mA e 185 rpm em vazio e 1,2 A em bloqueio. Copie os valores do motor disponível nos campos abaixo após identificar o modelo. Corrente nominal sob carga, torque contínuo e rendimento seguem pendentes. [Adafruit 3777](https://www.adafruit.com/product/3777)
 
-O perfil D1 usa PWMA, AIN1, AIN2 e STBY. Com STBY baixo, a ponte fica em espera. A corrente admissível da placa montada, a proteção e a fonte exigem a identificação do módulo e da carga. O projeto Proteus de MAQ registra um modelo de motor CC, sem confirmação da ponte utilizada. [Toshiba, TB6612FNG](https://toshiba.semicon-storage.com/info/datasheet_en_20141001.pdf?did=10660) · [Inspeção do material MAQ](HARDWARE.md#uso-do-material-de-maq)
+O perfil D1 usa ENA (PWM), IN1 e IN2 no canal A e ENB no canal B. A L298 não tem pino de espera: ENA baixo desliga o canal e o motor fica solto. A ponte bipolar perde cerca de 2 V, por isso VM deve ser maior que a tensão do motor. A corrente admissível, a proteção e a fonte exigem a identificação do módulo e da carga. O projeto Proteus de MAQ registra um modelo de motor CC, sem confirmação da ponte utilizada. [ST, L298](https://www.st.com/resource/en/datasheet/l298.pdf) · [Inspeção do material MAQ](HARDWARE.md#uso-do-material-de-maq)
 
 **Campos da peça real — todos pendentes de etiqueta, foto ou datasheet do modelo.**
 

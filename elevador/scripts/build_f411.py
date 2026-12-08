@@ -28,8 +28,8 @@ if args.profile == 'kit-operacao':
     for key in ('motor', 'transmissao', 'fonte', 'retencao', 'corte_independente', 'registro_bancada'):
         if not isinstance(record.get(key), str) or not record[key].strip():
             parser.error(f'missing hardware identification: {key}')
-    if record.get('perfil_verificado') != 'F411CEU6-25MHz-TB6612FNG-20kHz':
-        parser.error('this driver requires the verified F411/TB6612 bench profile')
+    if record.get('perfil_verificado') != 'F411CEU6-25MHz-L298N-5kHz':
+        parser.error('this driver requires the verified F411/L298N bench profile')
     for key, macro, maximum in [('referencia_pct', 'EL_PWM_HOME', 100),
                                 ('baixa_pct', 'EL_PWM_SLOW', 100),
                                 ('viagem_pct', 'EL_PWM_TRAVEL', 100),
@@ -109,6 +109,6 @@ objcopy = str(Path(cc).with_name(Path(cc).name.replace('gcc', 'objcopy')))
 subprocess.run([objcopy, '-O', 'ihex', str(elf), str(hex_file)], check=True)
 print(f'Linked {len(objects)} objects: {elf}')
 print(f'Flash image: {hex_file}')
-print({'kit-bancada': 'Bench signals only, STBY held low.',
+print({'kit-bancada': 'Bench signals only: PWM on ENA, IN1/IN2 held low (motor braked).',
        'kit-operacao': 'POWER PROFILE: built using the supplied hardware record.',
        'unconfigured': 'UNCONFIGURED BOARD: all elevator outputs inactive.'}[args.profile])

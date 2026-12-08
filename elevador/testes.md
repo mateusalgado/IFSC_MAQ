@@ -6,12 +6,12 @@
 
 ## No computador
 
-Execute `make -B test` e `make sanitize` a partir da raiz, no Linux ou WSL. Os 31 grupos do núcleo incluem referência, viagens nos dois sentidos, chegada, timeout, sensores incoerentes, reconhecimento de falha, reversão, o intertravamento da porta, os botões de andar da IHM e as três velocidades. O teste adicional do kit verifica as polaridades, a validade do ADC, os bits de direção, o comando PWM, a inibição de STBY, o comando do ventilador, os pulsos do servo e os botões de andar. [Casos do núcleo](tests/test_elevator.c) · [Casos do kit](tests/test_kit.c)
+Execute `make -B test` e `make sanitize` a partir da raiz, no Linux ou WSL. Os 31 grupos do núcleo incluem referência, viagens nos dois sentidos, chegada, timeout, sensores incoerentes, reconhecimento de falha, reversão, o intertravamento da porta, os botões de andar da IHM e as três velocidades. O teste adicional do kit verifica as polaridades, a validade do ADC, os bits de direção, o comando PWM, IN1/IN2 sempre baixos no perfil de bancada, o comando do ventilador, os pulsos do servo e os botões de andar. [Casos do núcleo](tests/test_elevator.c) · [Casos do kit](tests/test_kit.c)
 
 ## Na bancada
 
 1. **TC01 · Entradas.** Identificar a placa e os pinos. Com VM desligada e motor desconectado, conferir pelo USB o centro do joystick, o botão, cada andar e cada contato NF.
-2. **TC02 · Viagem.** Referenciar no térreo e representar à mão uma viagem 0→2→0. Conferir o LCD e medir direção, PWM e STBY nos pontos indicados.
+2. **TC02 · Viagem.** Referenciar no térreo e representar à mão uma viagem 0→2→0. Conferir o LCD, o estado no USB e o PWM em PA8 (ENA). PB12 e PB13 devem ficar baixos no perfil de bancada.
 3. **TC03 · Falhas.** Abrir a parada durante a viagem, abrir cada limite e simular dois sensores de andar simultâneos. Conferir corte e recuperação separada da referência.
 4. **TC04 · Acionamento.** Após fechar e registrar o hardware, começar com motor fixado e desacoplado. Só avançar para a cabine com retenção e corte verificados.
 5. **TC05 · Porta.** Medir o pulso em PB8: 1,0 ms com a porta fechada e 2,0 ms com a porta aberta, a cada 20 ms. Conferir que o PWM da cabine só aparece 0,8 s depois do clique.
@@ -28,5 +28,6 @@ O [guia de montagem](docs/KIT_BANCADA.md) traz cada ligação, o arquivo para gr
 - [Validação da porta com servomotor, 18/11/2026](docs/VALIDACAO_PORTA_2026-11-18.md).
 - [Validação da IHM, 25/11/2026](docs/VALIDACAO_IHM_2026-11-25.md).
 - [Validação das velocidades e do ventilador, 02/12/2026](docs/VALIDACAO_VELOCIDADE_VENTILADOR_2026-12-02.md).
+- [Troca da ponte para a L298N, 08/12/2026](docs/VALIDACAO_L298N_2026-12-08.md).
 
 [← Retroceder](implementacao.md) · [Sumário](README.md) · [Voltar à capa →](README.md)

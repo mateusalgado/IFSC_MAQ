@@ -1,12 +1,11 @@
-/* Bench image never enables STBY. Power builds require a separate hardware record. */
+/* L298N. The bench image never sets IN1/IN2. Power builds require a separate hardware record. */
 #include "board_port.h"
 #include "elevator_config.h"
 #include "main.h"
 #include "kit_signals.h"
 
 #define DIRECTION_PINS (GPIO_PIN_12 | GPIO_PIN_13)
-#define FAN GPIO_PIN_9 /* PWMB of the TB6612, cabin fan */
-#define STANDBY GPIO_PIN_14
+#define FAN GPIO_PIN_9 /* ENB of the L298N, cabin fan */
 #define SAFETY_PINS (GPIO_PIN_0 | GPIO_PIN_1 | GPIO_PIN_10)
 static uint32_t sample_started;
 static uint16_t joystick[2] = {2048u, 2048u}; /* ADC1 channel 0 (Y, PA0) and 1 (X, PA1) */
@@ -20,8 +19,13 @@ static void pins(GPIO_TypeDef *port, uint32_t mask, uint32_t mode, uint32_t pull
 
 void board_safe_init(void) {
     __HAL_RCC_GPIOB_CLK_ENABLE();
-    HAL_GPIO_WritePin(GPIOB, DIRECTION_PINS | STANDBY | FAN | GPIO_PIN_5, GPIO_PIN_RESET);
-    pins(GPIOB, DIRECTION_PINS | STANDBY | FAN | GPIO_PIN_5, GPIO_MODE_OUTPUT_PP, GPIO_NOPULL);
+    HAL_GPIO_WritePin(GPIOB, DIRECTION_PINS | FAN | GPIO_PIN_5, GPIO_PIN_RESET);
+    pins(GPIOB, DIRECTION_PINS | FAN | GPIO_PIN_5, GPIO_MODE_OUTPUT_PP, GPIO_NOPULL);
+    /* ENA (PA8) is the only inhibit of the L298: hold it low until TIM1 takes it.
+       Before this line and during reset it floats; the board needs a pull-down. */
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_RESET);
+    pins(GPIOA, GPIO_PIN_8, GPIO_MODE_OUTPUT_PP, GPIO_NOPULL);
 }
 
 void board_peripherals_init(void) {
@@ -106,7 +110,7 @@ RawInputs board_read_inputs(void) {
 }
 
 void board_fault_disable(void) {
-    GPIOB->BSRR = (uint32_t)(STANDBY | DIRECTION_PINS | FAN) << 16;
+    GPIOB->BSRR = (uint32_t)(DIRECTION_PINS | FAN) << 16;
     if (RCC->APB2ENR & RCC_APB2ENR_TIM1EN) TIM1->CCR1 = 0;
 }
 
@@ -122,7 +126,11 @@ void EXTI1_IRQHandler(void) { safety_edge(GPIO_PIN_1); }
 void EXTI15_10_IRQHandler(void) { safety_edge(GPIO_PIN_10); }
 
 void board_motor_write(MotorOutput output) {
-    KitSignals signals = kit_signals(output);
+#ifdef KIT_POWER_COMMISSIONED
+    KitSignals signals = kit_signals(output, true);
+#else
+    KitSignals signals = kit_signals(output, false); /* bench: IN1 = IN2 = low, motor braked */
+#endif
     uint32_t mask = __get_PRIMASK();
     __disable_irq();
     if (safety_edges || ((GPIOB->IDR | EXTI->PR) & SAFETY_PINS)) {
@@ -131,22 +139,10 @@ void board_motor_write(MotorOutput output) {
         __set_PRIMASK(mask);
         return;
     }
-    if ((GPIOB->ODR & DIRECTION_PINS) != (signals.port_b_bsrr & DIRECTION_PINS)) {
-        GPIOB->BSRR = (uint32_t)STANDBY << 16;
-        TIM1->CCR1 = 0;
-    }
-#ifdef KIT_POWER_COMMISSIONED
-    /* During motion keep STBY stable across updates in the same direction.
-       Enable last, with direction and duty established, and only on a fresh
-       read of the normally closed stop/limit chain. */
-    if (signals.compare) {
-        GPIOB->BSRR = signals.port_b_bsrr & ~((uint32_t)STANDBY << 16);
-        TIM1->CCR1 = signals.compare;
-        GPIOB->BSRR = STANDBY;
-        __set_PRIMASK(mask);
-        return;
-    }
-#endif
+    /* ENA is the only inhibit of the L298: drop it before IN1/IN2 change, so the
+       bridge never sees a new direction with the old duty. Enable last, with the
+       direction established, and only on a fresh read of the NC stop/limit chain. */
+    if ((GPIOB->ODR & DIRECTION_PINS) != (signals.port_b_bsrr & DIRECTION_PINS)) TIM1->CCR1 = 0;
     GPIOB->BSRR = signals.port_b_bsrr;
     TIM1->CCR1 = signals.compare;
     __set_PRIMASK(mask);

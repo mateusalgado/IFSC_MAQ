@@ -3,8 +3,8 @@
 ## Perfis disponíveis desde 04/11/2026
 
 - **unconfigured** é o padrão. Gera `build/f411/elevador-unconfigured.elf` usando `board_unconfigured.c`.
-- **kit-bancada** substitui esse arquivo pelos fontes em `ports/stm32f411/kit/`. Gera `build/f411/kit-bancada/elevador-kit-bancada.elf` com ADC, GPIO, LCD, watchdog e sinais PWM/direção. O firmware mantém STBY baixo. Use o [roteiro de montagem](KIT_BANCADA.md).
-- **kit-operacao** é reservado ao TB6612FNG com a placa, as ligações e os sinais do kit já conferidos. É o único perfil com código para elevar STBY. As duas imagens entregues são as anteriores.
+- **kit-bancada** substitui esse arquivo pelos fontes em `ports/stm32f411/kit/`. Gera `build/f411/kit-bancada/elevador-kit-bancada.elf` com ADC, GPIO, LCD, watchdog e sinais PWM. O firmware nunca aciona IN1/IN2 da L298N: com ENA pulsando e IN1 = IN2 = baixo, o motor fica freado. Use o [roteiro de montagem](KIT_BANCADA.md).
+- **kit-operacao** é reservado à L298N com a placa, as ligações e os sinais do kit já conferidos. É o único perfil com código para acionar IN1/IN2. As duas imagens entregues são as anteriores.
 
 Para reproduzir a imagem de bancada neste computador, na raiz do elevador:
 
@@ -18,7 +18,7 @@ $py = "$env:USERPROFILE\.cache\codex-runtimes\codex-primary-runtime\dependencies
 
 | Chaves do JSON | Conteúdo exigido |
 |---|---|
-| `perfil_verificado` | Identificação exata `F411CEU6-25MHz-TB6612FNG-20kHz` após conferir placa, frequência e interface em bancada. |
+| `perfil_verificado` | Identificação exata `F411CEU6-25MHz-L298N-5kHz` após conferir placa, frequência e interface em bancada. |
 | `motor`, `transmissao`, `fonte`, `retencao`, `corte_independente` | Texto identificando cada peça ou montagem real, com referência à ficha. |
 | `registro_bancada` | Referência ao ensaio de sinais e aos limites adotados para iniciar com o motor desacoplado. |
 | `referencia_pct`, `baixa_pct`, `viagem_pct`, `alta_pct`, `teto_pct` | Percentuais inteiros de 1 a 100. `viagem_pct` é a velocidade média, a de partida. Exige `baixa_pct` ≤ `viagem_pct` ≤ `alta_pct`, com referência e velocidade alta limitadas pelo teto dimensionado para o conjunto. |

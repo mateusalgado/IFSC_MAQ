@@ -3,7 +3,7 @@
 ## O que mudou
 
 - **Três velocidades.** O eixo X do joystick (PA1, ADC1 canal 1) escolhe a velocidade com a cabine parada: baixa 20%, média 25% (a de partida) e alta 30% de comando PWM. São valores provisórios de simulação, como os anteriores. O LCD mostra `P:aberta V:media` em PARADO. O USB ganhou `speed=` e `adc_x=`.
-- **Ventilador da cabine.** Terceiro motor, BLDC de 5 V, no canal B da TB6612FNG. PB9 vai a PWMB, com BIN1 em 3,3 V e BIN2 em GND. PB9 sobe exatamente quando o motor da cabine recebe direção e PWM, e desce em qualquer parada ou falha. O canal B compartilha STBY com o canal A, então o ventilador só gira com a cabine em viagem. No perfil de bancada STBY fica baixo e PB9 só pode ser medido.
+- **Ventilador da cabine.** Terceiro motor, BLDC de 5 V, no canal B da ponte (na época, TB6612FNG; desde 08/12/2026, L298N). PB9 vai ao enable do canal B. PB9 sobe exatamente quando o motor da cabine recebe direção e PWM, e desce em qualquer parada ou falha. O canal B compartilha STBY com o canal A, então o ventilador só gira com a cabine em viagem. No perfil de bancada STBY fica baixo e PB9 só pode ser medido.
 - **ADC.** Cada ciclo de 10 ms converte um eixo, alternando PA0 e PA1. A amostra só é válida depois que os dois eixos foram convertidos sem erro; uma conversão perdida invalida a amostra até os dois serem lidos de novo.
 - **Perfil de operação.** O JSON de hardware passa a exigir `baixa_pct` e `alta_pct`, com `baixa_pct` ≤ `viagem_pct` ≤ `alta_pct` ≤ `teto_pct`.
 

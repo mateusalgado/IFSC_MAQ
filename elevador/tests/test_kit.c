@@ -16,18 +16,22 @@ int main(void) {
     }
     RawInputs stale = kit_decode(0, 0, 0, 0, false);
     assert(!stale.valid && stale.button);
+    for (int power = 0; power <= 1; ++power)
     for (int dir = -2; dir <= 2; ++dir) {
         for (unsigned pwm = 0; pwm <= 1000u; ++pwm) {
             for (int stop = MOTOR_NORMAL; stop <= MOTOR_FAULT; ++stop) {
-                KitSignals s = kit_signals((MotorOutput){dir, (uint16_t)pwm, (MotorStop)stop});
-                assert(!(s.port_b_bsrr & (1u << 14)) && (s.port_b_bsrr & (1u << 30)));
-                unsigned pins = 0;
-                if ((dir == 1 || dir == -1) && pwm && pwm <= EL_PWM_MAX && stop != MOTOR_FAULT)
-                    pins = (dir == 1 ? (1u << 12) : (1u << 13)) | KIT_FAN_BIT;
-                /* The cabin fan (PB9) is driven exactly when the hoist is. */
+                KitSignals s = kit_signals((MotorOutput){dir, (uint16_t)pwm, (MotorStop)stop}, power);
+                /* PB14 (the old TB6612 STBY) is no longer touched. */
+                assert(!(s.port_b_bsrr & ((1u << 14) | (1u << 30))));
+                bool active = (dir == 1 || dir == -1) && pwm && pwm <= EL_PWM_MAX && stop != MOTOR_FAULT;
+                unsigned pins = active ? KIT_FAN_BIT : 0u;
+                /* The bench image never drives IN1/IN2: with ENA pulsing the motor is braked. */
+                if (active && power) pins |= dir == 1 ? (1u << 12) : (1u << 13);
+                /* The cabin fan (PB9, ENB) is driven exactly when the hoist is. */
                 assert((s.port_b_bsrr & 0xffffu) == pins);
-                assert((s.port_b_bsrr >> 16) == (((7u << 12) | KIT_FAN_BIT) ^ pins));
-                assert(s.compare == (pins ? pwm * 4800u / 1000u : 0u));
+                assert((s.port_b_bsrr >> 16) == ((KIT_DIRECTION_BITS | KIT_FAN_BIT) ^ pins));
+                assert(s.compare == (active ? pwm * KIT_PWM_COUNTS / 1000u : 0u));
+                assert(s.compare < KIT_PWM_COUNTS && KIT_PWM_COUNTS <= 65536u);
             }
         }
     }
@@ -43,5 +47,5 @@ int main(void) {
     assert(kit_servo_compare(false) == KIT_SERVO_CLOSED_US && kit_servo_compare(true) == KIT_SERVO_OPEN_US);
     assert(KIT_SERVO_CLOSED_US >= 500u && KIT_SERVO_OPEN_US <= 2500u);
     assert(KIT_SERVO_CLOSED_US != KIT_SERVO_OPEN_US && KIT_SERVO_PERIOD_US == 20000u);
-    puts("PASS kit contacts, ADC validity, PWM, direction, STBY inhibit, cabin fan, door servo pulses and HMI floor buttons");
+    puts("PASS kit contacts, ADC validity, PWM, direction, L298 bench brake, cabin fan, door servo pulses and HMI floor buttons");
 }

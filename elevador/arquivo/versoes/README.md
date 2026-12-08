@@ -13,6 +13,8 @@ As pastas guardam os modelos `.scad`, os scripts `gerar.ps1`, as imagens e os do
 | [v5](v5_2026-11-26_base-unica/) | 26/11/2026 | Torre toda impressa e IHM aparafusada na base da torre, numa base única. Manual de montagem. | Na impressão, os terminais da KW12 batiam na haste do grampo das microchaves. |
 | [v6](v6_2026-12-01_grampo-novo/) | 01/12/2026 | v5 com o grampo das microchaves refeito (12 mm livres na frente dos terminais). Dois motores. Aqui só o manual, o README e os documentos de hardware: os modelos são os mesmos da versão atual. | O enunciado exige três motores. Entraram o ventilador da cabine e as três velocidades. |
 
-**Versão atual (v7, 02/12/2026):** [impressao3d](../../impressao3d/README.md). Mesmas peças impressas da v6. O microventilador BLDC é colado na cabine, PA1 lê o eixo de velocidade do joystick e PB9 comanda o ventilador pelo canal B da ponte.
+| [v7](v7_2026-12-02_ventilador/) | 02/12/2026 | Ventilador BLDC na cabine e três velocidades, com ponte TB6612FNG (STBY em PB14, PWM de 20 kHz). Aqui só os documentos de hardware e o diagrama: as peças são as mesmas da versão atual. | A equipe trocou a ponte para um módulo L298N. |
+
+**Versão atual (v8, 08/12/2026):** [impressao3d](../../impressao3d/README.md). Mesmas peças impressas da v6. Ponte L298N: ENA em PA8 (5 kHz), IN1/IN2 em PB12/PB13, ENB do ventilador em PB9. O módulo vai colado no fundo da IHM.
 
 O firmware não é arquivado aqui: o histórico do Git guarda cada versão, e o HEX publicado sempre corresponde à versão atual.
