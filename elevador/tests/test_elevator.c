@@ -174,9 +174,19 @@ static void test_button(void) {
 }
 static void test_display(void) {
     char lines[2][17]; home(); tick(EV_UP); depart(EL_UP); s.floors = 0; tick(EV_NONE);
-    display_format(&e, 0, lines); assert(strstr(lines[0], "entre andares") && strstr(lines[1], "PWM"));
-    display_format(&e, 1000, lines); assert(strstr(lines[0], "Ult:0 D:1"));
+    display_format(&e, 0, lines);
+    assert(!strcmp(lines[0], "[T] \x01" "1   P\x03 V\xff\xff_"));
+    assert(!strncmp(lines[1], "ENTRE  PWM", 10) && strchr(lines[1], '%'));
     assert(strlen(lines[0]) == 16 && strlen(lines[1]) == 16);
+    s.floors = 2; tick(EV_NONE); display_format(&e, 0, lines); assert(lines[0][1] == '1');
+    /* A fault shows a short code and the reset hint. */
+    s.stop = true; tick(EV_NONE); s.stop = false; display_format(&e, 0, lines);
+    assert(!strncmp(lines[0], "!E1 EMERGENCIA", 14) && !strncmp(lines[1], "SEGURE 1s=RESET", 15));
+    for (int f = 0; f <= 9; ++f) {
+        e.fault = (ElFault)f; display_format(&e, 0, lines);
+        assert(strlen(lines[0]) == 16 && display_fault_code((ElFault)f)[0] == 'E');
+    }
+    assert(!strcmp(display_fault_code((ElFault)99), "E?"));
 }
 static void test_safety_sweep(void) {
     for (int st = EL_INIT; st < EL_STATE_COUNT; ++st) {
@@ -232,7 +242,8 @@ static void test_door(void) {
     tick(EV_NONE); assert(e.door_open);
     /* A request closes the door first; the trip starts only after the allowance. */
     tick(EV_UP); tick(EV_CONFIRM); assert(e.state == EL_CLOSING && !e.door_open);
-    tick(EV_DOWN); assert(e.state == EL_CLOSING && e.notice == NOTICE_BUSY);
+    tick(EV_DOWN); assert(e.state == EL_CLOSING && e.notice == NOTICE_NONE);
+    tick(EV_CALL2); assert(e.state == EL_CLOSING && e.notice == NOTICE_BUSY);
     wait_ms(EL_DOOR_MS - 30); assert(e.state == EL_CLOSING);
     wait_ms(30); assert(e.state == EL_UP && e.destination == 1);
     s.floors = 0; wait_ms(500); assert(e.motor.out.direction == 1 && !e.door_open);
@@ -254,9 +265,11 @@ static void test_door(void) {
 }
 static void test_door_display(void) {
     char lines[2][17]; home(); tick(EV_NONE);
-    display_format(&e, 0, lines); assert(strstr(lines[1], "P:aberta"));
+    display_format(&e, 0, lines);
+    assert(!strcmp(lines[0], "[T] ~T   P\x04 V\xff\xff_") && !strncmp(lines[1], "PRONTO \x05" "AND \x06" "VEL", 16));
     tick(EV_UP); tick(EV_CONFIRM);
-    display_format(&e, 0, lines); assert(strstr(lines[1], "Fechando porta"));
+    display_format(&e, 0, lines);
+    assert(!strcmp(lines[0], "[T] \x01" "1   P\x03 V\xff\xff_") && !strncmp(lines[1], "FECHANDO PORTA", 14));
     assert(strlen(lines[0]) == 16 && strlen(lines[1]) == 16);
 }
 static void test_calls(void) {
@@ -311,11 +324,11 @@ static uint16_t travel_pwm(void) {
 static void test_speed(void) {
     char lines[2][17];
     home(); assert(e.speed == 1);
-    display_format(&e, 0, lines); assert(strstr(lines[1], "V:media"));
+    display_format(&e, 0, lines); assert(!strcmp(lines[0] + 13, "\xff\xff_"));
     tick(EV_LEFT); tick(EV_LEFT); assert(e.speed == 0);
-    display_format(&e, 0, lines); assert(strstr(lines[1], "V:baixa") && strlen(lines[1]) == 16);
+    display_format(&e, 0, lines); assert(!strcmp(lines[0] + 13, "\xff__") && strlen(lines[1]) == 16);
     tick(EV_RIGHT); tick(EV_RIGHT); tick(EV_RIGHT); assert(e.speed == 2);
-    display_format(&e, 0, lines); assert(strstr(lines[1], "V:alta"));
+    display_format(&e, 0, lines); assert(!strcmp(lines[0] + 13, "\xff\xff\xff"));
     assert(EL_PWM_SLOW < EL_PWM_TRAVEL && EL_PWM_TRAVEL < EL_PWM_FAST && EL_PWM_FAST <= EL_PWM_MAX);
     assert(travel_pwm() == EL_PWM_TRAVEL);
     /* to_second() re-homes, which keeps the speed of a fresh start: set it after. */
@@ -323,8 +336,8 @@ static void test_speed(void) {
     s.floors = 0; wait_ms(3000); assert(e.motor.out.pwm == EL_PWM_SLOW);
     to_second(); tick(EV_RIGHT); tick(EV_DOWN); tick(EV_DOWN); depart(EL_DOWN);
     s.floors = 0; wait_ms(3000); assert(e.motor.out.pwm == EL_PWM_FAST);
-    /* The level cannot change during a trip; the request is refused. */
-    tick(EV_LEFT); assert(e.speed == 2 && e.notice == NOTICE_BUSY);
+    /* The level cannot change during a trip; joystick moves are ignored. */
+    tick(EV_LEFT); assert(e.speed == 2 && e.notice == NOTICE_NONE);
 }
 static void test_speed_inputs(void) {
     Inputs i; Sensors out; RawInputs r = neutral(); inputs_init(&i, 0);

@@ -1,5 +1,6 @@
 /* Display task only. PCF8574T at 0x27, P0 RS, P1 R/W, P2 E, P3 backlight. */
 #include "board_port.h"
+#include "display.h"
 #include "main.h"
 #include "FreeRTOS.h"
 #include "task.h"
@@ -70,8 +71,14 @@ static bool lcd_init(void) {
         if (!nibble(0x30, false)) return false;
         vTaskDelay(pdMS_TO_TICKS(6));
     }
-    return nibble(0x20, false) && lcd_byte(0x28, false) &&
-           lcd_byte(0x06, false) && lcd_byte(0x0c, false);
+    if (!(nibble(0x20, false) && lcd_byte(0x28, false) &&
+          lcd_byte(0x06, false) && lcd_byte(0x0c, false))) return false;
+    /* Custom symbols for the HMI screen: CGRAM slot n is character code n. */
+    if (!lcd_byte(0x40, false)) return false;
+    for (unsigned g = 0; g < DISPLAY_GLYPHS; ++g)
+        for (unsigned r = 0; r < 8; ++r)
+            if (!lcd_byte(display_glyphs[g][r], true)) return false;
+    return true;
 }
 
 static bool row(uint8_t address, const char *text) {

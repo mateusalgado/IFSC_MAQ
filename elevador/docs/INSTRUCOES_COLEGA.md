@@ -117,8 +117,8 @@ Os registros aparecem nas mudanças de estado e periodicamente. Para observar um
 Use a sequência abaixo com os contatos NF fechados. A chave do andar atual deve ficar fechada enquanto a cabine simulada estiver parada.
 
 1. **Referência no térreo.** Feche T e deixe 1 e 2 abertos. Solte SW antes de começar. Segure SW por mais de 1 s e solte. O estado passa pela referência e chegada até **PARADO**, com último andar 0. Nesse momento a porta abre (`door=1` no terminal).
-2. **Seleção do 2º.** Mova o joystick para cima, volte ao centro, mova para cima outra vez e volte ao centro. Confira seleção 2 no LCD. Dê um clique curto em SW.
-3. **Saída do térreo.** Depois do clique o LCD mostra “Fechando porta” por 0,8 s. Mantenha T fechado nesse tempo. Quando aparecer SUBIDA, abra T em menos de **2 s**.
+2. **Seleção do 2º.** Mova o joystick para cima, volte ao centro, mova para cima outra vez e volte ao centro. Confira `→2` na linha de cima do LCD. Dê um clique curto em SW.
+3. **Saída do térreo.** Depois do clique o LCD mostra `FECHANDO PORTA` por 0,8 s. Mantenha T fechado nesse tempo. Quando aparecer a seta ↑ (USB `state=SUBIDA`), abra T em menos de **2 s**.
 4. **Passagem pelo 1º.** Feche 1 por cerca de **0,2 s** e abra novamente.
 5. **Chegada ao 2º.** Feche 2 e mantenha fechado. Faça a viagem inteira em menos de **20 s**. O comando PWM deve ir a zero e, depois de 300 ms de confirmação, o estado deve ser PARADO no andar 2.
 6. **Volta ao térreo.** Mova para baixo duas vezes, voltando ao centro entre elas. Confirme com clique curto. Abra 2 em menos de 2 s, feche e abra 1 por cerca de 0,2 s e feche T até PARADO.
@@ -128,7 +128,7 @@ Se tiver instrumento, meça PA8 em referência ao GND. Durante viagem ele aprese
 
 ## 6. Teste a falha e entregue o registro
 
-Durante uma viagem simulada, abra PARADA. Confira FALHA e PWM zero. Feche o contato, segure SW por mais de 1 s e solte. O sistema volta a INICIO. Uma **nova** pressão longa solicita referência. Repita com LI e LS. Em outro ensaio, feche duas chaves de andar ao mesmo tempo para conferir falha de sensor.
+Durante uma viagem simulada, abra PARADA. Confira `!E1 EMERGENCIA` no LCD e PWM zero. Feche o contato, segure SW por mais de 1 s e solte. O sistema volta a INICIO. Uma **nova** pressão longa solicita referência. Repita com LI e LS. Em outro ensaio, feche duas chaves de andar ao mesmo tempo para conferir falha de sensor.
 
 | O que aconteceu | Onde conferir |
 |---|---|

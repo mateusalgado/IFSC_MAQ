@@ -10,6 +10,12 @@ static void state(Elevator *e, ElState next, uint32_t now) {
 static void notice(Elevator *e, ElNotice n, uint32_t now) {
     e->notice = n; e->notice_ms = now; ++e->revision;
 }
+/* Only a button press is a request that can be refused; joystick moves while
+ * busy are ignored, so a noisy axis cannot keep "busy" on the display. */
+static void refuse(Elevator *e, InputEvent event, uint32_t now) {
+    if (event == EV_CONFIRM || event == EV_LONG || (event >= EV_CALL0 && event <= EV_CALL2))
+        notice(e, NOTICE_BUSY, now);
+}
 /* The door servo has no feedback: "closed" means commanded closed for long
  * enough to finish its travel. The hoist motor may only run in that condition. */
 static void door(Elevator *e, bool open, uint32_t now) {
@@ -48,7 +54,7 @@ static void initializing(Elevator *e, InputEvent event, uint32_t now) {
     } else if (event != EV_NONE) notice(e, NOTICE_NEED_HOME, now);
 }
 static void homing(Elevator *e, InputEvent event, uint32_t now) {
-    if (event != EV_NONE) notice(e, NOTICE_BUSY, now);
+    refuse(e, event, now);
     if ((uint32_t)(now - e->state_ms) >= EL_HOME_TIMEOUT_MS) {
         fail(e, FAULT_HOME_TIMEOUT, now); return;
     }
@@ -79,7 +85,7 @@ static void idle(Elevator *e, InputEvent event, uint32_t now) {
     }
 }
 static void closing(Elevator *e, InputEvent event, uint32_t now) {
-    if (event != EV_NONE) notice(e, NOTICE_BUSY, now);
+    refuse(e, event, now);
     if (e->current_floor != e->last_floor) { fail(e, FAULT_POSITION, now); return; }
     if (door_closed(e, now)) {
         e->floor_ms = now;
@@ -87,7 +93,7 @@ static void closing(Elevator *e, InputEvent event, uint32_t now) {
     }
 }
 static void moving(Elevator *e, InputEvent event, uint32_t now) {
-    if (event != EV_NONE) notice(e, NOTICE_BUSY, now);
+    refuse(e, event, now);
     if ((uint32_t)(now - e->state_ms) >= EL_TRAVEL_TIMEOUT_MS) {
         fail(e, FAULT_TRAVEL_TIMEOUT, now); return;
     }
@@ -106,7 +112,7 @@ static void moving(Elevator *e, InputEvent event, uint32_t now) {
     motor_step(&e->motor, now, direction, elevator_speed_pwm(e->speed));
 }
 static void arrival(Elevator *e, InputEvent event, uint32_t now) {
-    if (event != EV_NONE) notice(e, NOTICE_BUSY, now);
+    refuse(e, event, now);
     if (e->current_floor != e->last_floor) { fail(e, FAULT_POSITION, now); return; }
     if ((uint32_t)(now - e->state_ms) >= EL_ARRIVAL_MS) {
         e->selection = e->last_floor; e->destination = -1;

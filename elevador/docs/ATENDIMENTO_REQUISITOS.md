@@ -12,7 +12,7 @@ Projeto de acionamento eletrônico de motores CC e motores especiais, MAQ. Data 
 | **≥ 1 temporização e/ou ≥ 2 opções** | Temporizações: 0,8 s de fechamento da porta antes da partida, 0,3 s de confirmação na chegada, 1 s de pressão longa e tempos-limite de viagem e referência. Opções: chamada pelo joystick ou pelos botões T/1/2; três velocidades. | [Parâmetros](../include/elevator_config.h) |
 | **Sensor de função e de posição inicial/reset** | Três microchaves de andar e dois fins de curso. A referência inicial busca o sensor do térreo; a pressão longa reconhece a falha e solicita nova referência. | [Análise](../analise.md) |
 | **Acionamento/parada, emergência e reset** | Botões de andar e joystick iniciam a viagem; botão de emergência com trava corta o comando; pressão longa faz o reset. | [IHM](../impressao3d/README.md) |
-| **≥ 3 informações sinalizadas** | LCD: último andar, destino, seleção, estado, porta, velocidade, PWM e mensagem de falha. Indicador de andar com ponteiro. LED de falha e LED da placa em PARADO. | [Display](../src/display.c) |
+| **≥ 3 informações sinalizadas** | LCD com símbolos: último andar, seta com destino ou seleção, porta, barras de velocidade, estado, PWM e código de falha E1–E9. Indicador de andar com ponteiro. LED de falha e LED da placa em PARADO. | [Display](../src/display.c), [legenda do LCD](TELA_LCD.md) |
 | **Microcontrolador, drivers, protoboard** | STM32F411 com FreeRTOS, ponte L298N (canal A, motor da cabine), protoboards de 400 e 170 pontos. | [Kit de bancada](KIT_BANCADA.md) |
 | **Prototipagem mecânica** | Estrutura toda impressa em 3D: base com IHM, coluna com trilhos, cabine com porta, grampos das chaves. | [Peças e manual](../impressao3d/MANUAL_MONTAGEM.md) |
 

@@ -70,18 +70,18 @@ docs/                 Relatório, montagem, decisões e evidências
    T, 1 e 2 da IHM têm o mesmo efeito que selecionar e confirmar aquele andar.
    Com a cabine parada, mover o joystick para a esquerda ou para a direita
    escolhe a velocidade da viagem: baixa, média (ao ligar) ou alta. O LCD mostra
-   `P:aberta V:media`.
+   `[T] →2   P▯ V██_` e `PRONTO ↕AND ↔VEL` (legenda em [docs/TELA_LCD.md](docs/TELA_LCD.md)).
 6. A porta fecha e, 0,8 s depois, a viagem começa. O motor da cabine nunca
    recebe comando com a porta comandada aberta.
    O ponteiro da IHM acompanha o último andar confirmado, inclusive ao passar
    pelo 1º andar, e volta para “?” sem referência ou em falha.
-7. Pedidos pelo joystick ou pelos botões durante referência, fechamento, viagem ou chegada são recusados e descartados.
+7. Pedidos pelos botões durante referência, fechamento, viagem ou chegada são descartados e o LCD mostra `OCUPADO` por 1,5 s. Movimentos do joystick nesses estados são ignorados.
 8. Em falha, a porta fica onde estava. Corrigir a causa, liberar a parada/limites e
    segurar/soltar para reconhecer. Isso fecha a porta e retorna à inicialização sem
    mover a cabine. Uma nova ação longa solicita outra referência. O destino anterior
    não é retomado.
 
-O LCD alterna informação de último andar confirmado/destino com “entre andares”.
+O LCD mostra o último andar confirmado, a seta com o destino, a porta e a velocidade na linha de cima; entre dois andares a linha de baixo mostra `ENTRE`. Falhas aparecem como `E1` a `E9`.
 O servo da porta não tem sensor: “fechada” significa comandada fechada há 0,8 s. PWM é percentual de comando, não velocidade medida. A primeira versão para no
 sensor, em movimento lento; não estima distância contínua nem desaceleração precisa.
 

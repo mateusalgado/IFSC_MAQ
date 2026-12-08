@@ -42,7 +42,7 @@ Cobertura por grupo (identificadores em `tests/test_elevator.c`):
 18. `test_joystick`: repouso, uma seleção sustentada e rearme apenas no centro físico.
 19. `test_debounce`: rejeição de pulso de sensor e prioridade de parada bruta.
 20. `test_button`: botão segurado no boot, clique e pressão longa única.
-21. `test_display`: “entre andares”, último confirmado/destino e linhas de 16 caracteres.
+21. `test_display`: linha de cima com andar, seta, destino, porta e velocidade; `ENTRE` entre andares; códigos E1–E9; linhas de 16 caracteres.
 22. `test_safety_sweep`: parada prioritária nos sete estados e cinco eventos (35 combinações).
 23. `test_integrated_raw_trip`: entradas brutas → filtros → FSM → chegada,
     sem aceitar pressão iniciada em viagem como novo pedido após chegar.
