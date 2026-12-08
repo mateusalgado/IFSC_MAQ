@@ -336,6 +336,18 @@ static void test_speed_inputs(void) {
     assert(seen[EV_RIGHT] == 1 && seen[EV_LEFT] == 1 && seen[EV_UP] == 0 && seen[EV_DOWN] == 0);
     r.joystick_x = 5000; (void)inputs_step(&i, &r, t, &out); assert(!out.valid);
 }
+/* The dial in the HMI shows "?" until referenced and in faults, then the last confirmed floor. */
+static void test_indicator(void) {
+    fresh(); assert(elevator_indicator(&e) == -1);
+    tick(EV_LONG); wait_ms(EL_DOOR_MS + 100); assert(e.state == EL_HOME && elevator_indicator(&e) == -1);
+    s.floors = 1; tick(EV_NONE); wait_ms(EL_ARRIVAL_MS); assert(elevator_indicator(&e) == 0);
+    tick(EV_UP); tick(EV_UP); depart(EL_UP);
+    s.floors = 0; wait_ms(300); assert(elevator_indicator(&e) == 0);
+    s.floors = 2; tick(EV_NONE); assert(elevator_indicator(&e) == 1); /* passing the 1st floor */
+    s.floors = 0; wait_ms(300); s.floors = 4; tick(EV_NONE); wait_ms(EL_ARRIVAL_MS);
+    assert(e.state == EL_IDLE && elevator_indicator(&e) == 2);
+    s.stop = true; tick(EV_NONE); assert(e.state == EL_FAULT && elevator_indicator(&e) == -1);
+}
 #define RUN(fn) do { fn(); ++tests; puts("PASS " #fn); } while (0)
 int main(void) {
     RUN(test_boot); RUN(test_home); RUN(test_existing_ground); RUN(test_both_directions);
@@ -346,6 +358,6 @@ int main(void) {
     RUN(test_display); RUN(test_safety_sweep); RUN(test_integrated_raw_trip);
     RUN(test_fault_requires_new_press); RUN(test_door); RUN(test_door_display);
     RUN(test_calls); RUN(test_call_inputs); RUN(test_call_trip_raw);
-    RUN(test_speed); RUN(test_speed_inputs);
+    RUN(test_speed); RUN(test_speed_inputs); RUN(test_indicator);
     printf("%u test groups passed\n", tests); return 0;
 }

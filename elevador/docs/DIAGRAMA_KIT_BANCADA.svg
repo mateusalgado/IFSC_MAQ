@@ -204,7 +204,7 @@
 <text x="900" y="1094" font-size="16" font-weight="700" fill="#183832" text-anchor="middle">PB9</text>
 <line x1="935" y1="1088" x2="970" y2="1088" stroke="#147963" stroke-width="2.5"/>
 <circle cx="970" cy="1088" r="4" fill="#147963"/>
-<text x="982" y="1095" font-size="17" font-weight="700" fill="#183832" text-anchor="start">ENB</text>
+<text x="982" y="1095" font-size="17" font-weight="700" fill="#183832" text-anchor="start">SERVO IND.</text>
 <text x="865" y="1126" font-size="16" font-weight="400" fill="#183832" text-anchor="start">baixo em todo o ensaio</text>
 <text x="53" y="1158" font-size="17" font-weight="400" fill="#49645d" text-anchor="start">Conecte o GND do instrumento ao GND comum. Deixe a alimentação VM e os terminais do motor sem ligação.</text>
 <rect x="26" y="1197" width="1108" height="167" rx="14" fill="#ffffff" stroke="#c8d7d0"/>

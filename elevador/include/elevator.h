@@ -19,6 +19,9 @@ typedef struct {
 } Elevator;
 void elevator_init(Elevator *e, uint32_t now);
 void elevator_step(Elevator *e, const Sensors *s, InputEvent event, uint32_t now);
+/* Floor shown by the dial servo in the HMI: the last confirmed floor while
+ * referenced, -1 ("?") before referencing and in faults. */
+int elevator_indicator(const Elevator *e);
 uint16_t elevator_speed_pwm(int speed);
 const char *elevator_speed_name(int speed);
 const char *elevator_state_name(ElState state);

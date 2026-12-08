@@ -5,7 +5,7 @@
 //
 // Uso:  openscad -D "part=\"segmento\"" -o stl/segmento.stl elevador.scad
 // Pecas: base, segmento, emenda, cabeca, cabine, porta, grampo, tambor, gabarito,
-//        ihm_caixa, ihm_tampa, anel_parada, montagem, colisao, manual (com passo)
+//        ihm_caixa, ihm_tampa, anel_parada, indicador, ponteiro, montagem, colisao, manual (com passo)
 //
 // Unidades em mm. X = largura, Y = frente(-)/fundo(+), Z = altura.
 // A face da frente da coluna fica em y = 0.
@@ -529,7 +529,9 @@ module cabeca_conj() {
 }
 
 module manual() {
-    if (passo == 5) {
+    if (passo == 12) {
+        indicador_explodido();
+    } else if (passo == 5) {
         // detalhe: servo e porta na cabine, fora da torre
         color("deepskyblue") cabine();
         color("darkorange") translate([0, 0, 45]) servo_mono();
@@ -585,6 +587,8 @@ else if (part == "grampo_chave") grampo_chave();
 else if (part == "ihm_caixa") ihm_caixa();
 else if (part == "ihm_tampa") rotate([180, 0, 0]) ihm_tampa();
 else if (part == "anel_parada") anel_parada();
+else if (part == "indicador") indicador_impressao();
+else if (part == "ponteiro") ponteiro_impressao();
 else if (part == "base") base();
 else if (part == "segmento") segmento();
 else if (part == "emenda") emenda();

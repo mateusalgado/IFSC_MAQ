@@ -8,7 +8,7 @@ $scad = Join-Path $dir "elevador.scad"
 New-Item -ItemType Directory -Force (Join-Path $dir "stl"), (Join-Path $dir "img") | Out-Null
 
 $pecas = "gabarito", "base", "segmento", "emenda", "cabeca", "cabine", "porta", "grampo", "tambor",
-         "ihm_caixa", "ihm_tampa", "anel_parada"
+         "ihm_caixa", "ihm_tampa", "anel_parada", "indicador", "ponteiro"
 foreach ($p in $pecas) {
     Write-Host "STL: $p"
     & $OpenScad -o (Join-Path $dir "stl\$p.stl") -D ('part=\"{0}\"' -f $p) $scad

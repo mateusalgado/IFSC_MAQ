@@ -74,7 +74,7 @@ Cada chave tem seu próprio fio de sinal. Todas compartilham o GND. O firmware h
 | HV do conversor e VCC do LCD | Trilho 5 V LCD |
 | GND do conversor e do LCD | Trilho GND |
 
-O backpack assumido pelo código usa P0=RS, P1=RW, P2=E, P3=luz e P4–P7=D4–D7. Confira **PCF8574T e endereço 0x27** no módulo. Deixe PA8, PB12, PB13 e PB14 apenas como pontos de prova. PB8 leva o sinal do servo da porta e PB9 o comando do ventilador; os dois também podem ficar só como pontos de prova. Os botões de andar da IHM (T, 1 e 2 em PB3, PB4 e PB15, cada um para GND) são opcionais neste roteiro. PB5 pode ficar livre e PC13 usa o LED da própria placa, quando presente.
+O backpack assumido pelo código usa P0=RS, P1=RW, P2=E, P3=luz e P4–P7=D4–D7. Confira **PCF8574T e endereço 0x27** no módulo. Deixe PA8, PB12, PB13 e PB14 apenas como pontos de prova. PB8 leva o sinal do servo da porta e PB9 o do servo do indicador de andar; os dois também podem ficar só como pontos de prova. Os botões de andar da IHM (T, 1 e 2 em PB3, PB4 e PB15, cada um para GND) são opcionais neste roteiro. PB5 pode ficar livre e PC13 usa o LED da própria placa, quando presente.
 
 Antes de conectar SCL e SDA ao STM32, energize as alimentações e confira no multímetro aproximadamente **3,3 V no lado LV** e **5 V no lado HV**, com o barramento em repouso. Depois desligue, complete as ligações e confira a ausência de curto entre os trilhos.
 
@@ -124,7 +124,7 @@ Use a sequência abaixo com os contatos NF fechados. A chave do andar atual deve
 6. **Volta ao térreo.** Mova para baixo duas vezes, voltando ao centro entre elas. Confirme com clique curto. Abra 2 em menos de 2 s, feche e abra 1 por cerca de 0,2 s e feche T até PARADO.
 7. **Parada no 1º.** A partir do térreo, selecione apenas um andar acima e confirme. Abra T, feche 1 e mantenha fechado até PARADO. Volte ao térreo da mesma forma. Isso verifica a parada no andar intermediário.
 
-Se tiver instrumento, meça PA8 em referência ao GND. Durante viagem ele apresenta PWM de 5 kHz, com rampa até o comando da velocidade escolhida (20, 25 ou 30%). PB9 sobe durante a viagem. **PB12 e PB13 devem permanecer baixos em todo o teste**: na bancada o firmware não aciona a direção. A subida e a descida aparecem no USB (`state=SUBIDA` ou `DESCIDA`).
+Se tiver instrumento, meça PA8 em referência ao GND. Durante viagem ele apresenta PWM de 5 kHz, com rampa até o comando da velocidade escolhida (20, 25 ou 30%). **PB12 e PB13 devem permanecer baixos em todo o teste**: na bancada o firmware não aciona a direção. A subida e a descida aparecem no USB (`state=SUBIDA` ou `DESCIDA`).
 
 ## 6. Teste a falha e entregue o registro
 

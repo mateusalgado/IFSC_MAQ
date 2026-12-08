@@ -6,7 +6,7 @@
 
 ## No computador
 
-Execute `make -B test` e `make sanitize` a partir da raiz, no Linux ou WSL. Os 31 grupos do núcleo incluem referência, viagens nos dois sentidos, chegada, timeout, sensores incoerentes, reconhecimento de falha, reversão, o intertravamento da porta, os botões de andar da IHM e as três velocidades. O teste adicional do kit verifica as polaridades, a validade do ADC, os bits de direção, o comando PWM, IN1/IN2 sempre baixos no perfil de bancada, o comando do ventilador, os pulsos do servo e os botões de andar. [Casos do núcleo](tests/test_elevator.c) · [Casos do kit](tests/test_kit.c)
+Execute `make -B test` e `make sanitize` a partir da raiz, no Linux ou WSL. Os 32 grupos do núcleo incluem referência, viagens nos dois sentidos, chegada, timeout, sensores incoerentes, reconhecimento de falha, reversão, o intertravamento da porta, os botões de andar da IHM, as três velocidades e o indicador de andar. O teste adicional do kit verifica as polaridades, a validade do ADC, os bits de direção, o comando PWM, IN1/IN2 sempre baixos no perfil de bancada, os pulsos dos dois servos e os botões de andar. [Casos do núcleo](tests/test_elevator.c) · [Casos do kit](tests/test_kit.c)
 
 ## Na bancada
 
@@ -17,7 +17,7 @@ Execute `make -B test` e `make sanitize` a partir da raiz, no Linux ou WSL. Os 3
 5. **TC05 · Porta.** Medir o pulso em PB8: 1,0 ms com a porta fechada e 2,0 ms com a porta aberta, a cada 20 ms. Conferir que o PWM da cabine só aparece 0,8 s depois do clique.
 6. **TC06 · Botões de andar.** Com a cabine parada no térreo, apertar o botão 2 da IHM: `calls=4` no USB, porta fecha e a viagem começa. Apertar um botão durante a viagem deve mostrar “Pedido recusado”.
 7. **TC07 · Velocidades.** Parado no térreo, mover o joystick para a esquerda: o LCD mostra `V:baixa` e o USB `speed=0`. Viajar e medir o PWM em PA8: 20%. Repetir com `V:media` (25%) e `V:alta` (30%). Durante a viagem, mover o joystick para o lado deve mostrar “Pedido recusado”.
-8. **TC08 · Ventilador.** Medir PB9: alto durante a viagem, junto com PWM e direção, e baixo na chegada, na parada e em falha. Com a potência liberada, o ventilador gira só durante a viagem.
+8. **TC08 · Indicador de andar.** Ao ligar, o ponteiro vai para “?” (pulso de 0,7 ms em PB9). Depois da referência, aponta T (1,1 ms). Numa viagem ao 2º andar, passa por 1 (1,5 ms) ao acionar a chave do 1º andar e para em 2 (1,9 ms). Abrir a parada: volta para “?”. Se o ponteiro girar ao contrário do mostrador, recompilar com `-DKIT_INDICATOR_MIRROR`.
 
 O [guia de montagem](docs/KIT_BANCADA.md) traz cada ligação, o arquivo para gravar e o resultado esperado por ação. Registrar medições, instrumento e evidências no [roteiro de bancada](docs/BANCADA.md).
 
@@ -29,5 +29,6 @@ O [guia de montagem](docs/KIT_BANCADA.md) traz cada ligação, o arquivo para gr
 - [Validação da IHM, 25/11/2026](docs/VALIDACAO_IHM_2026-11-25.md).
 - [Validação das velocidades e do ventilador, 02/12/2026](docs/VALIDACAO_VELOCIDADE_VENTILADOR_2026-12-02.md).
 - [Troca da ponte para a L298N, 08/12/2026](docs/VALIDACAO_L298N_2026-12-08.md).
+- [Indicador de andar com servomotor, 08/12/2026](docs/VALIDACAO_INDICADOR_2026-12-08.md).
 
 [← Retroceder](implementacao.md) · [Sumário](README.md) · [Voltar à capa →](README.md)

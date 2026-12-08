@@ -2,14 +2,14 @@
 
 # Mini elevador didático de três andares
 
-## Máquinas e Acionamentos · Cabine com motor CC, porta com servomotor e ventilador BLDC, STM32F411 e FreeRTOS
+## Máquinas e Acionamentos · Cabine com motor CC, porta e indicador de andar com servomotores, STM32F411 e FreeRTOS
 
 > Aluno: Mateus Salgado Barboza Costa  
 > Instituto Federal de Santa Catarina · 04/11/2026
 
-A cabine atende térreo, primeiro e segundo andar. O projeto usa três motores de três tipos: um motor CC com redução sobe e desce a cabine em três velocidades, um servomotor abre e fecha a porta e um microventilador BLDC ventila a cabine durante a viagem. O operador usa uma IHM ao lado da torre: escolhe o destino pelo joystick ou por um botão de andar, escolhe a velocidade pelo eixo lateral do joystick, acompanha a viagem no LCD e tem um botão de emergência. O [atendimento a cada requisito do enunciado](docs/ATENDIMENTO_REQUISITOS.md) está num documento próprio. O experimento de MAQ compara como carga e sentido afetam corrente, tempo e deslocamento após a detecção do andar.
+A cabine atende térreo, primeiro e segundo andar. O projeto usa três motores de dois tipos: um motor CC com redução sobe e desce a cabine em três velocidades, um servomotor abre e fecha a porta e outro servomotor move o ponteiro do indicador de andar na IHM, como nos elevadores antigos. O operador usa uma IHM ao lado da torre: escolhe o destino pelo joystick ou por um botão de andar, escolhe a velocidade pelo eixo lateral do joystick, acompanha a viagem no LCD e tem um botão de emergência. O [atendimento a cada requisito do enunciado](docs/ATENDIMENTO_REQUISITOS.md) está num documento próprio. O experimento de MAQ compara como carga e sentido afetam corrente, tempo e deslocamento após a detecção do andar.
 
-**Para montar agora:** siga o [passo a passo do colega](docs/INSTRUCOES_COLEGA.md), desde o download até a montagem, gravação e percurso com chaves manuais. O [HEX de bancada pronto](firmware/kit-bancada/README.md) acompanha o repositório. A ponte H é um módulo L298N. Nesse perfil o PWM chega ao ENA, IN1 e IN2 ficam baixos (motor freado), o sinal do servo da porta sai em PB8, o comando do ventilador sai em PB9, o eixo de velocidade do joystick entra em PA1 e os botões de andar da IHM entram em PB3, PB4 e PB15. O fechamento da mecânica e da alimentação está na [ficha da etapa 2](docs/FICHA_LEVANTAMENTO_ETAPA_2.md).
+**Para montar agora:** siga o [passo a passo do colega](docs/INSTRUCOES_COLEGA.md), desde o download até a montagem, gravação e percurso com chaves manuais. O [HEX de bancada pronto](firmware/kit-bancada/README.md) acompanha o repositório. A ponte H é um módulo L298N. Nesse perfil o PWM chega ao ENA, IN1 e IN2 ficam baixos (motor freado), o sinal do servo da porta sai em PB8, o sinal do servo do indicador sai em PB9, o eixo de velocidade do joystick entra em PA1 e os botões de andar da IHM entram em PB3, PB4 e PB15. O fechamento da mecânica e da alimentação está na [ficha da etapa 2](docs/FICHA_LEVANTAMENTO_ETAPA_2.md).
 
 <p align="center"><strong>SUMÁRIO</strong></p>
 
@@ -72,8 +72,9 @@ docs/                 Relatório, montagem, decisões e evidências
    escolhe a velocidade da viagem: baixa, média (ao ligar) ou alta. O LCD mostra
    `P:aberta V:media`.
 6. A porta fecha e, 0,8 s depois, a viagem começa. O motor da cabine nunca
-   recebe comando com a porta comandada aberta. O ventilador da cabine gira
-   enquanto o motor da cabine está energizado e para com ele.
+   recebe comando com a porta comandada aberta.
+   O ponteiro da IHM acompanha o último andar confirmado, inclusive ao passar
+   pelo 1º andar, e volta para “?” sem referência ou em falha.
 7. Pedidos pelo joystick ou pelos botões durante referência, fechamento, viagem ou chegada são recusados e descartados.
 8. Em falha, a porta fica onde estava. Corrigir a causa, liberar a parada/limites e
    segurar/soltar para reconhecer. Isso fecha a porta e retorna à inicialização sem

@@ -36,6 +36,7 @@ static void control_task(void *arg) {
         board_motor_write(e.motor.out);
         board_door_write(e.door_open);
         board_indicators(e.state);
+        board_floor_indicator_write(elevator_indicator(&e));
         Snapshot snapshot = {e, now, dropped, raw};
         (void)xQueueOverwrite(display_queue, &snapshot);
         if (previous_revision != e.revision || (uint32_t)(now - last_log) >= EL_LOG_PERIOD_MS) {
@@ -77,11 +78,11 @@ static void log_task(void *arg) {
         taskEXIT_CRITICAL();
         if (!available) { ++usb_dropped; continue; }
         int len = snprintf((char *)tx, sizeof tx,
-            "ms=%lu state=%s fault=%s last=%d dest=%d pwm=%u door=%u speed=%d notice=%u lost=%lu usb_lost=%lu "
+            "ms=%lu state=%s fault=%s last=%d dest=%d pwm=%u door=%u speed=%d ind=%d notice=%u lost=%lu usb_lost=%lu "
             "adc=%u adc_x=%u btn=%u floors=%u calls=%u low=%u high=%u stop=%u valid=%u\r\n",
             (unsigned long)s.now, elevator_state_name(s.elevator.state),
             elevator_fault_name(s.elevator.fault), s.elevator.last_floor,
-            s.elevator.destination, s.elevator.motor.out.pwm / 10u, (unsigned)s.elevator.door_open, s.elevator.speed,
+            s.elevator.destination, s.elevator.motor.out.pwm / 10u, (unsigned)s.elevator.door_open, s.elevator.speed, elevator_indicator(&s.elevator),
             (unsigned)s.elevator.notice, (unsigned long)s.dropped, (unsigned long)usb_dropped,
             (unsigned)s.raw.joystick, (unsigned)s.raw.joystick_x, (unsigned)s.raw.button, (unsigned)s.raw.floors, (unsigned)s.raw.calls,
             (unsigned)s.raw.lower_limit, (unsigned)s.raw.upper_limit, (unsigned)s.raw.stop,

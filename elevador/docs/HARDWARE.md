@@ -19,14 +19,12 @@ FreeRTOS usa SysTick. Não utilizar configuração F103 de `washmachine`.
 - **Porta:** servomotor de posição pequeno, tipo SG90 (9 g), alimentado em 5 V.
   Sinal de 50 Hz com pulso de 1,0 a 2,0 ms. Confirmar modelo, curso, corrente
   de pico e sentido de giro. Não alimentar o servo pelo regulador de 3,3 V.
-- **Ventilação da cabine:** microventilador BLDC (cooler de 2 fios) de 25 × 25 × 10 mm
-  ou 30 × 30 × 10 mm, com tensão igual à de VM (5 V se VM for 5 V). Fica no canal B
-  da L298N: OUT3/OUT4 no ventilador, IN3 em 3,3 V, IN4 em GND e ENB (sem o jumper) em PB9.
-  Respeitar a polaridade do cooler (vermelho em OUT3). Como a L298 perde cerca de 2 V,
-  um cooler de 5 V funciona com VM de 7 a 7,5 V.
+- **Indicador de andar:** segundo servo SG90, sobre a tampa da IHM, com ponteiro e
+  mostrador impressos. Sinal em PB9 (TIM11_CH1, 50 Hz). Alimentar em 5 V pela mesma
+  fonte do servo da porta, com GND comum.
 - **Potência:** módulo de ponte H dupla L298N. Canal A: ENA em PA8 (PWM de 5 kHz),
-  IN1 em PB12, IN2 em PB13, OUT1/OUT2 no motor TT. Tirar os jumpers de ENA e ENB e pôr
-  um resistor de 10 kΩ de cada enable para GND: durante o reset os pinos do STM32
+  IN1 em PB12, IN2 em PB13, OUT1/OUT2 no motor TT. Tirar o jumper de ENA e pôr um
+  resistor de 10 kΩ de ENA para GND (o canal B fica livre, com o jumper): durante o reset os pinos do STM32
   flutuam e a entrada da L298 lida como alta ligaria a ponte. Entradas aceitam 3,3 V
   (nível alto mínimo de 2,3 V). GND da ponte comum com a lógica. VM de 7 a 7,5 V no
   borne de 12 V, com o jumper do regulador colocado; não usar a saída de 5 V do módulo
@@ -70,7 +68,7 @@ pull-ups, polaridades e conflitos do esquema físico continuam pendentes.
 - PB3, PB4, PB15: botões T, 1 e 2 da IHM, GPIO com pull-up.
   PB3 e PB4 deixam a função JTAG; a gravação por SWD (PA13/PA14) continua igual.
 - PB8: sinal do servo da porta, TIM10_CH1, AF3, 50 Hz. Implementado no perfil
-  de bancada. PB9: comando liga/desliga do ventilador da cabine, ligado em ENB da L298N.
+  de bancada. PB9: sinal do servo do indicador de andar, TIM11_CH1, AF3, 50 Hz.
 - PC13: LED da base, polaridade/corrente a verificar.
 - PA6/PA7: reserva possível para TIM3 encoder futuro; não habilitado.
 - PA11/PA12: preservar USB DM/DP; PA13/PA14: preservar SWD.
@@ -109,7 +107,7 @@ e retenção ao desligar. NEMA 17 é uma referência de formato de motor de pass
 a interface PWM/direção de motor CC desta base não é um driver STEP/DIR.
 Se o grupo escolher motor de passo, preservar FSM e entradas e substituir a
 interface de acionamento com requisitos e testes próprios. O segundo tipo de
-motor do projeto é o servo da porta, e o terceiro é o microventilador BLDC da cabine,
+motor do projeto é o servo da porta, e o terceiro é o servo do indicador de andar,
 ambos descritos acima.
 
 ## Uso do material de MAQ

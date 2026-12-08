@@ -1,19 +1,19 @@
 # Atendimento aos requisitos do enunciado
 
-Projeto de acionamento eletrônico de motores CC e motores especiais, MAQ. Data final: 16/12/2026, 20h30. Situação em 02/12/2026, conferida contra o firmware e o modelo 3D deste repositório.
+Projeto de acionamento eletrônico de motores CC e motores especiais, MAQ. Data final: 16/12/2026, 20h30. Situação em 08/12/2026, conferida contra o firmware e o modelo 3D deste repositório.
 
 | Requisito do enunciado | Como o elevador atende | Onde está |
 |---|---|---|
-| **≥ 3 motores, ≥ 2 tipos** | Três motores de três tipos: motor CC de ímã permanente com redução (TT 1:48) na cabine, micro servomotor SG90 na porta e microventilador BLDC na cabine. | [Hardware](HARDWARE.md) |
-| **Partida e parada (todos)** | Motor da cabine: parte ao confirmar o destino, para no sensor do andar. Servo: abre ao chegar, fecha antes de partir. Ventilador: liga com a viagem e desliga na chegada. | [Estados](../src/elevator.c) · [Sinais do kit](../ports/stm32f411/kit/kit_signals.c) |
+| **≥ 3 motores, ≥ 2 tipos** | Três motores de dois tipos: motor CC de ímã permanente com redução (TT 1:48) na cabine e dois micro servomotores SG90, um na porta e outro no indicador de andar da IHM. | [Hardware](HARDWARE.md) |
+| **Partida e parada (todos)** | Motor da cabine: parte ao confirmar o destino, para no sensor do andar. Servo: abre ao chegar, fecha antes de partir. Indicador: o ponteiro parte para cada novo andar confirmado e para nele. | [Estados](../src/elevator.c) · [Sinais do kit](../ports/stm32f411/kit/kit_signals.c) |
 | **Reversão** | Motor da cabine sobe e desce pela ponte L298N, com rampa até zero e espera de 300 ms antes de inverter. | [Motor](../src/motor.c) |
 | **Velocidade contínua ou ≥ 3 níveis** | Três velocidades da cabine (baixa, média e alta), escolhidas pelo eixo X do joystick e mostradas no LCD. Rampa de aceleração contínua. | [Validação](VALIDACAO_VELOCIDADE_VENTILADOR_2026-12-02.md) |
-| **≥ 4 posicionamentos** | Cinco: três posições lineares (térreo, 1º e 2º andar) e dois ângulos da porta (fechada a 1,0 ms e aberta a 2,0 ms, 90°). | [Arquitetura](ARQUITETURA.md) |
+| **≥ 4 posicionamentos** | Nove: três posições lineares da cabine (térreo, 1º e 2º andar), dois ângulos da porta (fechada a 1,0 ms e aberta a 2,0 ms, 90°) e quatro ângulos do ponteiro do indicador (“?”, T, 1 e 2, a cada 36°). | [Arquitetura](ARQUITETURA.md) |
 | **≥ 1 temporização e/ou ≥ 2 opções** | Temporizações: 0,8 s de fechamento da porta antes da partida, 0,3 s de confirmação na chegada, 1 s de pressão longa e tempos-limite de viagem e referência. Opções: chamada pelo joystick ou pelos botões T/1/2; três velocidades. | [Parâmetros](../include/elevator_config.h) |
 | **Sensor de função e de posição inicial/reset** | Três microchaves de andar e dois fins de curso. A referência inicial busca o sensor do térreo; a pressão longa reconhece a falha e solicita nova referência. | [Análise](../analise.md) |
 | **Acionamento/parada, emergência e reset** | Botões de andar e joystick iniciam a viagem; botão de emergência com trava corta o comando; pressão longa faz o reset. | [IHM](../impressao3d/README.md) |
-| **≥ 3 informações sinalizadas** | LCD: último andar, destino, seleção, estado, porta, velocidade, PWM e mensagem de falha. LED de falha e LED da placa em PARADO. | [Display](../src/display.c) |
-| **Microcontrolador, drivers, protoboard** | STM32F411 com FreeRTOS, ponte L298N (canal A cabine, canal B ventilador), protoboards de 400 e 170 pontos. | [Kit de bancada](KIT_BANCADA.md) |
+| **≥ 3 informações sinalizadas** | LCD: último andar, destino, seleção, estado, porta, velocidade, PWM e mensagem de falha. Indicador de andar com ponteiro. LED de falha e LED da placa em PARADO. | [Display](../src/display.c) |
+| **Microcontrolador, drivers, protoboard** | STM32F411 com FreeRTOS, ponte L298N (canal A, motor da cabine), protoboards de 400 e 170 pontos. | [Kit de bancada](KIT_BANCADA.md) |
 | **Prototipagem mecânica** | Estrutura toda impressa em 3D: base com IHM, coluna com trilhos, cabine com porta, grampos das chaves. | [Peças e manual](../impressao3d/MANUAL_MONTAGEM.md) |
 
 ## O que ainda depende da montagem

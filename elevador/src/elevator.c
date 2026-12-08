@@ -142,6 +142,10 @@ void elevator_step(Elevator *e, const Sensors *s, InputEvent event, uint32_t now
     if ((unsigned)e->state >= EL_STATE_COUNT) { fail(e, FAULT_SENSOR, now); return; }
     handlers[e->state](e, event, now);
 }
+int elevator_indicator(const Elevator *e) {
+    if (!e->referenced || e->state == EL_FAULT || e->last_floor < 0 || e->last_floor > 2) return -1;
+    return e->last_floor;
+}
 uint16_t elevator_speed_pwm(int speed) {
     return speed <= 0 ? EL_PWM_SLOW : speed == 1 ? EL_PWM_TRAVEL : EL_PWM_FAST;
 }

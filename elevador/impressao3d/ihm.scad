@@ -58,6 +58,23 @@ ring_od  = 42;            // anel amarelo de fundo da emergencia
 led_c    = [75, -45];
 led_d    = 5;
 
+// ---------- Indicador de andar: servo SG90 com ponteiro, sobre a tampa ----------
+// O eixo do servo fica em ind_c; o corpo se estende para a direita (+x) e o
+// ponteiro varre a frente. Posicoes "?", T, 1, 2 a cada 36 graus (pulsos de
+// 0,7 / 1,1 / 1,5 / 1,9 ms no firmware), da esquerda para a direita.
+ind_c     = [52, 70];
+ind_r     = 28;          // raio do mostrador
+ind_h     = 16;          // altura da caixa: o servo apoia as abas no topo
+ind_wall  = 2;
+ind_plate = 3;           // espessura do mostrador
+ind_back  = 8.5;         // quanto a caixa passa do eixo para tras (+y)
+ind_ang   = [-162, -126, -90, -54];   // "?", T, 1, 2 (graus, 0 = +x)
+ind_txt   = ["?", "T", "1", "2"];
+ind_lab_r = 20;
+ind_fix   = 32;          // furos M3 de fixacao em x = +-ind_fix
+ind_cabo  = [0, -16];    // furo de 8 mm na tampa para o cabo do servo
+sg_l = 23.2; sg_w = 12.6; sg_axis = 6.2; sg_tab_sp = 27.8; sg_horn_z = 13.5;
+
 
 // ============================================================
 
@@ -130,6 +147,79 @@ module ihm_tampa() {
         legenda("EMERGENCIA", [stop_c[0], stop_c[1] - ring_od/2 - 5], 3.5);
         legenda("FALHA", [led_c[0], led_c[1] + 8]);
         legenda("SELECIONA / CONFIRMA", [joy_c[0], joy_c[1] + 19], 3.5);
+        // indicador de andar: dois M3 passantes e a passagem do cabo do servo
+        for (s = [-1, 1]) translate([ind_c[0] + s*ind_fix, ind_c[1], -1]) cylinder(d = pass_d, h = lid_t + 2);
+        translate([ind_c[0] + ind_cabo[0], ind_c[1] + ind_cabo[1], -1]) cylinder(d = 8, h = lid_t + 2);
+    }
+}
+
+// Contorno do indicador: mostrador circular cortado atras do eixo.
+module ind_contorno(r) {
+    intersection() {
+        circle(r = r);
+        translate([-r, -r]) square([2*r, r + ind_back]);
+    }
+}
+
+// Caixa do indicador, em coordenadas do eixo do servo, com o fundo em z = 0
+// apoiado na tampa e o mostrador em cima. Imprimir de cabeca para baixo,
+// com o mostrador na mesa: as legendas sao gravadas e sem suporte.
+module indicador() {
+    body_x0 = -sg_axis;  body_c = body_x0 + sg_l/2;
+    difference() {
+        union() {
+            linear_extrude(ind_h) difference() {
+                ind_contorno(ind_r);
+                offset(delta = -ind_wall) ind_contorno(ind_r);
+            }
+            translate([0, 0, ind_h - ind_plate]) linear_extrude(ind_plate) ind_contorno(ind_r);
+            // colunas de fixacao, cheias ate o mostrador
+            for (s = [-1, 1]) translate([s*ind_fix, 0, 0]) hull() {
+                cylinder(d = 8, h = ind_h);
+                translate([-s*(ind_fix - ind_r + 3), 0, 0]) cylinder(d = 8, h = ind_h);
+            }
+        }
+        // corpo do servo entra por cima; abas apoiam no mostrador
+        translate([body_x0, -sg_w/2, -1]) cube([sg_l, sg_w, ind_h + 2]);
+        for (s = [-1, 1]) translate([body_c + s*sg_tab_sp/2, 0, ind_h - 8]) cylinder(d = 1.8, h = 9);
+        // M3 de fixacao na tampa, com porca por baixo
+        for (s = [-1, 1]) translate([s*ind_fix, 0, -1]) cylinder(d = pass_d, h = ind_h + 2);
+        // legendas e marcas gravadas no mostrador
+        for (i = [0 : 3]) {
+            a = ind_ang[i];
+            translate([ind_lab_r*cos(a), ind_lab_r*sin(a), ind_h - 0.8])
+                linear_extrude(1) text(ind_txt[i], size = 5.5, halign = "center", valign = "center",
+                                       font = "Liberation Sans:style=Bold");
+            rotate([0, 0, a]) translate([ind_r - 4.5, -0.6, ind_h - 0.8]) cube([3, 1.2, 1]);
+        }
+    }
+}
+
+// Ponteiro: recebe o braco reto do servo num rebaixo por baixo e e preso pelo
+// parafuso central, como a porta. Ponta em +x.
+module ponteiro() {
+    difference() {
+        hull() {
+            cylinder(d = 11, h = 3);
+            translate([ind_r - 6, 0, 0]) cylinder(d = 2.5, h = 3);
+        }
+        translate([0, 0, -eps]) cylinder(d = 2.4, h = 4);
+        translate([0, 0, -eps]) linear_extrude(1.7) hull() {
+            circle(d = 7.9);
+            translate([14.5, 0]) circle(d = 5);
+        }
+    }
+}
+
+// Indicador montado sobre a tampa (coordenadas da tampa, face de cima em z = lid_t),
+// com o ponteiro na posicao p (0 = "?", 1 = T, 2 = 1, 3 = 2).
+module indicador_montado(p = 2) {
+    translate([ind_c[0], ind_c[1], lid_t]) {
+        color("whitesmoke") indicador();
+        color("dimgray") translate([-sg_axis + 0.2, -sg_w/2 + 0.2, ind_h - 15.9]) cube([sg_l - 0.4, sg_w - 0.4, 22.7]);
+        color("dimgray") translate([-sg_axis - 4.5 + 0.2, -sg_w/2 + 0.2, ind_h]) cube([sg_l + 9 - 0.4, sg_w - 0.4, 2.5]);
+        color("dimgray") translate([0, 0, ind_h + 6.8]) cylinder(d = 11.5, h = 4);
+        color("crimson") translate([0, 0, ind_h + sg_horn_z]) rotate([0, 0, ind_ang[p]]) ponteiro();
     }
 }
 
@@ -145,6 +235,29 @@ module anel_parada() {
 // ============================================================
 // Montagem (apenas visualizacao)
 // ============================================================
+
+// Passo do manual: tampa em cinza, indicador, servo e ponteiro afastados em laranja,
+// parafusos M3 x 25 em dourado.
+module indicador_explodido() {
+    color("gainsboro") ihm_tampa();
+    translate([ind_c[0], ind_c[1], lid_t]) {
+        color("darkorange") translate([0, 0, 25]) indicador();
+        color("dimgray") translate([0, 0, 55]) {
+            translate([-sg_axis + 0.2, -sg_w/2 + 0.2, ind_h - 15.9]) cube([sg_l - 0.4, sg_w - 0.4, 22.7]);
+            translate([-sg_axis - 4.3, -sg_w/2 + 0.2, ind_h]) cube([sg_l + 8.6, sg_w - 0.4, 2.5]);
+            translate([0, 0, ind_h + 6.8]) cylinder(d = 11.5, h = 4);
+        }
+        color("crimson") translate([0, 0, 95]) rotate([0, 0, ind_ang[2]]) ponteiro();
+        color("gold") for (s = [-1, 1]) translate([s*ind_fix, 0, 25 + ind_h + 8]) {
+            cylinder(d = 5.5, h = 3);
+            translate([0, 0, -25]) cylinder(d = 3, h = 25);
+        }
+    }
+}
+
+// Posicoes de impressao: mostrador e face lisa do ponteiro na mesa.
+module indicador_impressao() translate([0, 0, ind_h]) rotate([180, 0, 0]) indicador();
+module ponteiro_impressao() rotate([180, 0, 0]) translate([0, 0, -3]) ponteiro();
 
 module ihm_montagem() {
     color("slategray") ihm_caixa();
@@ -171,6 +284,7 @@ module ihm_montagem() {
         color("red") translate([stop_c[0], stop_c[1], lid_t + 1.6]) cylinder(d = 30, h = 12);
         color("dimgray") translate([stop_c[0], stop_c[1], -40]) cylinder(d = 26, h = 40);
         color("orangered") translate([led_c[0], led_c[1], 0]) cylinder(d = 5, h = lid_t + 4);
+        indicador_montado();
     }
 }
 
@@ -178,3 +292,5 @@ if (part == "ihm_caixa") ihm_caixa();
 else if (part == "ihm_tampa") rotate([180, 0, 0]) ihm_tampa();
 else if (part == "anel_parada") anel_parada();
 else if (part == "ihm_montagem") ihm_montagem();
+else if (part == "indicador") indicador_impressao();
+else if (part == "ponteiro") ponteiro_impressao();

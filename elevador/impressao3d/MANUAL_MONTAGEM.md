@@ -1,6 +1,6 @@
 # Manual de montagem da parte mecânica
 
-Montagem do mini elevador a partir das peças impressas desta pasta: base com a IHM, torre, cabine com porta, sensores, motor e linha. A eletrônica entra no fim, ao fechar a IHM. Versão de 29/11/2026, baseada no modelo 3D, **ainda não validada numa montagem real**. Anote o que não encaixar e onde a ordem puder melhorar.
+Montagem do mini elevador a partir das peças impressas desta pasta: base com a IHM, torre, cabine com porta, sensores, motor e linha. A eletrônica entra no fim, ao fechar a IHM. Versão de 29/11/2026, com o indicador de andar acrescentado em 08/12/2026, baseada no modelo 3D, **ainda não validada numa montagem real**. Anote o que não encaixar e onde a ordem puder melhorar.
 
 Nas figuras, a peça do passo aparece em **laranja**, afastada do encaixe. O que já foi montado aparece em **cinza**, e os parafusos do passo em **dourado**.
 
@@ -10,7 +10,7 @@ Nas figuras, a peça do passo aparece em **laranja**, afastada do encaixe. O que
 
 **Ferramentas:** chave Phillips pequena e média, chave Allen se os parafusos forem de sextavado interno, alicate de bico, lixa d’água 220 a 400, estilete, paquímetro e multímetro (para conferir as microchaves).
 
-**Confira as peças impressas** contra a tabela do [README](README.md#peças-para-imprimir): 1 base, 2 segmentos, 1 emenda, 1 cabeça, 1 cabine, 1 porta, 5 grampos, 1 tambor, 1 caixa da IHM, 1 tampa da IHM e 1 anel amarelo. Retire rebarbas e fios de plástico, principalmente nos trilhos e nas sapatas da cabine.
+**Confira as peças impressas** contra a tabela do [README](README.md#peças-para-imprimir): 1 base, 2 segmentos, 1 emenda, 1 cabeça, 1 cabine, 1 porta, 5 grampos, 1 tambor, 1 caixa da IHM, 1 tampa da IHM, 1 anel amarelo, 1 caixa do indicador e 1 ponteiro. Retire rebarbas e fios de plástico, principalmente nos trilhos e nas sapatas da cabine.
 
 **Separe os parafusos por passo.** Os M3 abrem rosca direto no plástico, sem porca: aperte até encostar e pare. Apertar demais espana o furo.
 
@@ -19,12 +19,12 @@ Nas figuras, a peça do passo aparece em **laranja**, afastada do encaixe. O que
 | M3 × 6 | 8 | 11 (LCD e joystick) |
 | M3 × 8 | 13 | 2, 3, 4, 8 |
 | M3 × 10 | 7 | 1, 11 |
-| M3 × 25 | 2 | 7 |
+| M3 × 25 | 4 | 7, 12 (2 deles com porca) |
 | M2 × 12 com porca | 10 | 4 |
-| Do servo SG90 (2 das abas e 1 do braço) | 3 | 5 |
+| Do servo SG90 (2 das abas e 1 do braço) | 6 | 5, 12 (3 de cada servo) |
 | Da ponta do eixo do motor TT | 1 | 7 |
 
-Também: fita dupla-face espessa para o ventilador, cerca de 1 m de linha de pesca trançada de 0,3 a 0,5 mm e, se quiser, lubrificante seco de PTFE em spray.
+Também: cerca de 1 m de linha de pesca trançada de 0,3 a 0,5 mm e, se quiser, lubrificante seco de PTFE em spray.
 
 ---
 
@@ -72,8 +72,7 @@ Também: fita dupla-face espessa para o ventilador, cerca de 1 m de linha de pes
 2. Leve o servo à posição de **porta fechada** antes de montar a porta. O jeito seguro é ligar só o servo à eletrônica com o firmware de bancada: ao ligar, ele vai para a posição fechada (pulso de 1,0 ms). Se ainda não tiver a eletrônica, encaixe a porta sem o parafuso central e acerte a posição depois.
 3. Encaixe o braço reto do servo no rebaixo da porta, com a porta cobrindo a frente da cabine, e prenda pelo parafuso central.
 4. Gire a porta com a mão, devagar, até a posição aberta e volte. Ela não pode raspar na cabine.
-5. **Ventilador.** Cole o microventilador (25 × 25 × 10 mm) com fita dupla-face espessa por dentro da parede do fundo da cabine, centrado e com o topo abaixo da alça, soprando para a frente. Confira que ele não encosta na alça nem na linha. Junte os dois fios do ventilador ao cabo do servo.
-6. Deixe o cabo do servo e os fios do ventilador soltos, sem prender ainda.
+5. Deixe o cabo do servo solto, sem prender ainda.
 
 ## Passo 6 · Cabine nos trilhos
 
@@ -123,10 +122,22 @@ Também: fita dupla-face espessa para o ventilador, cerca de 1 m de linha de pes
 
 ![Passo 11](img/manual/passo_11.png)
 
-1. Passe os cabos da torre (motor, servo, ventilador e 5 microchaves) pela passagem da junção para dentro da caixa. Prenda o cabo do servo, junto com os fios do ventilador, na cabine e no meio da coluna com abraçadeiras, num laço por trás, com folga para todo o curso.
+1. Passe os cabos da torre (motor, servo e 5 microchaves) pela passagem da junção para dentro da caixa. Prenda o cabo do servo na cabine e no meio da coluna com abraçadeiras, num laço por trás, com folga para todo o curso.
 2. Cole as protoboards de 400 e de 170 pontos nos encaixes do fundo e monte a eletrônica conforme o [passo a passo do colega](../docs/INSTRUCOES_COLEGA.md) e o [diagrama pino a pino](../docs/DIAGRAMA_KIT_BANCADA.svg).
 3. Na tampa: prenda o LCD e o joystick nos pilares com **M3 × 6**. Rosqueie os botões T, 1 e 2 e a emergência, com o anel amarelo embaixo dela. Encaixe o LED.
-4. Feche a tampa com quatro **M3 × 10** nos pilares dos cantos.
+4. Ainda não feche a tampa: o indicador de andar (passo 12) é preso por baixo dela.
+
+## Passo 12 · Indicador de andar
+
+![Passo 12](img/manual/passo_12.png)
+
+1. **Se a tampa foi impressa antes de 08/12/2026**, ela não tem os furos do indicador. Apoie a caixa do indicador no canto de trás à direita da tampa, com o mostrador para cima e o lado reto paralelo à borda de trás. O centro do semicírculo (onde fica o eixo do servo) deve ficar a 48 mm da borda direita e a 15 mm da borda de trás. Os furos das colunas ficam 32 mm de cada lado dele, na mesma linha. Marque os dois furos pelas colunas e marque o furo do cabo 16 mm à frente do centro do semicírculo. Fure com 3,5 mm nas colunas e com 8 mm no cabo.
+2. Encaixe o segundo servo SG90 por cima no rasgo do mostrador, com o eixo no centro do semicírculo, o corpo para a direita e as abas apoiadas no mostrador. Prenda pelas abas com os dois parafusos do servo.
+3. Passe o cabo do servo pelo furo de 8 mm para dentro da caixa da IHM.
+4. Prenda a caixa do indicador na tampa com dois **M3 × 25** de cima para baixo, com porca por baixo da tampa.
+5. Ligue a eletrônica e grave o firmware: ao ligar, o servo vai para a posição “?” (pulso de 0,7 ms). Encaixe o braço reto do servo no rebaixo do ponteiro e monte o ponteiro no eixo apontando para o “?”. Prenda pelo parafuso central.
+6. Faça a referência: o ponteiro deve ir para T. Se for para o lado contrário do mostrador, o servo gira ao contrário do previsto: recompile o firmware com `-DKIT_INDICATOR_MIRROR`, como diz a [validação do indicador](../docs/VALIDACAO_INDICADOR_2026-12-08.md).
+7. Feche a tampa com quatro **M3 × 10** nos pilares dos cantos.
 
 ---
 
@@ -138,7 +149,7 @@ Também: fita dupla-face espessa para o ventilador, cerca de 1 m de linha de pes
 - [ ] Cada chave de andar clica no meio do ressalto; os fins de curso atuam antes dos batentes.
 - [ ] A linha enrola pelo lado do centro e os nós aguentam o dobro da carga.
 - [ ] Nenhum cabo fica no caminho da cabine ou da porta.
-- [ ] O ventilador está firme na parede do fundo e não toca a alça nem a linha.
+- [ ] O ponteiro mostra “?” ao ligar, T depois da referência e acompanha a cabine até o 2º andar.
 
 Depois da conferência, siga o [roteiro de bancada](../docs/KIT_BANCADA.md) com o firmware de bancada, que mantém o motor desligado. O primeiro movimento com o motor só acontece depois de preencher o registro de hardware, como descreve a [revisão do projeto](../docs/REVISAO_PROJETO_2026-11-25.md#firmware).
 

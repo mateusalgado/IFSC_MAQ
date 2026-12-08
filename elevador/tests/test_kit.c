@@ -22,14 +22,13 @@ int main(void) {
             for (int stop = MOTOR_NORMAL; stop <= MOTOR_FAULT; ++stop) {
                 KitSignals s = kit_signals((MotorOutput){dir, (uint16_t)pwm, (MotorStop)stop}, power);
                 /* PB14 (the old TB6612 STBY) is no longer touched. */
-                assert(!(s.port_b_bsrr & ((1u << 14) | (1u << 30))));
+                assert(!(s.port_b_bsrr & ((1u << 14) | (1u << 30) | (1u << 9) | (1u << 25))));
                 bool active = (dir == 1 || dir == -1) && pwm && pwm <= EL_PWM_MAX && stop != MOTOR_FAULT;
-                unsigned pins = active ? KIT_FAN_BIT : 0u;
+                unsigned pins = 0u;
                 /* The bench image never drives IN1/IN2: with ENA pulsing the motor is braked. */
                 if (active && power) pins |= dir == 1 ? (1u << 12) : (1u << 13);
-                /* The cabin fan (PB9, ENB) is driven exactly when the hoist is. */
                 assert((s.port_b_bsrr & 0xffffu) == pins);
-                assert((s.port_b_bsrr >> 16) == ((KIT_DIRECTION_BITS | KIT_FAN_BIT) ^ pins));
+                assert((s.port_b_bsrr >> 16) == (KIT_DIRECTION_BITS ^ pins));
                 assert(s.compare == (active ? pwm * KIT_PWM_COUNTS / 1000u : 0u));
                 assert(s.compare < KIT_PWM_COUNTS && KIT_PWM_COUNTS <= 65536u);
             }
@@ -47,5 +46,9 @@ int main(void) {
     assert(kit_servo_compare(false) == KIT_SERVO_CLOSED_US && kit_servo_compare(true) == KIT_SERVO_OPEN_US);
     assert(KIT_SERVO_CLOSED_US >= 500u && KIT_SERVO_OPEN_US <= 2500u);
     assert(KIT_SERVO_CLOSED_US != KIT_SERVO_OPEN_US && KIT_SERVO_PERIOD_US == 20000u);
-    puts("PASS kit contacts, ADC validity, PWM, direction, L298 bench brake, cabin fan, door servo pulses and HMI floor buttons");
+    /* Floor indicator: "?", T, 1, 2 in increasing pulses, 36 degrees apart, inside 0.5-2.5 ms. */
+    assert(kit_indicator_compare(-1) == 700u && kit_indicator_compare(0) == 1100u);
+    assert(kit_indicator_compare(1) == 1500u && kit_indicator_compare(2) == 1900u);
+    assert(kit_indicator_compare(3) == 700u && kit_indicator_compare(-5) == 700u);
+    puts("PASS kit contacts, ADC validity, PWM, direction, L298 bench brake, door servo pulses, floor indicator pulses and HMI floor buttons");
 }

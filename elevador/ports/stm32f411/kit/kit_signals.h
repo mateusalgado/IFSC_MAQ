@@ -5,11 +5,10 @@
 
 /* L298N dual H-bridge.
  * Channel A, cabin motor: ENA = PA8 (TIM1_CH1 PWM, jumper removed), IN1 = PB12, IN2 = PB13.
- * Channel B, cabin fan:   ENB = PB9 (on/off, jumper removed), IN3 tied to 3.3 V, IN4 to GND.
+ * Channel B is not used.
  * The L298 has no standby pin: ENA low (compare 0) is the inhibit, and the outputs coast. */
 #define KIT_CALL_PINS ((1u << 3) | (1u << 4) | (1u << 15)) /* port B, NO to ground */
 #define KIT_DIRECTION_BITS ((1u << 12) | (1u << 13))
-#define KIT_FAN_BIT (1u << 9) /* ENB: the fan runs with the hoist, during travel only */
 #define KIT_PWM_COUNTS 19200u /* TIM1 at 96 MHz, 5 kHz: the bipolar L298 switches slowly */
 /* Door servo on TIM10_CH1 (PB8): 1 MHz tick, 50 Hz frame, compare in microseconds.
  * Provisional end points; calibrate with the real servo and door. */
@@ -24,4 +23,11 @@ RawInputs kit_decode(uint32_t port_a, uint32_t port_b, uint16_t adc_y, uint16_t 
  * even if VM is connected by mistake. */
 KitSignals kit_signals(MotorOutput command, bool power);
 uint32_t kit_servo_compare(bool open);
+/* Floor indicator servo on TIM11_CH1 (PB9), same 1 MHz tick and 50 Hz frame.
+ * Pulses for "?", T, 1 and 2: 400 us apart, about 36 degrees on an SG90.
+ * Larger pulse turns the pointer to the right, seen from the front of the HMI.
+ * If the real servo turns the other way, build with -DKIT_INDICATOR_MIRROR. */
+#define KIT_INDICATOR_UNKNOWN_US 700u
+#define KIT_INDICATOR_STEP_US 400u
+uint32_t kit_indicator_compare(int floor);
 #endif

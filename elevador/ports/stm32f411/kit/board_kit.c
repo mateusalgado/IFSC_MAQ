@@ -5,7 +5,6 @@
 #include "kit_signals.h"
 
 #define DIRECTION_PINS (GPIO_PIN_12 | GPIO_PIN_13)
-#define FAN GPIO_PIN_9 /* ENB of the L298N, cabin fan */
 #define SAFETY_PINS (GPIO_PIN_0 | GPIO_PIN_1 | GPIO_PIN_10)
 static uint32_t sample_started;
 static uint16_t joystick[2] = {2048u, 2048u}; /* ADC1 channel 0 (Y, PA0) and 1 (X, PA1) */
@@ -19,8 +18,8 @@ static void pins(GPIO_TypeDef *port, uint32_t mask, uint32_t mode, uint32_t pull
 
 void board_safe_init(void) {
     __HAL_RCC_GPIOB_CLK_ENABLE();
-    HAL_GPIO_WritePin(GPIOB, DIRECTION_PINS | FAN | GPIO_PIN_5, GPIO_PIN_RESET);
-    pins(GPIOB, DIRECTION_PINS | FAN | GPIO_PIN_5, GPIO_MODE_OUTPUT_PP, GPIO_NOPULL);
+    HAL_GPIO_WritePin(GPIOB, DIRECTION_PINS | GPIO_PIN_5, GPIO_PIN_RESET);
+    pins(GPIOB, DIRECTION_PINS | GPIO_PIN_5, GPIO_MODE_OUTPUT_PP, GPIO_NOPULL);
     /* ENA (PA8) is the only inhibit of the L298: hold it low until TIM1 takes it.
        Before this line and during reset it floats; the board needs a pull-down. */
     __HAL_RCC_GPIOA_CLK_ENABLE();
@@ -68,6 +67,18 @@ void board_peripherals_init(void) {
     GPIO_InitTypeDef servo = {.Pin = GPIO_PIN_8, .Mode = GPIO_MODE_AF_PP, .Alternate = GPIO_AF3_TIM10};
     HAL_GPIO_Init(GPIOB, &servo);
 
+    /* Floor indicator servo: TIM11_CH1 on PB9, 50 Hz, starts at "?". */
+    __HAL_RCC_TIM11_CLK_ENABLE();
+    TIM11->PSC = KIT_SERVO_PRESCALER - 1u;
+    TIM11->ARR = KIT_SERVO_PERIOD_US - 1u;
+    TIM11->CCR1 = kit_indicator_compare(-1);
+    TIM11->CCMR1 = TIM_CCMR1_OC1M_2 | TIM_CCMR1_OC1M_1 | TIM_CCMR1_OC1PE; /* PWM mode 1 */
+    TIM11->EGR = TIM_EGR_UG;
+    TIM11->CCER = TIM_CCER_CC1E;
+    TIM11->CR1 = TIM_CR1_ARPE | TIM_CR1_CEN;
+    GPIO_InitTypeDef dial = {.Pin = GPIO_PIN_9, .Mode = GPIO_MODE_AF_PP, .Alternate = GPIO_AF3_TIM11};
+    HAL_GPIO_Init(GPIOB, &dial);
+
     __HAL_RCC_ADC1_CLK_ENABLE();
     ADC1_COMMON->CCR = ADC_CCR_ADCPRE_0; /* APB2 / 4 = 24 MHz */
     ADC1->SMPR2 = ADC_SMPR2_SMP0 | ADC_SMPR2_SMP1; /* channels 0 and 1, 480 cycles */
@@ -110,7 +121,7 @@ RawInputs board_read_inputs(void) {
 }
 
 void board_fault_disable(void) {
-    GPIOB->BSRR = (uint32_t)(DIRECTION_PINS | FAN) << 16;
+    GPIOB->BSRR = (uint32_t)DIRECTION_PINS << 16;
     if (RCC->APB2ENR & RCC_APB2ENR_TIM1EN) TIM1->CCR1 = 0;
 }
 
@@ -150,6 +161,8 @@ void board_motor_write(MotorOutput output) {
 
 /* The servo keeps its last pulse in faults and panics: the door holds position. */
 void board_door_write(bool open) { TIM10->CCR1 = kit_servo_compare(open); }
+
+void board_floor_indicator_write(int floor) { TIM11->CCR1 = kit_indicator_compare(floor); }
 
 void board_indicators(ElState state) {
     HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, state == EL_IDLE ? GPIO_PIN_RESET : GPIO_PIN_SET);

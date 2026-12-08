@@ -15,6 +15,8 @@ As pastas guardam os modelos `.scad`, os scripts `gerar.ps1`, as imagens e os do
 
 | [v7](v7_2026-12-02_ventilador/) | 02/12/2026 | Ventilador BLDC na cabine e três velocidades, com ponte TB6612FNG (STBY em PB14, PWM de 20 kHz). Aqui só os documentos de hardware e o diagrama: as peças são as mesmas da versão atual. | A equipe trocou a ponte para um módulo L298N. |
 
-**Versão atual (v8, 08/12/2026):** [impressao3d](../../impressao3d/README.md). Mesmas peças impressas da v6. Ponte L298N: ENA em PA8 (5 kHz), IN1/IN2 em PB12/PB13, ENB do ventilador em PB9. O módulo vai colado no fundo da IHM.
+| [v8](v8_2026-12-08_l298n-ventilador/) | 08/12/2026 | Ponte L298N (ENA em PA8 a 5 kHz, IN1/IN2 em PB12/PB13) e ventilador BLDC na cabine pelo canal B (ENB em PB9). Modelos, manual e documentos de hardware. | A equipe trocou o ventilador por um indicador de andar com servomotor na IHM. |
+
+**Versão atual (v9, 08/12/2026):** [impressao3d](../../impressao3d/README.md). Ponte L298N só no canal A. Indicador de andar com um segundo servo SG90 sobre a tampa da IHM (sinal em PB9), com duas peças novas (`indicador` e `ponteiro`) e três furos novos na tampa.
 
 O firmware não é arquivado aqui: o histórico do Git guarda cada versão, e o HEX publicado sempre corresponde à versão atual.

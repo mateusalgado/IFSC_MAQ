@@ -15,19 +15,26 @@ RawInputs kit_decode(uint32_t port_a, uint32_t port_b, uint16_t adc_y, uint16_t 
 }
 
 KitSignals kit_signals(MotorOutput command, bool power) {
-    uint32_t direction = 0, compare = 0, fan = 0;
+    uint32_t direction = 0, compare = 0;
     if ((command.direction == 1 || command.direction == -1) &&
         command.pwm && command.pwm <= EL_PWM_MAX &&
         (command.stop == MOTOR_NORMAL || command.stop == MOTOR_REVERSAL)) {
         if (power) direction = command.direction == 1 ? (1u << 12) : (1u << 13);
         compare = (uint32_t)command.pwm * KIT_PWM_COUNTS / 1000u;
-        fan = KIT_FAN_BIT; /* the fan runs with the hoist, during travel only */
     }
     /* BSRR: low half sets, high half clears. Every pin not driven is cleared. */
-    uint32_t driven = direction | fan;
-    return (KitSignals){(((KIT_DIRECTION_BITS | KIT_FAN_BIT) ^ driven) << 16) | driven, compare};
+    return (KitSignals){((KIT_DIRECTION_BITS ^ direction) << 16) | direction, compare};
 }
 
 uint32_t kit_servo_compare(bool open) {
     return open ? KIT_SERVO_OPEN_US : KIT_SERVO_CLOSED_US;
+}
+
+uint32_t kit_indicator_compare(int floor) {
+    unsigned position = floor >= 0 && floor <= 2 ? (unsigned)floor + 1u : 0u; /* 0 = "?" */
+    uint32_t us = KIT_INDICATOR_UNKNOWN_US + position * KIT_INDICATOR_STEP_US;
+#ifdef KIT_INDICATOR_MIRROR
+    us = 3000u - us; /* mirror around 1.5 ms */
+#endif
+    return us;
 }
