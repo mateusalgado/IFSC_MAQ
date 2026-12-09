@@ -1,5 +1,7 @@
 # Compilar e integrar no STM32CubeIDE
 
+Passo a passo para baixar, compilar e gravar em outro computador: [firmware/COMPILAR_E_GRAVAR.md](../firmware/COMPILAR_E_GRAVAR.md).
+
 ## Perfis disponíveis desde 04/11/2026
 
 - **unconfigured** é o padrão. Gera `build/f411/elevador-unconfigured.elf` usando `board_unconfigured.c`.
