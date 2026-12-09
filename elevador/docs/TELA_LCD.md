@@ -55,7 +55,7 @@ AJUSTE V██_  80%
 | Clique curto ou nova pressão longa | Sai do ajuste, sem mover a cabine |
 | Botão T, 1 ou 2 da IHM | Sai do ajuste e atende o chamado |
 
-Limites: mínimo 30%, máximo 100% e sempre baixa ≤ média ≤ alta. O nível que estiver na tela ao sair passa a ser a velocidade da próxima viagem. Os valores valem até desligar a placa; ao ligar voltam a 60, 80 e 100%. Qualquer falha encerra o ajuste. A referência usa sempre 50% e não muda. O USB mostra os três valores em `lv=60/80/100` e `adj=1` enquanto o ajuste está aberto.
+Limites: mínimo 15%, máximo 100% e sempre baixa ≤ média ≤ alta. O nível que estiver na tela ao sair passa a ser a velocidade da próxima viagem. Os valores valem até desligar a placa; ao ligar voltam aos valores do firmware: 15, 20 e 30% no de operação (60, 80 e 100% no de bancada). Qualquer falha encerra o ajuste. A referência (20% no de operação) não muda pelo painel. O USB mostra os três valores em `lv=15/20/30` e `adj=1` enquanto o ajuste está aberto.
 
 ## Falhas
 

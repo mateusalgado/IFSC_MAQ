@@ -6,18 +6,18 @@ Diferente do [de bancada](../kit-bancada/README.md), este firmware **aciona o mo
 
 | Parâmetro | Valor |
 |---|---|
-| Referência (descida até o térreo) | 50% |
-| Velocidades baixa / média / alta | 60 / 80 / 100% (ajustáveis pelo painel de 30 a 100%) |
+| Referência (descida até o térreo) | 20% |
+| Velocidades baixa / média / alta | 15 / 20 / 30% (ajustáveis pelo painel de 15 a 100%) |
 | Rampa | 100%/s |
 | Espera antes de inverter o sentido | 300 ms |
 
 **SHA-256**
 
 ```text
-52df944d99e6395ec885c6a301acf82e8944d5d4321e1a09e23faba1da710cc2
+f8948409781c297eed59163c561a7b587b40e6f3cc071bdc6ce8e9b921c57e5f
 ```
 
-Tamanho 81.548 bytes. Grave pelo STM32CubeProgrammer (ST-LINK ou USB/DFU) como o de bancada.
+Tamanho 81.503 bytes. Grave pelo STM32CubeProgrammer (ST-LINK ou USB/DFU) como o de bancada.
 
 ## Primeiro teste
 

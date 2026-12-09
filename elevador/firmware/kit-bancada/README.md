@@ -9,7 +9,7 @@ Esta imagem usa STM32F411CEU6, cristal externo de 25 MHz, joystick em PA0 (andar
 **SHA-256**
 
 ```text
-a5e3dd04b072c6eb6bfe84585757c948ab17a17bdb56d54a15defae7a329cc80
+385f0b9e1bc8aa1e77153b9ce0b4eec89a75eb0f52f06f0fc6abdf8f111600f7
 ```
 
 Para conferir o arquivo no Windows, execute na pasta `elevador`:

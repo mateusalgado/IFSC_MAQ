@@ -72,7 +72,7 @@ docs/                 Relatório, montagem, decisões e evidências
    escolhe a velocidade da viagem: baixa, média (ao ligar) ou alta. O LCD mostra
    `[T] →2   P▯ V██_` e `PRONTO ↕AND ↔VEL` (legenda em [docs/TELA_LCD.md](docs/TELA_LCD.md)).
    Segurar o botão do joystick por 1 s com a cabine parada abre o ajuste do PWM de
-   cada nível, de 1 em 1%, entre 30% e 100%. Clique curto sai. Os valores valem até desligar.
+   cada nível, de 1 em 1%, entre 15% e 100%. Clique curto sai. Os valores valem até desligar.
 6. A porta fecha e, 0,8 s depois, a viagem começa. O motor da cabine nunca
    recebe comando com a porta comandada aberta.
    O ponteiro da IHM acompanha o último andar confirmado, inclusive ao passar

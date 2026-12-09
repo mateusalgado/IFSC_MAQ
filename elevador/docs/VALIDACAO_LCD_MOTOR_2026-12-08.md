@@ -10,11 +10,13 @@
 - **I²C travado depois do primeiro endereço.** A busca começa em 0x27. O PCF8574AT não responde ali, o STM32 marca o erro de NACK (AF) e esse bit não era apagado. Todas as tentativas seguintes, inclusive 0x3F, falhavam na hora. Agora os bits de erro do I²C são limpos antes de cada transmissão.
 - **Iniciação do LCD.** Segue a sequência do exemplo LiquidCrystal_I2C: três vezes 0x3, 0x2 (modo 4 bits), 0x28, 0x0C, limpar a tela (0x01, com 3 ms de espera) e 0x06.
 - **HEX de bancada não move o motor.** Por projeto, `kit-bancada` mantém IN1 e IN2 baixos. Para mover a cabine é preciso o perfil `kit-operacao`.
-- **PWM baixo demais para a L298N.** A L298N é bipolar e perde cerca de 2–3 V. Com 7 V na VM e 15–30% de comando, o motor TT recebia perto de 1 V e não vencia o peso da cabine. Os valores padrão passam a: referência 50%, baixa 60%, média 80%, alta 100%. O ajuste pelo painel vai de 30% a 100%.
+- **PWM baixo demais para a L298N.** A L298N é bipolar e perde cerca de 2–3 V. Com 7 V na VM e 15–30% de comando, o motor TT recebia perto de 1 V e não vencia o peso da cabine. Os valores padrão passam a: referência 50%, baixa 60%, média 80%, alta 100%. O ajuste pelo painel vai de 30% a 100% (de 15% a 100% desde 09/12, ver abaixo).
 - **Frequência.** O PWM caiu de 5 kHz para 1 kHz (TIM1 com prescaler 5), próximo dos exemplos de `analogWrite` usados com a L298N.
 - **Rampa.** Passou de 20%/s para 100%/s. Com 20%/s a cabine levava mais de 2 s para sair do sensor do andar e caía na falha E3.
 - **Perfil verificado.** O registro de hardware exige `perfil_verificado` = `F411CEU6-25MHz-L298N-1kHz`.
 - **09/12/2026 · endereço fixo.** A pedido da equipe, o endereço do LCD ficou fixo em 0x3F (`LCD_ADDR`), sem busca. Outro módulo: compilar com `-DLCD_ADDR=0x27u`.
+
+- **09/12/2026 · primeiro teste com o motor.** Com 60–100% a cabine subiu rápido demais e passou pelo sensor do 1º andar sem acioná-lo. O registro de operação passou a referência 20%, baixa 15%, média 20% e alta 30%, e o ajuste pelo painel desce até 15% (`EL_PWM_ADJ_MIN` = 150). Teto continua 100%.
 
 ## Resultados
 
