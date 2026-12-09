@@ -32,7 +32,11 @@ Imprima nesta ordem. Todas cabem numa mesa de 220 × 220 mm e foram desenhadas p
 | 7 | [porta.stl](stl/porta.stl) | 1 | 81 × 70 × 19 | 13 g | Como está |
 | 8 | [grampo.stl](stl/grampo.stl) | 5 | 27 × 30 × 26 | 5 g cada | Como está |
 | 9 | [tambor.stl](stl/tambor.stl) | 1 | Ø28 × 14 | 7 g | Flange reta na mesa |
-| 10 | [ihm_caixa.stl](stl/ihm_caixa.stl) | 1 | 200 × 170 × 50 | 223 g | Fundo na mesa |
+| 10 | [ihm_fundo.stl](stl/ihm_fundo.stl) | 1 | 200 × 170 × 50 | 136 g | Placa na mesa, colunas para cima |
+| 10a | [ihm_parede_frente.stl](stl/ihm_parede_frente.stl) | 1 | 187 × 48 × 2,5 | 27 g | Deitada, como está |
+| 10b | [ihm_parede_tras.stl](stl/ihm_parede_tras.stl) | 1 | 187 × 48 × 2,5 | 27 g | Deitada, como está (furos dos jaques) |
+| 10c | [ihm_parede_esq.stl](stl/ihm_parede_esq.stl) | 1 | 157 × 48 × 2,5 | 23 g | Deitada, como está (furo do USB) |
+| 10d | [ihm_parede_dir.stl](stl/ihm_parede_dir.stl) | 1 | 157 × 48 × 2,5 | 22 g | Deitada, como está (junção com a torre) |
 | 11 | [ihm_tampa.stl](stl/ihm_tampa.stl) | 1 | 200 × 170 × 11 | 116 g | Face de cima na mesa (o STL já vem virado) |
 | 12 | [anel_parada.stl](stl/anel_parada.stl) | 1 | Ø42 × 1,6 | 2 g | Em filamento amarelo |
 | 13 | [indicador.stl](stl/indicador.stl) | 1 | 72 × 37 × 16 | 13 g | Mostrador na mesa (o STL já vem virado) |
@@ -62,7 +66,7 @@ Se algo não servir, ajuste os parâmetros no começo dos arquivos e gere de nov
 
 **Fixação e transmissão:**
 
-- Parafusos M3: 4 × 25 (2 no motor e 2 no indicador, estes com porca), 3 × 10 (junção base–IHM), 8 × 8 (coluna na base, na emenda e na cabeça), 5 × 8 (grampos), 4 × 10 (tampa da IHM) e 8 × 6 (LCD e joystick). Abrem rosca no plástico, sem porca.
+- Parafusos M3: 4 × 25 (2 no motor e 2 no indicador, estes com porca), 3 × 10 (junção base–IHM), 16 × 10 (paredes da caixa da IHM nas colunas), 8 × 8 (coluna na base, na emenda e na cabeça), 5 × 8 (grampos), 4 × 10 (tampa da IHM) e 8 × 6 (LCD e joystick). Abrem rosca no plástico, sem porca.
 - Parafusos M2 × 12 com porca: 10 (microchaves).
 - 1 parafuso pequeno para a ponta do eixo do motor.
 - Cerca de 1 m de linha de pesca trançada de 0,3 a 0,5 mm.
@@ -73,6 +77,7 @@ Se algo não servir, ajuste os parâmetros no começo dos arquivos e gere de nov
 
 O passo a passo completo, com uma figura por etapa, parafusos de cada passo, ajuste das microchaves e problemas comuns, está no **[manual de montagem](MANUAL_MONTAGEM.md)**. Resumo:
 
+0. Monte a caixa da IHM: encaixe as quatro paredes no rebaixo das colunas do fundo, por cima, e prenda cada uma com quatro M3 × 10 por fora.
 1. Aparafuse a caixa da IHM na flange da base da torre com três M3 × 10, por dentro da caixa. Confira que as duas peças ficam apoiadas por igual na mesa.
 2. Encaixe um segmento na base e trave com dois M3 pelas costas.
 3. Apoie o segundo segmento sobre o primeiro e parafuse a emenda nas costas com quatro M3. Passe o dedo nos trilhos sobre a junção; se houver degrau, lixe até ficar liso.
@@ -104,6 +109,7 @@ Em 26/11/2026 o resultado só teve contatos de volume zero: a cabine apoiada no 
 
 ## Revisões
 
+- **09/12/2026 · caixa da IHM em faces.** A caixa deixou de ser uma peça só de 200 × 170 × 50 mm. Agora são cinco: o fundo com as quatro colunas de canto e quatro paredes retas que imprimem deitadas, em menos tempo e sem suporte. As paredes encaixam num rebaixo das colunas, apoiam num trilho baixo do fundo e levam quatro M3 × 10 cada. Furos, USB, jaques e junção com a torre ficam nos mesmos lugares. A tampa não mudou.
 - **08/12/2026 · indicador de andar.** Terceiro motor do projeto: um servo SG90 sobre a tampa da IHM move um ponteiro. Peças novas: `indicador.stl` e `ponteiro.stl`. A `ihm_tampa.stl` ganhou dois furos de 3,4 mm e um de 8 mm para fixar o indicador e passar o cabo. **Se a tampa já foi impressa, não reimprima:** apoie o indicador na posição do passo 12 do manual, marque os furos por ele e fure a tampa. As outras peças não mudaram. O ventilador da cabine, que existiu entre 02/12 e 08/12, saiu do projeto.
 - **01/12/2026 · grampo das microchaves.** Na primeira impressão, os terminais da KW12 batiam na haste do grampo e impediam alinhar a chave para pôr os parafusos. A haste foi afastada e agora deixa 12 mm livres na frente dos terminais (parâmetro `term_folga`). Só o `grampo.stl` mudou: reimprima os cinco.
 

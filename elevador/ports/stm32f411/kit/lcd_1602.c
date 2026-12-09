@@ -1,6 +1,6 @@
-/* Display task only. I2C backpack with PCF8574 (0x20..0x27) or PCF8574A
- * (0x38..0x3F); the address is found at start-up, 0x27 and 0x3F first.
- * Pins P0 RS, P1 R/W, P2 E, P3 backlight, P4..P7 D4..D7. */
+/* Display task only. Project LCD: 16x2 with a PCF8574AT backpack, A0..A2 open,
+ * 7-bit address 0x3F (0x7E on the wire). Another module: build with
+ * -DLCD_ADDR=0x27u (PCF8574T). Pins P0 RS, P1 R/W, P2 E, P3 backlight, P4..P7 D4..D7. */
 #include "board_port.h"
 #include "display.h"
 #include "main.h"
@@ -8,7 +8,10 @@
 #include "task.h"
 
 static bool ready;
-static uint8_t lcd_addr;
+#ifndef LCD_ADDR
+#define LCD_ADDR 0x3fu
+#endif
+static const uint8_t lcd_addr = LCD_ADDR;
 #define LCD_BACKLIGHT 8u
 #define LCD_ENABLE 4u
 
@@ -69,20 +72,10 @@ static bool lcd_byte(uint8_t value, bool rs) {
     return nibble(value & 0xf0u, rs) && nibble((uint8_t)(value << 4), rs);
 }
 
-/* The first address that acknowledges a write of "backlight on, E low". */
+/* The backpack answers a write of "backlight on, E low" at LCD_ADDR. */
 static bool find_backpack(void) {
-    static const uint8_t first[] = {0x27u, 0x3fu};
     const uint8_t idle = LCD_BACKLIGHT;
-    for (unsigned i = 0; i < sizeof first; ++i) {
-        lcd_addr = first[i];
-        if (send_bytes(&idle, 1)) return true;
-    }
-    for (unsigned base = 0x20u; base <= 0x38u; base += 0x18u)
-        for (unsigned a = base; a < base + 8u; ++a) {
-            lcd_addr = (uint8_t)a;
-            if (send_bytes(&idle, 1)) return true;
-        }
-    return false;
+    return send_bytes(&idle, 1);
 }
 
 static bool lcd_init(void) {

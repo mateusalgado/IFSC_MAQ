@@ -34,7 +34,7 @@ FreeRTOS usa SysTick. Não utilizar configuração F103 de `washmachine`.
   alimentação regulada da lógica, desacoplamento, proteção e retorno de corrente.
 - **Interface:** joystick analógico de dois eixos com botão (Y escolhe o andar, X a velocidade); LCD 16×2 e módulo I²C a confirmar.
   Ficam na tampa da [IHM](../impressao3d/README.md), com os botões de andar e a emergência.
-  Backpack I²C PCF8574 ou PCF8574A: o firmware detecta o endereço sozinho. Módulo do projeto: PCF8574AT, A0–A2 abertos, 0x3F. Conferir tensão e mapeamento do expansor.
+  Backpack I²C do projeto: PCF8574AT, A0–A2 abertos, endereço 0x3F fixo no firmware. Conferir tensão e mapeamento do expansor.
 - **Posição:** três sensores pontuais, um por andar; escolher contato, óptico ou
   magnético, faixa de detecção, polaridade, repetibilidade e montagem.
 - **Limites:** dois fins de curso independentes dos sensores dos andares.

@@ -1,6 +1,6 @@
 # Manual de montagem da parte mecânica
 
-Montagem do mini elevador a partir das peças impressas desta pasta: base com a IHM, torre, cabine com porta, sensores, motor e linha. A eletrônica entra no fim, ao fechar a IHM. Versão de 29/11/2026, com o indicador de andar acrescentado em 08/12/2026, baseada no modelo 3D, **ainda não validada numa montagem real**. Anote o que não encaixar e onde a ordem puder melhorar.
+Montagem do mini elevador a partir das peças impressas desta pasta: base com a IHM, torre, cabine com porta, sensores, motor e linha. A eletrônica entra no fim, ao fechar a IHM. Versão de 29/11/2026, com o indicador de andar acrescentado em 08/12/2026 e a caixa da IHM em faces separadas em 09/12/2026, baseada no modelo 3D, **ainda não validada numa montagem real**. Anote o que não encaixar e onde a ordem puder melhorar.
 
 Nas figuras, a peça do passo aparece em **laranja**, afastada do encaixe. O que já foi montado aparece em **cinza**, e os parafusos do passo em **dourado**.
 
@@ -10,7 +10,7 @@ Nas figuras, a peça do passo aparece em **laranja**, afastada do encaixe. O que
 
 **Ferramentas:** chave Phillips pequena e média, chave Allen se os parafusos forem de sextavado interno, alicate de bico, lixa d’água 220 a 400, estilete, paquímetro e multímetro (para conferir as microchaves).
 
-**Confira as peças impressas** contra a tabela do [README](README.md#peças-para-imprimir): 1 base, 2 segmentos, 1 emenda, 1 cabeça, 1 cabine, 1 porta, 5 grampos, 1 tambor, 1 caixa da IHM, 1 tampa da IHM, 1 anel amarelo, 1 caixa do indicador e 1 ponteiro. Retire rebarbas e fios de plástico, principalmente nos trilhos e nas sapatas da cabine.
+**Confira as peças impressas** contra a tabela do [README](README.md#peças-para-imprimir): 1 base, 2 segmentos, 1 emenda, 1 cabeça, 1 cabine, 1 porta, 5 grampos, 1 tambor, 1 fundo e 4 paredes da caixa da IHM (frente, trás, esquerda e direita), 1 tampa da IHM, 1 anel amarelo, 1 caixa do indicador e 1 ponteiro. Retire rebarbas e fios de plástico, principalmente nos trilhos e nas sapatas da cabine.
 
 **Separe os parafusos por passo.** Os M3 abrem rosca direto no plástico, sem porca: aperte até encostar e pare. Apertar demais espana o furo.
 
@@ -18,7 +18,7 @@ Nas figuras, a peça do passo aparece em **laranja**, afastada do encaixe. O que
 |---|---:|---|
 | M3 × 6 | 8 | 11 (LCD e joystick) |
 | M3 × 8 | 13 | 2, 3, 4, 8 |
-| M3 × 10 | 7 | 1, 11 |
+| M3 × 10 | 23 | 0 (16), 1, 11 |
 | M3 × 25 | 4 | 7, 12 (2 deles com porca) |
 | M2 × 12 com porca | 10 | 4 |
 | Do servo SG90 (2 das abas e 1 do braço) | 6 | 5, 12 (3 de cada servo) |
@@ -27,6 +27,17 @@ Nas figuras, a peça do passo aparece em **laranja**, afastada do encaixe. O que
 Também: cerca de 1 m de linha de pesca trançada de 0,3 a 0,5 mm e, se quiser, lubrificante seco de PTFE em spray.
 
 ---
+
+## Passo 0 · Montar a caixa da IHM
+
+![Passo 0](img/manual/passo_00.png)
+
+1. Apoie o fundo na mesa, com as quatro colunas de canto para cima.
+2. Desça cada parede por cima, com a face lisa para fora, até ela entrar no rebaixo das duas colunas e encostar no trilho baixo do fundo. A parede com dois furos redondos (jaques) vai atrás; a com o furo retangular (USB), à esquerda; a com três furos pequenos e a abertura dos cabos, à direita, do lado da torre.
+3. Prenda cada parede com quatro **M3 × 10** por fora, dois em cada coluna. Aperte até encostar: o furo da coluna abre rosca no plástico.
+4. Confira que as paredes ficam rentes ao topo das colunas. A tampa apoia ali no passo 11.
+
+Se a parede entrar apertada no rebaixo, lixe as bordas da parede, não a coluna.
 
 ## Passo 1 · Unir a base da torre e a caixa da IHM
 

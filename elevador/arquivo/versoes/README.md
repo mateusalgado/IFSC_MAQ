@@ -17,6 +17,8 @@ As pastas guardam os modelos `.scad`, os scripts `gerar.ps1`, as imagens e os do
 
 | [v8](v8_2026-12-08_l298n-ventilador/) | 08/12/2026 | Ponte L298N (ENA em PA8 a 5 kHz, IN1/IN2 em PB12/PB13) e ventilador BLDC na cabine pelo canal B (ENB em PB9). Modelos, manual e documentos de hardware. | A equipe trocou o ventilador por um indicador de andar com servomotor na IHM. |
 
-**Versão atual (v9, 08/12/2026):** [impressao3d](../../impressao3d/README.md). Ponte L298N só no canal A. Indicador de andar com um segundo servo SG90 sobre a tampa da IHM (sinal em PB9), com duas peças novas (`indicador` e `ponteiro`) e três furos novos na tampa.
+| [v9](v9_2026-12-08_indicador-caixa-inteira/) | 08/12/2026 | Indicador de andar com servo SG90 sobre a tampa da IHM e caixa da IHM numa peça só (200 × 170 × 50 mm). Modelos, manual e imagens. | A equipe quis a caixa da IHM em faces separadas para imprimir. |
+
+**Versão atual (v10, 09/12/2026):** [impressao3d](../../impressao3d/README.md). Caixa da IHM em cinco peças: fundo com colunas de canto e quatro paredes planas aparafusadas. Ponte L298N só no canal A, indicador de andar com servo em PB9 e LCD PCF8574AT em 0x3F.
 
 O firmware não é arquivado aqui: o histórico do Git guarda cada versão, e o HEX publicado sempre corresponde à versão atual.

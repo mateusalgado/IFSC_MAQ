@@ -4,7 +4,9 @@
 // aparafusa na flange da base da torre (ver comum.scad) e deixa passar os cabos.
 //
 // Usada por elevador.scad. Sozinha: openscad -D "part=\"ihm_caixa\"" ihm.scad
-// Pecas: ihm_caixa, ihm_tampa, anel_parada, ihm_montagem
+// Pecas: ihm_fundo, ihm_parede_frente, ihm_parede_tras, ihm_parede_esq,
+// ihm_parede_dir, ihm_tampa, anel_parada, indicador, ponteiro, ihm_montagem
+// (ihm_caixa = fundo e paredes montados, so para visualizar)
 //
 // Unidades em mm. X = largura, Y = frente(-)/fundo(+), Z = altura.
 // COTAS DOS MODULOS SAO NOMINAIS: conferir com as pecas reais antes de imprimir.
@@ -97,24 +99,103 @@ module borda_pb(tam, c) {
     }
 }
 
-module ihm_caixa() {
+// ---------- Caixa em faces separadas ----------
+// O fundo traz as quatro colunas de canto (com o canto arredondado e os furos da
+// tampa). As quatro paredes sao placas retas que imprimem deitadas e encaixam no
+// rebaixo das colunas; cada uma leva 4 parafusos M3 x 10 por fora, 2 em cada coluna.
+// Um trilho baixo no fundo segura o pe das paredes longas.
+col_k    = 12;           // lado da coluna de canto, a partir da borda externa
+par_cl   = 0.3;          // folga da parede no rebaixo
+trilho_h = 4;            // trilho interno do fundo
+trilho_w = 2;
+fz_xy    = [10, 32];     // alturas dos parafusos das paredes de frente e de tras
+fz_lado  = [18, 28];     // alturas dos parafusos das paredes laterais
+par_u    = box_r + (col_k - box_r)/2;   // furo das paredes, a partir do canto
+par_h    = box_h - floor_t;
+
+// Placa de cada parede no lugar. lado: "frente", "tras", "esq", "dir".
+module parede_placa(lado, folga = 0, extra = 0) {
+    lx = box_x - 2*box_r - 2*par_cl;
+    ly = box_y - 2*box_r - 2*par_cl;
+    if (lado == "frente") translate([-lx/2, -box_y/2, floor_t]) cube([lx, wall + folga, par_h + extra]);
+    if (lado == "tras")   translate([-lx/2, box_y/2 - wall - folga, floor_t]) cube([lx, wall + folga, par_h + extra]);
+    if (lado == "esq")    translate([-box_x/2, -ly/2, floor_t]) cube([wall + folga, ly, par_h + extra]);
+    if (lado == "dir")    translate([box_x/2 - wall - folga, -ly/2, floor_t]) cube([wall + folga, ly, par_h + extra]);
+}
+
+// Furos dos parafusos parede-coluna: d passante na parede, piloto na coluna.
+module parede_furos(d, prof) {
+    for (sx = [-1, 1], z = fz_xy, sy = [-1, 1])
+        translate([sx*(box_x/2 - par_u), sy*(box_y/2 + 1), z]) rotate([sy*90, 0, 0]) cylinder(d = d, h = prof + 1);
+    for (sy = [-1, 1], z = fz_lado, sx = [-1, 1])
+        translate([sx*(box_x/2 + 1), sy*(box_y/2 - par_u), z]) rotate([0, -sx*90, 0]) cylinder(d = d, h = prof + 1);
+}
+
+// Aberturas das paredes: USB, jaques, juncao com a torre e passagem dos cabos.
+module caixa_aberturas() {
+    translate([-box_x/2 - 1, bb1_c[1] - usb_w/2, floor_t + usb_z0]) cube([wall + 2, usb_w, usb_z1 - usb_z0]);
+    for (x = dc_x) translate([x, box_y/2 + 1, floor_t + dc_z]) rotate([90, 0, 0]) cylinder(d = dc_d, h = wall + 2);
+    // juncao com a base da torre: parafusos M3 por dentro e passagem dos cabos
+    for (y = junta_y) translate([box_x/2 - wall - 1, y - ihm_cy, junta_z]) rotate([0, 90, 0]) cylinder(d = pass_d, h = wall + 2);
+    translate([box_x/2 - wall - 1, cabo_y - ihm_cy - cabo_w/2, cabo_z0]) cube([wall + 2, cabo_w, cabo_z1 - cabo_z0]);
+}
+
+module ihm_fundo() {
+    lx = box_x - 2*col_k;  ly = box_y - 2*col_k;
+    yi = box_y/2 - wall - par_cl;  xi = box_x/2 - wall - par_cl;
     difference() {
         union() {
-            difference() {
+            ihm_placa(box_x, box_y, floor_t, box_r);
+            // colunas de canto
+            intersection() {
                 ihm_placa(box_x, box_y, box_h, box_r);
-                translate([0, 0, floor_t]) ihm_placa(box_x - 2*wall, box_y - 2*wall, box_h, box_r - wall);
+                for (sx = [-1, 1], sy = [-1, 1])
+                    translate([sx*(box_x/2 - col_k/2), sy*(box_y/2 - col_k/2), box_h/2]) cube([col_k, col_k, box_h], center = true);
             }
-            ihm_cantos() cylinder(d = boss_d, h = box_h);
+            // trilhos internos ao pe das paredes
+            for (sy = [-1, 1]) translate([-lx/2, sy > 0 ? yi - trilho_w : -yi, floor_t - eps]) cube([lx, trilho_w, trilho_h]);
+            for (sx = [-1, 1]) translate([sx > 0 ? xi - trilho_w : -xi, -ly/2, floor_t - eps]) cube([trilho_w, ly, trilho_h]);
             borda_pb(bb1, bb1_c);
             borda_pb(bb2, bb2_c);
         }
+        // rebaixo das paredes nas colunas
+        for (l = ["frente", "tras", "esq", "dir"]) parede_placa(l, par_cl, 1);
         ihm_cantos() translate([0, 0, box_h - 12]) cylinder(d = pilot_d, h = 13);
-        translate([-box_x/2 - 1, bb1_c[1] - usb_w/2, floor_t + usb_z0]) cube([wall + 2, usb_w, usb_z1 - usb_z0]);
-        for (x = dc_x) translate([x, box_y/2 + 1, floor_t + dc_z]) rotate([90, 0, 0]) cylinder(d = dc_d, h = wall + 2);
-        // juncao com a base da torre: parafusos M3 por dentro e passagem dos cabos
-        for (y = junta_y) translate([box_x/2 - wall - 1, y - ihm_cy, junta_z]) rotate([0, 90, 0]) cylinder(d = pass_d, h = wall + 2);
-        translate([box_x/2 - wall - 1, cabo_y - ihm_cy - cabo_w/2, cabo_z0]) cube([wall + 2, cabo_w, cabo_z1 - cabo_z0]);
+        parede_furos(pilot_d, col_k);
     }
+}
+
+module ihm_parede(lado) {
+    difference() {
+        parede_placa(lado);
+        caixa_aberturas();
+        parede_furos(pass_d, wall + 1);
+    }
+}
+
+// Caixa montada (fundo e quatro paredes), usada na montagem e no manual.
+module ihm_caixa() {
+    ihm_fundo();
+    for (l = ["frente", "tras", "esq", "dir"]) ihm_parede(l);
+}
+
+// Fundo, paredes e parafusos afastados, para o manual.
+module ihm_caixa_explodida() {
+    color("gainsboro") ihm_fundo();
+    color("darkorange") {
+        translate([0, -45, 0]) ihm_parede("frente");
+        translate([0, 45, 0]) ihm_parede("tras");
+        translate([-45, 0, 0]) ihm_parede("esq");
+        translate([45, 0, 0]) ihm_parede("dir");
+    }
+}
+
+// Paredes para imprimir: deitadas, face de fora na mesa.
+module ihm_parede_impressao(lado) {
+    if (lado == "frente") rotate([90, 0, 0]) translate([0, box_y/2, -floor_t]) ihm_parede("frente");
+    if (lado == "tras")   rotate([-90, 0, 0]) translate([0, -box_y/2, -floor_t]) ihm_parede("tras");
+    if (lado == "esq")    rotate([0, -90, 0]) translate([box_x/2, 0, -floor_t]) ihm_parede("esq");
+    if (lado == "dir")    rotate([0, 90, 0]) translate([-box_x/2, 0, -floor_t]) ihm_parede("dir");
 }
 
 module pilares(c, sp, h) {
@@ -289,6 +370,11 @@ module ihm_montagem() {
 }
 
 if (part == "ihm_caixa") ihm_caixa();
+else if (part == "ihm_fundo") ihm_fundo();
+else if (part == "ihm_parede_frente") ihm_parede_impressao("frente");
+else if (part == "ihm_parede_tras") ihm_parede_impressao("tras");
+else if (part == "ihm_parede_esq") ihm_parede_impressao("esq");
+else if (part == "ihm_parede_dir") ihm_parede_impressao("dir");
 else if (part == "ihm_tampa") rotate([180, 0, 0]) ihm_tampa();
 else if (part == "anel_parada") anel_parada();
 else if (part == "ihm_montagem") ihm_montagem();

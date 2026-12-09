@@ -20,7 +20,7 @@ Separe:
 - 1 placa com **STM32F411CEU6 e cristal externo de 25 MHz**, protoboard e jumpers. Confira o chip e o cristal antes de gravar. O cristal é premissa desta imagem.
 - 1 ST-LINK compatível com a placa e 1 cabo USB de dados para o conector USB do STM32.
 - 1 joystick analógico com botão, tipo KY-023.
-- 1 LCD 1602 com backpack I²C **PCF8574 ou PCF8574A** (o endereço é detectado sozinho; o módulo do projeto é um PCF8574AT com A0–A2 abertos, em 0x3F, e o USB deve mostrar `lcd=0x3f`) e 1 conversor de nível I²C bidirecional 3,3/5 V com pull-ups nos dois lados.
+- 1 LCD 1602 com backpack I²C **PCF8574 ou PCF8574A** (o do projeto é um PCF8574AT com A0–A2 abertos, endereço 0x3F; o USB deve mostrar `lcd=0x3f`) e 1 conversor de nível I²C bidirecional 3,3/5 V com pull-ups nos dois lados.
 - 3 chaves com contato normalmente aberto (NA), uma por andar. Podem ser botões, desde que você mantenha o botão do andar atual apertado quando a cabine estiver parada.
 - 2 chaves com contato normalmente fechado (NF), para limite inferior e superior, e 1 botão com contato NF, para parada. Para representar manualmente um NF, também serve uma chave de duas posições que você mantenha fechada em repouso.
 - Alimentação de 5 V regulados para o LCD, multímetro e, se disponível, osciloscópio ou analisador lógico compatível com 3,3 V.
@@ -74,7 +74,7 @@ Cada chave tem seu próprio fio de sinal. Todas compartilham o GND. O firmware h
 | HV do conversor e VCC do LCD | Trilho 5 V LCD |
 | GND do conversor e do LCD | Trilho GND |
 
-O backpack assumido pelo código usa P0=RS, P1=RW, P2=E, P3=luz e P4–P7=D4–D7. O firmware procura o módulo nos endereços 0x20–0x27 (PCF8574) e 0x38–0x3F (PCF8574A) ao ligar e mostra o encontrado no USB como `lcd=0x27` ou `lcd=0x3f`. `lcd=0x00` significa que nenhum módulo respondeu. Deixe PA8, PB12, PB13 e PB14 apenas como pontos de prova. PB8 leva o sinal do servo da porta e PB9 o do servo do indicador de andar; os dois também podem ficar só como pontos de prova. Os botões de andar da IHM (T, 1 e 2 em PB3, PB4 e PB15, cada um para GND) são opcionais neste roteiro. PB5 pode ficar livre e PC13 usa o LED da própria placa, quando presente.
+O backpack assumido pelo código usa P0=RS, P1=RW, P2=E, P3=luz e P4–P7=D4–D7. O firmware usa o endereço **0x3F** (PCF8574AT com A0–A2 abertos) e mostra `lcd=0x3f` no USB quando o módulo responde. `lcd=0x00` significa que o módulo não respondeu. Deixe PA8, PB12, PB13 e PB14 apenas como pontos de prova. PB8 leva o sinal do servo da porta e PB9 o do servo do indicador de andar; os dois também podem ficar só como pontos de prova. Os botões de andar da IHM (T, 1 e 2 em PB3, PB4 e PB15, cada um para GND) são opcionais neste roteiro. PB5 pode ficar livre e PC13 usa o LED da própria placa, quando presente.
 
 Antes de conectar SCL e SDA ao STM32, energize as alimentações e confira no multímetro aproximadamente **3,3 V no lado LV** e **5 V no lado HV**, com o barramento em repouso. Depois desligue, complete as ligações e confira a ausência de curto entre os trilhos.
 

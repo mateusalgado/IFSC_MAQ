@@ -14,6 +14,7 @@
 - **Frequência.** O PWM caiu de 5 kHz para 1 kHz (TIM1 com prescaler 5), próximo dos exemplos de `analogWrite` usados com a L298N.
 - **Rampa.** Passou de 20%/s para 100%/s. Com 20%/s a cabine levava mais de 2 s para sair do sensor do andar e caía na falha E3.
 - **Perfil verificado.** O registro de hardware exige `perfil_verificado` = `F411CEU6-25MHz-L298N-1kHz`.
+- **09/12/2026 · endereço fixo.** A pedido da equipe, o endereço do LCD ficou fixo em 0x3F (`LCD_ADDR`), sem busca. Outro módulo: compilar com `-DLCD_ADDR=0x27u`.
 
 ## Resultados
 
@@ -21,7 +22,7 @@
 |---|---|
 | `make test` e `make sanitize` (GCC, WSL Ubuntu) | 33 grupos do núcleo e o teste do kit passam |
 | Teste do kit | Comparação do PWM chega a 19200 contagens em 100% (ENA alto o período inteiro) |
-| Build ARM `kit-bancada` | Compila; HEX de 81.773 bytes, SHA-256 `cfb76f3357123fa2920e39cafaacbf353885d83f7fb311387a976a3857addd71` |
+| Build ARM `kit-bancada` | Compila; HEX de 81.548 bytes, SHA-256 `a5e3dd04b072c6eb6bfe84585757c948ab17a17bdb56d54a15defae7a329cc80` (com o endereço fixo) |
 | Build `unconfigured` | Compila |
 | Build `kit-operacao` | Depende do registro de hardware preenchido pela equipe; não publicado |
 

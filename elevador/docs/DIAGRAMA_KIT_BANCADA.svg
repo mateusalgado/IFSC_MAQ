@@ -140,10 +140,10 @@
 <text x="506" y="672" font-size="16" font-weight="400" fill="#49645d" text-anchor="start">Desenho em repouso. Cada entrada usa o pull-up interno da placa.</text>
 <rect x="26" y="713" width="1108" height="271" rx="14" fill="#ffffff" stroke="#c8d7d0"/>
 <text x="48" y="752" font-size="16" font-weight="700" fill="#147963" text-anchor="start">04</text>
-<text x="87" y="752" font-size="24" font-weight="700" fill="#183832" text-anchor="start">LCD 1602 com backpack PCF8574/A</text>
+<text x="87" y="752" font-size="24" font-weight="700" fill="#183832" text-anchor="start">LCD 1602 com backpack PCF8574AT</text>
 <text x="53" y="786" font-size="16" font-weight="700" fill="#49645d" text-anchor="start">STM32</text>
 <text x="425" y="786" font-size="17" font-weight="700" fill="#49645d" text-anchor="start">Conversor I²C bidirecional</text>
-<text x="923" y="786" font-size="17" font-weight="700" fill="#49645d" text-anchor="start">Endereço automático</text>
+<text x="923" y="786" font-size="17" font-weight="700" fill="#49645d" text-anchor="start">Backpack • 0x3F</text>
 <rect x="378" y="799" width="408" height="123" rx="9" fill="#f0f5f2" stroke="#c8d7d0"/>
 <rect x="54" y="803" width="110" height="30" rx="6" fill="#e8f3ee" stroke="none"/>
 <text x="109" y="824" font-size="16" font-weight="700" fill="#183832" text-anchor="middle">PB6</text>

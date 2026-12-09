@@ -10,6 +10,7 @@ New-Item -ItemType Directory -Force $out | Out-Null
 
 # passo = camera (centro x,y,z, rotacao x,y,z, distancia)
 $cameras = [ordered]@{
+    "0" = "0,0,25,55,0,25,560"
     "1" = "-100,-25,20,55,0,25,820"
     "2" = "-30,-20,130,62,0,25,900"
     "3" = "0,10,250,68,0,160,1350"
