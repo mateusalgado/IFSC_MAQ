@@ -20,7 +20,7 @@ FreeRTOS usa SysTick. Não utilizar configuração F103 de `washmachine`.
   Sinal de 50 Hz com pulso de 1,0 a 2,0 ms. Confirmar modelo, curso, corrente
   de pico e sentido de giro. Não alimentar o servo pelo regulador de 3,3 V.
 - **Indicador de andar:** segundo servo SG90, sobre a tampa da IHM, com ponteiro e
-  mostrador impressos. Sinal em PB9 (TIM11_CH1, 50 Hz). Alimentar em 5 V pela mesma
+  mostrador impressos. Sinal em PA6 (TIM3_CH1, 50 Hz). Alimentar em 5 V pela mesma
   fonte do servo da porta, com GND comum.
 - **Potência:** módulo de ponte H dupla L298N. Canal A: ENA em PA8 (PWM de 1 kHz),
   IN1 em PB12, IN2 em PB13, OUT1/OUT2 no motor TT. Tirar o jumper de ENA e pôr um
@@ -68,9 +68,9 @@ pull-ups, polaridades e conflitos do esquema físico continuam pendentes.
 - PB3, PB4, PB15: botões T, 1 e 2 da IHM, GPIO com pull-up.
   PB3 e PB4 deixam a função JTAG; a gravação por SWD (PA13/PA14) continua igual.
 - PB8: sinal do servo da porta, TIM10_CH1, AF3, 50 Hz. Implementado no perfil
-  de bancada. PB9: sinal do servo do indicador de andar, TIM11_CH1, AF3, 50 Hz.
+  de bancada. PA6: sinal do servo do indicador de andar, TIM3_CH1, AF2, 50 Hz (até 09/12/2026 era PB9). PB9 fica livre.
 - PC13: LED da base, polaridade/corrente a verificar.
-- PA6/PA7: reserva possível para TIM3 encoder futuro; não habilitado.
+- PA7: livre (TIM3_CH2, se precisar de outro PWM).
 - PA11/PA12: preservar USB DM/DP; PA13/PA14: preservar SWD.
 - PH0/PH1: preservar HSE; reservar NRST, BOOT0 e condicionamento de boot.
 

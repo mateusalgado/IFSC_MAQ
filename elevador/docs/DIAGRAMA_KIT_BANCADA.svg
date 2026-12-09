@@ -201,7 +201,7 @@
 <text x="712" y="1095" font-size="17" font-weight="700" fill="#183832" text-anchor="start">IN2</text>
 <text x="595" y="1126" font-size="16" font-weight="400" fill="#183832" text-anchor="start">alto na descida</text>
 <rect x="865" y="1073" width="70" height="30" rx="6" fill="#e8f3ee" stroke="none"/>
-<text x="900" y="1094" font-size="16" font-weight="700" fill="#183832" text-anchor="middle">PB9</text>
+<text x="900" y="1094" font-size="16" font-weight="700" fill="#183832" text-anchor="middle">PA6</text>
 <line x1="935" y1="1088" x2="970" y2="1088" stroke="#147963" stroke-width="2.5"/>
 <circle cx="970" cy="1088" r="4" fill="#147963"/>
 <text x="982" y="1095" font-size="17" font-weight="700" fill="#183832" text-anchor="start">SERVO IND.</text>

@@ -29,7 +29,7 @@ Os nomes são os pinos do **STM32**, independentemente da posição nos conector
 | Parada | PB10 | Contato NF de diagnóstico para GND. Ao abrir, acusa 1. Limites e parada usam pull-up interno. |
 | LCD | PB6=SCL, PB7=SDA | Lado de 3,3 V do conversor voltado ao STM32. Lado de 5 V ao backpack alimentado a 5 V. GND comum. Conferir as tensões de repouso antes de ligar ao MCU. |
 | Botões de andar (IHM) | PB3, PB4, PB15 | Botões NA T, 1 e 2 para GND. Em repouso abertos. Um botão apertado produz `calls` 1, 2 ou 4 no USB. Opcionais nesta bancada. |
-| Servo do indicador de andar | PB9 | Sinal de 50 Hz. Pulso de 0,7 ms em “?”, 1,1 ms em T, 1,5 ms em 1 e 1,9 ms em 2. Alimente em 5 V pela mesma fonte do servo da porta, com GND comum. |
+| Servo do indicador de andar | PA6 | Sinal de 50 Hz. Pulso de 0,7 ms em “?”, 1,1 ms em T, 1,5 ms em 1 e 1,9 ms em 2. Alimente em 5 V pela mesma fonte do servo da porta, com GND comum. |
 | Servo da porta | PB8 | Sinal de 50 Hz para o fio de comando do servo. Pulso de 1,0 ms com a porta fechada e 2,0 ms com a porta aberta. Para só medir, ligue o instrumento em PB8 e GND. Para ligar um servo, alimente-o em 5 V por fonte própria com GND comum. |
 | Indicadores | PC13, PB5 | LED da placa ativo baixo indica PARADO, se a variante tiver esse LED. PB5 sobe em FALHA. Buzzer ativo opcional via estágio de acionamento adequado ao módulo. |
 | Ponte L298N | PA8=ENA, PB12=IN1, PB13=IN2 | PA8: PWM de 1 kHz durante a viagem. Tire o jumper de ENA e ponha 10 kΩ de ENA para GND. Referência do instrumento em GND. **PB12 e PB13 devem permanecer baixos em todas as etapas** deste perfil. |

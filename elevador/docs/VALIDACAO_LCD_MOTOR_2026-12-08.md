@@ -18,6 +18,8 @@
 
 - **09/12/2026 · primeiro teste com o motor.** Com 60–100% a cabine subiu rápido demais e passou pelo sensor do 1º andar sem acioná-lo. O registro de operação passou a referência 20%, baixa 15%, média 20% e alta 30%, e o ajuste pelo painel desce até 15% (`EL_PWM_ADJ_MIN` = 150). Teto continua 100%.
 
+- **09/12/2026 · indicador em PA6 e ajuste a partir de 10%.** O sinal do servo do indicador saiu de PB9 e foi para PA6 (TIM3_CH1, AF2, 50 Hz, PWM por hardware), do mesmo lado da placa que PB2. PB9 ficou livre. O ajuste pelo painel desce até 10% (`EL_PWM_ADJ_MIN` = 100).
+
 ## Resultados
 
 | Verificação | Resultado |

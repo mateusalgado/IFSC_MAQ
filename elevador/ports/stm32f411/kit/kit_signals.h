@@ -27,7 +27,7 @@ RawInputs kit_decode(uint32_t port_a, uint32_t port_b, uint16_t adc_y, uint16_t 
  * even if VM is connected by mistake. */
 KitSignals kit_signals(MotorOutput command, bool power);
 uint32_t kit_servo_compare(bool open);
-/* Floor indicator servo on TIM11_CH1 (PB9), same 1 MHz tick and 50 Hz frame.
+/* Floor indicator servo on TIM3_CH1 (PA6), same 1 MHz tick and 50 Hz frame.
  * Pulses for "?", T, 1 and 2: 400 us apart, about 36 degrees on an SG90.
  * Larger pulse turns the pointer to the right, seen from the front of the HMI.
  * If the real servo turns the other way, build with -DKIT_INDICATOR_MIRROR. */

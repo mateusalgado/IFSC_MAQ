@@ -68,17 +68,18 @@ void board_peripherals_init(void) {
     GPIO_InitTypeDef servo = {.Pin = GPIO_PIN_8, .Mode = GPIO_MODE_AF_PP, .Alternate = GPIO_AF3_TIM10};
     HAL_GPIO_Init(GPIOB, &servo);
 
-    /* Floor indicator servo: TIM11_CH1 on PB9, 50 Hz, starts at "?". */
-    __HAL_RCC_TIM11_CLK_ENABLE();
-    TIM11->PSC = KIT_SERVO_PRESCALER - 1u;
-    TIM11->ARR = KIT_SERVO_PERIOD_US - 1u;
-    TIM11->CCR1 = kit_indicator_compare(-1);
-    TIM11->CCMR1 = TIM_CCMR1_OC1M_2 | TIM_CCMR1_OC1M_1 | TIM_CCMR1_OC1PE; /* PWM mode 1 */
-    TIM11->EGR = TIM_EGR_UG;
-    TIM11->CCER = TIM_CCER_CC1E;
-    TIM11->CR1 = TIM_CR1_ARPE | TIM_CR1_CEN;
-    GPIO_InitTypeDef dial = {.Pin = GPIO_PIN_9, .Mode = GPIO_MODE_AF_PP, .Alternate = GPIO_AF3_TIM11};
-    HAL_GPIO_Init(GPIOB, &dial);
+    /* Floor indicator servo: TIM3_CH1 on PA6 (AF2), 50 Hz, starts at "?".
+       TIM3 sits on APB1 (48 MHz, divider 2), so its clock is 96 MHz like TIM10. */
+    __HAL_RCC_TIM3_CLK_ENABLE();
+    TIM3->PSC = KIT_SERVO_PRESCALER - 1u;
+    TIM3->ARR = KIT_SERVO_PERIOD_US - 1u;
+    TIM3->CCR1 = kit_indicator_compare(-1);
+    TIM3->CCMR1 = TIM_CCMR1_OC1M_2 | TIM_CCMR1_OC1M_1 | TIM_CCMR1_OC1PE; /* PWM mode 1 */
+    TIM3->EGR = TIM_EGR_UG;
+    TIM3->CCER = TIM_CCER_CC1E;
+    TIM3->CR1 = TIM_CR1_ARPE | TIM_CR1_CEN;
+    GPIO_InitTypeDef dial = {.Pin = GPIO_PIN_6, .Mode = GPIO_MODE_AF_PP, .Alternate = GPIO_AF2_TIM3};
+    HAL_GPIO_Init(GPIOA, &dial);
 
     __HAL_RCC_ADC1_CLK_ENABLE();
     ADC1_COMMON->CCR = ADC_CCR_ADCPRE_0; /* APB2 / 4 = 24 MHz */
@@ -163,7 +164,7 @@ void board_motor_write(MotorOutput output) {
 /* The servo keeps its last pulse in faults and panics: the door holds position. */
 void board_door_write(bool open) { TIM10->CCR1 = kit_servo_compare(open); }
 
-void board_floor_indicator_write(int floor) { TIM11->CCR1 = kit_indicator_compare(floor); }
+void board_floor_indicator_write(int floor) { TIM3->CCR1 = kit_indicator_compare(floor); }
 
 void board_indicators(ElState state) {
     HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, state == EL_IDLE ? GPIO_PIN_RESET : GPIO_PIN_SET);

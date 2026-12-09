@@ -354,7 +354,7 @@ static void test_adjust(void) {
     tick(EV_LEFT); tick(EV_LEFT); assert(e.speed == 0);
     for (int n = 0; n < 80; ++n) tick(EV_DOWN);
     assert(e.level_pwm[0] == EL_PWM_ADJ_MIN);
-    display_format(&e, 0, lines); assert(!strcmp(lines[0], "AJUSTE V\xff__  15%"));
+    display_format(&e, 0, lines); assert(!strcmp(lines[0], "AJUSTE V\xff__  10%"));
     /* A click leaves without starting a trip. */
     tick(EV_CONFIRM); assert(!e.adjusting && e.state == EL_IDLE && e.notice == NOTICE_NONE);
     tick(EV_UP); assert(e.selection == 1 && e.level_pwm[0] == EL_PWM_ADJ_MIN);

@@ -25,7 +25,7 @@
 #error Missing commissioned motor parameters
 #endif
 #endif
-#define EL_PWM_ADJ_MIN 150u /* lowest level PWM accepted by the HMI adjust mode */
+#define EL_PWM_ADJ_MIN 100u /* lowest level PWM accepted by the HMI adjust mode */
 #define EL_PWM_ADJ_STEP 10u /* one joystick move = 1 % */
 #define EL_ADC_CENTER 2048
 #define EL_ADC_DEADZONE 250

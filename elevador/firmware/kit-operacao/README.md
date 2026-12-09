@@ -2,19 +2,19 @@
 
 Arquivo **[elevador-kit-operacao.hex](elevador-kit-operacao.hex)** · compilado em 09/12/2026 a partir do [registro de hardware](registro_hardware.json) desta pasta.
 
-Diferente do [de bancada](../kit-bancada/README.md), este firmware **aciona o motor**: IN1 (PB12) e IN2 (PB13) da L298N dão o sentido e ENA (PA8) recebe o PWM de 1 kHz. Tem tudo do de bancada: LCD PCF8574AT em 0x3F, joystick, botões T/1/2, servo da porta (PB8), indicador de andar (PB9), sensores, emergência e fins de curso.
+Diferente do [de bancada](../kit-bancada/README.md), este firmware **aciona o motor**: IN1 (PB12) e IN2 (PB13) da L298N dão o sentido e ENA (PA8) recebe o PWM de 1 kHz. Tem tudo do de bancada: LCD PCF8574AT em 0x3F, joystick, botões T/1/2, servo da porta (PB8), indicador de andar (PA6), sensores, emergência e fins de curso.
 
 | Parâmetro | Valor |
 |---|---|
 | Referência (descida até o térreo) | 20% |
-| Velocidades baixa / média / alta | 15 / 20 / 30% (ajustáveis pelo painel de 15 a 100%) |
+| Velocidades baixa / média / alta | 15 / 20 / 30% (ajustáveis pelo painel de 10 a 100%) |
 | Rampa | 100%/s |
 | Espera antes de inverter o sentido | 300 ms |
 
 **SHA-256**
 
 ```text
-f8948409781c297eed59163c561a7b587b40e6f3cc071bdc6ce8e9b921c57e5f
+9f5f04e8abb6e0746f28b9b45aeeb540919d86ee767669ea7e6c5fb33a15e86f
 ```
 
 Tamanho 81.503 bytes. Grave pelo STM32CubeProgrammer (ST-LINK ou USB/DFU) como o de bancada.

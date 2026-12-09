@@ -21,7 +21,7 @@ int main(void) {
         for (unsigned pwm = 0; pwm <= 1000u; ++pwm) {
             for (int stop = MOTOR_NORMAL; stop <= MOTOR_FAULT; ++stop) {
                 KitSignals s = kit_signals((MotorOutput){dir, (uint16_t)pwm, (MotorStop)stop}, power);
-                /* PB14 (the old TB6612 STBY) is no longer touched. */
+                /* PB14 (the old TB6612 STBY) and PB9 (the old indicator pin) are never touched. */
                 assert(!(s.port_b_bsrr & ((1u << 14) | (1u << 30) | (1u << 9) | (1u << 25))));
                 bool active = (dir == 1 || dir == -1) && pwm && pwm <= EL_PWM_MAX && stop != MOTOR_FAULT;
                 unsigned pins = 0u;
