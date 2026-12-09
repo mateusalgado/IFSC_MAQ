@@ -1,0 +1,16 @@
+{
+  "motor": "Motor TT 3-6 V com reducao 1:48",
+  "transmissao": "Carretel no eixo do TT enrolando o fio da cabine",
+  "fonte": "7-7,5 V na VM da L298N",
+  "retencao": "Reducao do TT segura a cabine parada (a conferir no primeiro teste)",
+  "corte_independente": "Parada NF em PB10 e fins de curso NF em PB0/PB1; fonte desligada a mao se algo falhar",
+  "registro_bancada": "09/12/2026, kit-bancada testado pelo usuario: LCD 0x3F, porta, sensores e logica ok; usuario autorizou este registro",
+  "perfil_verificado": "F411CEU6-25MHz-L298N-1kHz",
+  "referencia_pct": 50,
+  "baixa_pct": 60,
+  "viagem_pct": 80,
+  "alta_pct": 100,
+  "teto_pct": 100,
+  "rampa_pct_s": 100,
+  "reversao_ms": 300
+}
