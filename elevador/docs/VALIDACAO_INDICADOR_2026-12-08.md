@@ -1,5 +1,7 @@
 # Validação do indicador de andar com servomotor · 08/12/2026
 
+Registro histórico. A revisão de 10/12/2026 integra o servo por baixo da tampa e amplia a escala para 162° nominais, com pulsos de 600/1200/1800/2400 µs em PA6. O modelo atual e a montagem estão no [guia mecânico](../impressao3d/README.md); os valores e peças abaixo descrevem a versão anterior.
+
 ## O que mudou
 
 - **Saiu o ventilador da cabine, entrou o indicador de andar.** O terceiro motor passa a ser um segundo servo SG90, montado sobre a tampa da IHM. Ele gira um ponteiro sobre um mostrador com as posições “?”, T, 1 e 2. O projeto fica com três motores de dois tipos: CC na cabine e dois servos.

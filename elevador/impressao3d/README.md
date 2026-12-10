@@ -1,6 +1,6 @@
 # Mini elevador · peças para impressão 3D
 
-Modelo completo do mini elevador, com a estrutura toda impressa: torre, cabine, porta, suportes dos sensores e a IHM (caixa de comando) presa na base. Não há varões, perfis nem tábua. Do material comprado sobram só parafusos, a linha do tambor e os componentes eletrônicos. Versão de 26/11/2026, **ainda não impressa**. As cotas dos componentes são nominais: imprima o gabarito antes das peças grandes.
+Modelo completo do mini elevador, com a estrutura toda impressa: torre, cabine, porta, suportes dos sensores e a IHM (caixa de comando) presa na base. Não há varões, perfis nem tábua. Do material comprado sobram só parafusos, a linha do tambor e os componentes eletrônicos. Revisão mecânica de 10/12/2026, **ainda não impressa**. As cotas dos componentes são nominais: imprima o gabarito antes das peças grandes.
 
 | Conjunto | Vista de trás | IHM |
 |---|---|---|
@@ -8,14 +8,18 @@ Modelo completo do mini elevador, com a estrutura toda impressa: torre, cabine, 
 
 ## Como é
 
-- **Base única.** A base mede 370 × 170 mm e não cabe inteira na mesa da impressora, por isso sai em dois módulos: a base da torre (170 × 170 mm) e a caixa da IHM (200 × 170 mm). Uma flange na borda esquerda da base da torre se aparafusa por dentro da caixa da IHM com três M3. Depois de montadas, as duas formam um bloco rígido que fica em pé sozinho.
+- **Base única.** O conjunto ocupa 325 × 170 mm e não cabe inteira na mesa da impressora, por isso sai em dois módulos: a base da torre (170 × 170 mm) e a caixa da IHM (155 × 140 mm, centralizada na profundidade da torre). Uma flange na borda esquerda da base da torre se aparafusa por dentro da caixa da IHM com três M3. Depois de montadas, as duas formam um bloco rígido que fica em pé sozinho.
 - **Torre.** Coluna de 400 mm em dois segmentos iguais com dois trilhos em cauda de andorinha na frente, unidos por uma emenda nas costas. Encaixa na base embaixo e na cabeça em cima.
 - **Acionamento.** O motor TT fica deitado sob o teto da cabeça. O tambor de 20 mm no eixo enrola a linha, que desce até a alça da cabine.
 - **Cabine.** Corre nos trilhos por quatro sapatas, na frente da coluna. Tem um ressalto em cada lateral para acionar as microchaves.
 - **Porta.** Um servo SG90 encaixa por cima na lateral direita da cabine e gira a porta 90°. [Fechada](img/porta_fechada.png) · [aberta](img/porta_aberta.png)
 - **Sensores.** Cinco grampos deslizam nas bordas da coluna, cada um com uma microchave KW12: três de andar à direita e dois fins de curso à esquerda. Os terminais da chave ficam voltados para fora da coluna, num vão livre de 12 mm. [Grampo com a chave, visto de cima](img/grampo_chave.png)
-- **IHM.** Na tampa: LCD 1602, joystick, botões de andar T, 1 e 2 em coluna, emergência de 22 mm sobre anel amarelo e LED de falha. No canto de trás à direita, o indicador de andar: um servo SG90 gira um ponteiro sobre um mostrador “?”, T, 1, 2. [Indicador](img/indicador.png) Dentro: protoboards da placa STM32 e da ponte H, USB na parede esquerda e dois jaques P4 atrás. Os cabos da torre entram pela passagem na junção, sem ficar soltos por fora.
+- **IHM compacta.** Na tampa ficam LCD 1602, joystick, indicador de andar, três PB-02 (T, 1, 2) e o AV19R para parada. O segundo SG90 é fixado por baixo da própria tampa, em dois apoios integrados; só o eixo e o ponteiro ficam para fora. A escala “?”, T, 1, 2 é gravada na tampa, com 162° nominais de abertura (54° entre marcas). Não há caixa elevada do indicador nem LED adicional. Os PB-02 ficam em fila na frente e o AV19R no canto de trás à esquerda, sobre anel amarelo. [Detalhe da montagem](img/indicador.png). Dentro: protoboards de 400 e 170 pontos na frente; espaço para a L298N atrás, à direita, à frente do servo. USB na parede esquerda e dois jaques P4 atrás. Os cabos entram pela junção com a torre.
 - **Percurso.** 110 mm entre andares, 220 mm no total.
+
+Os PB-02 usam contatos NA para os andares T/1/2 (PB3/PB4/PB15). Ligue o COM e o contato NF do AV19R a GND e PB10, verificando que o contato abre ao acionar a parada. O joystick continua fazendo seleção, confirmação, referência e reset. Confira os contatos com multímetro antes de energizar.
+
+Furos modelados com 0,4 mm de folga diametral: **16,4 mm para PB-02** e **19,4 mm para AV19R**. Os nominais são 16 e 19 mm. [PB-02](https://www.switchelectronics.co.uk/products/black-off-on-metal-low-profile-16mm-round-momentary-push-button-switch-3a-spst) · [Metaltex AV19R](https://arquivo.metaltex.com.br/produtos/pdf/avi.pdf#page=11). O catálogo identifica AV19R como botão alternado com retenção; o cogumelo de emergência é AV19-ER2. O modelo segue o AV19R solicitado, identificado como PARADA, sem presumir equivalência com o botão de emergência de ruptura positiva. [Catálogo Metaltex](https://arquivo.metaltex.com.br/produtos/pdf/avim_rgb.pdf#page=8).
 
 ## Peças para imprimir
 
@@ -24,7 +28,7 @@ Imprima nesta ordem. Todas cabem numa mesa de 220 × 220 mm e foram desenhadas p
 | # | Arquivo | Qtde | Tamanho (mm) | Massa aprox. | Posição na mesa |
 |---|---|---|---|---|---|
 | 1 | [gabarito.stl](stl/gabarito.stl) | 1 | 64 × 89 × 19 | 27 g | Como está. **Imprimir primeiro e testar.** |
-| 2 | [base.stl](stl/base.stl) | 1 | 170 × 170 × 26 | 255 g | Placa na mesa |
+| 2 | [base.stl](stl/base.stl) | 1 | 170 × 170 × 26 | 255,1 g | Placa na mesa |
 | 3 | [segmento.stl](stl/segmento.stl) | 2 | 100 × 195 × 19 | 169 g cada | Costas na mesa, trilhos para cima. Use aba (brim) |
 | 4 | [emenda.stl](stl/emenda.stl) | 1 | 80 × 80 × 10 | 35 g | Face lisa na mesa |
 | 5 | [cabeca.stl](stl/cabeca.stl) | 1 | 116 × 80 × 30 | 124 g | Teto na mesa (o STL já vem virado) |
@@ -32,17 +36,16 @@ Imprima nesta ordem. Todas cabem numa mesa de 220 × 220 mm e foram desenhadas p
 | 7 | [porta.stl](stl/porta.stl) | 1 | 81 × 70 × 19 | 13 g | Como está |
 | 8 | [grampo.stl](stl/grampo.stl) | 5 | 27 × 30 × 26 | 5 g cada | Como está |
 | 9 | [tambor.stl](stl/tambor.stl) | 1 | Ø28 × 14 | 7 g | Flange reta na mesa |
-| 10 | [ihm_fundo.stl](stl/ihm_fundo.stl) | 1 | 200 × 170 × 50 | 136 g | Placa na mesa, colunas para cima |
-| 10a | [ihm_parede_frente.stl](stl/ihm_parede_frente.stl) | 1 | 187 × 48 × 2,5 | 27 g | Deitada, como está |
-| 10b | [ihm_parede_tras.stl](stl/ihm_parede_tras.stl) | 1 | 187 × 48 × 2,5 | 27 g | Deitada, como está (furos dos jaques) |
-| 10c | [ihm_parede_esq.stl](stl/ihm_parede_esq.stl) | 1 | 157 × 48 × 2,5 | 23 g | Deitada, como está (furo do USB) |
-| 10d | [ihm_parede_dir.stl](stl/ihm_parede_dir.stl) | 1 | 157 × 48 × 2,5 | 22 g | Deitada, como está (junção com a torre) |
-| 11 | [ihm_tampa.stl](stl/ihm_tampa.stl) | 1 | 200 × 170 × 11 | 116 g | Face de cima na mesa (o STL já vem virado) |
-| 12 | [anel_parada.stl](stl/anel_parada.stl) | 1 | Ø42 × 1,6 | 2 g | Em filamento amarelo |
-| 13 | [indicador.stl](stl/indicador.stl) | 1 | 72 × 37 × 16 | 13 g | Mostrador na mesa (o STL já vem virado) |
-| 14 | [ponteiro.stl](stl/ponteiro.stl) | 1 | 29 × 11 × 3 | 1 g | Face lisa na mesa. De preferência em cor forte |
+| 10 | [ihm_fundo.stl](stl/ihm_fundo.stl) | 1 | 155 × 140 × 50 | 96,9 g | Placa na mesa, colunas para cima |
+| 10a | [ihm_parede_frente.stl](stl/ihm_parede_frente.stl) | 1 | 142,4 × 47,5 × 2,5 | 20,9 g | Deitada, como está |
+| 10b | [ihm_parede_tras.stl](stl/ihm_parede_tras.stl) | 1 | 142,4 × 47,5 × 2,5 | 20,3 g | Deitada, como está (furos dos jaques) |
+| 10c | [ihm_parede_esq.stl](stl/ihm_parede_esq.stl) | 1 | 127,4 × 47,5 × 2,5 | 18,1 g | Deitada, como está (furo do USB) |
+| 10d | [ihm_parede_dir.stl](stl/ihm_parede_dir.stl) | 1 | 127,4 × 47,5 × 2,5 | 17,5 g | Deitada, como está (junção com a torre) |
+| 11 | [ihm_tampa.stl](stl/ihm_tampa.stl) | 1 | 155 × 140 × 11 | 70,2 g | Face de cima na mesa (o STL já vem virado) |
+| 12 | [anel_parada.stl](stl/anel_parada.stl) | 1 | 32 × 32 × 1,2 | 0,8 g | Filamento amarelo, como está |
+| 13 | [ponteiro.stl](stl/ponteiro.stl) | 1 | 26,75 × 11 × 3 | 0,4 g | Face lisa na mesa. De preferência em cor forte |
 
-As massas são de peças maciças em PLA, um limite superior. O total fica perto de 1,2 kg maciço e cai para uns 800 a 900 g com 20% de preenchimento: conte com um rolo de 1 kg, com folga pequena.
+As massas são estimativas de peças maciças em PLA (1,24 g/cm³), um limite superior. Use o fatiador para calcular o consumo real com perímetros e preenchimento.
 
 Sugestão de partida: PLA, camada de 0,2 mm, 3 perímetros, 20% de preenchimento. O segmento ocupa quase toda a mesa no comprimento: se as pontas levantarem, os trilhos empenam e a cabine prende.
 
@@ -59,19 +62,19 @@ O gabarito ainda não testa o servo, os botões, o LCD e o joystick. Meça essas
 Se algo não servir, ajuste os parâmetros no começo dos arquivos e gere de novo com `.\gerar.ps1`:
 
 - [elevador.scad](elevador.scad): `fit_slide`, `fit_sock`, `tt_flat`, `tt_hole_dx`, `tt_hole_sp`, `sw_hole_sp`, `servo_l`, `servo_w`, `servo_horn_z`.
-- [ihm.scad](ihm.scad): `bb1`, `bb2`, `lcd_sp`, `lcd_win`, `joy_sp`, `btn_d`, `stop_d`, `dc_d`, `usb_z0`, `usb_z1`.
+- [ihm.scad](ihm.scad): `bb1`, `bb2`, `lcd_sp`, `lcd_win`, `joy_sp`, `sg_mount_z`, `sg_tab_sp`, `sg_shaft_d`, `btn_d`, `stop_d`, `dc_d`, `usb_z0`, `usb_z1`.
 - [comum.scad](comum.scad): tamanho da base e posição da junção, usados pelos dois arquivos.
 
 ## Material comprado
 
 **Fixação e transmissão:**
 
-- Parafusos M3: 4 × 25 (2 no motor e 2 no indicador, estes com porca), 3 × 10 (junção base–IHM), 16 × 10 (paredes da caixa da IHM nas colunas), 8 × 8 (coluna na base, na emenda e na cabeça), 5 × 8 (grampos), 4 × 10 (tampa da IHM) e 8 × 6 (LCD e joystick). Abrem rosca no plástico, sem porca.
+- Parafusos M3: 2 × 25 (motor TT), 3 × 10 (junção base–IHM), 16 × 10 (paredes da caixa da IHM nas colunas), 8 × 8 (coluna na base, na emenda e na cabeça), 5 × 8 (grampos), 4 × 10 (tampa da IHM) e 8 × 6 (LCD e joystick). Abrem rosca no plástico, sem porca.
 - Parafusos M2 × 12 com porca: 10 (microchaves).
 - 1 parafuso pequeno para a ponta do eixo do motor.
 - Cerca de 1 m de linha de pesca trançada de 0,3 a 0,5 mm.
 
-**Componentes que encaixam nas peças:** motor TT, 2 servos SG90 (porta e indicador), 5 microchaves KW12 com rolete, LCD 1602 com backpack I²C, joystick KY-023, 3 botões de pulso de 12 mm, emergência cogumelo de 22 mm com trava, LED de 5 mm, protoboards de 400 e de 170 pontos e 2 jaques P4 de painel. A lista completa de eletrônica está no [hardware](../docs/HARDWARE.md).
+**Componentes que encaixam nas peças:** motor TT, 2 servos SG90 (porta e indicador), 5 microchaves KW12 com rolete, LCD 1602 com backpack I²C, joystick KY-023, três PB-02 de 16 mm, um AV19R de 19 mm, protoboards de 400 e de 170 pontos e 2 jaques P4 de painel. A lista completa de eletrônica está no [hardware](../docs/HARDWARE.md).
 
 ## Montagem
 
@@ -87,7 +90,7 @@ O passo a passo completo, com uma figura por etapa, parafusos de cada passo, aju
 7. Parafuse o motor na cabeça com os dois M3 × 25, encaixe o tambor e prenda a cabeça no topo da coluna com dois M3.
 8. Amarre a linha no furo do tambor e na alça da cabine, com a cabine apoiada na base. Enrole de modo que a linha desça pelo lado do centro da torre.
 9. Com a cabine no nível de cada andar, deslize o grampo até a microchave clicar no meio do ressalto e aperte o parafuso. Ponha os fins de curso cerca de 8 mm além do térreo e do 2º andar.
-10. Passe os cabos da torre pela abertura da junção para dentro da IHM. Monte a eletrônica nas protoboards, prenda LCD, joystick, botões, emergência e LED na tampa, monte o indicador de andar com seu servo sobre a tampa (dois M3 × 25 com porca) e feche a caixa com quatro M3.
+10. Passe os cabos da torre pela abertura da junção para dentro da IHM. Monte a eletrônica nas protoboards, prenda LCD, joystick, PB-02 e AV19R na tampa, fixe o servo do indicador por baixo nos apoios integrados e encaixe o ponteiro por cima e feche a caixa com quatro M3.
 
 ## O que falta verificar
 
@@ -108,6 +111,10 @@ O passo a passo completo, com uma figura por etapa, parafusos de cada passo, aju
 Em 26/11/2026 o resultado só teve contatos de volume zero: a cabine apoiada no batente da base. Repita depois de mudar qualquer parâmetro.
 
 ## Revisões
+
+Verificação digital de 10/12/2026: os nove STLs alterados (base, fundo, quatro paredes, tampa, anel e ponteiro) são malhas fechadas, orientadas e de um único componente, com a face de impressão em Z = 0. A interseção entre tampa, servo, envelope do ponteiro, botões, caixa e volumes nominais das placas teve volume zero; restaram somente superfícies de contato. Conferidos também o afastamento da passagem dos cabos em relação às colunas e aos parafusos da união. Os 33 grupos de testes do núcleo, o teste do kit e a variante de giro invertido passaram; os HEX de bancada e operação foram recompilados. Isso não substitui medir as peças reais, conferir a fiação e calibrar o servo na bancada.
+
+- **10/12/2026 · IHM compacta e servo na tampa.** Caixa de 155 × 140 × 50 mm (17,6% menos área que os 155 × 170 mm do modelo em edição; 36,2% menos que a versão de 200 × 170 mm descrita anteriormente). Tampa com LCD, joystick, indicador, três PB-02 e AV19R; apoio do SG90 integrado por baixo, sem `indicador.stl` separado. Escala ampliada de 108° para 162° nominais; firmware atualizado para 600/1200/1800/2400 µs. Fundo, quatro paredes, tampa, anel da parada, ponteiro e base da torre precisam dos STLs desta revisão: os furos da união e a passagem dos cabos mudaram. Não misture a base antiga com a nova parede direita sem adaptar os furos.
 
 - **09/12/2026 · caixa da IHM em faces.** A caixa deixou de ser uma peça só de 200 × 170 × 50 mm. Agora são cinco: o fundo com as quatro colunas de canto e quatro paredes retas que imprimem deitadas, em menos tempo e sem suporte. As paredes encaixam num rebaixo das colunas, apoiam num trilho baixo do fundo e levam quatro M3 × 10 cada. Furos, USB, jaques e junção com a torre ficam nos mesmos lugares. A tampa não mudou.
 - **08/12/2026 · indicador de andar.** Terceiro motor do projeto: um servo SG90 sobre a tampa da IHM move um ponteiro. Peças novas: `indicador.stl` e `ponteiro.stl`. A `ihm_tampa.stl` ganhou dois furos de 3,4 mm e um de 8 mm para fixar o indicador e passar o cabo. **Se a tampa já foi impressa, não reimprima:** apoie o indicador na posição do passo 12 do manual, marque os furos por ele e fure a tampa. As outras peças não mudaram. O ventilador da cabine, que existiu entre 02/12 e 08/12, saiu do projeto.

@@ -28,10 +28,11 @@ RawInputs kit_decode(uint32_t port_a, uint32_t port_b, uint16_t adc_y, uint16_t 
 KitSignals kit_signals(MotorOutput command, bool power);
 uint32_t kit_servo_compare(bool open);
 /* Floor indicator servo on TIM3_CH1 (PA6), same 1 MHz tick and 50 Hz frame.
- * Pulses for "?", T, 1 and 2: 400 us apart, about 36 degrees on an SG90.
+ * Pulses for "?", T, 1 and 2: 600/1200/1800/2400 us, nominally 54 degrees
+ * apart (162 degrees total). Calibrate against the printed lid with the real servo.
  * Larger pulse turns the pointer to the right, seen from the front of the HMI.
  * If the real servo turns the other way, build with -DKIT_INDICATOR_MIRROR. */
-#define KIT_INDICATOR_UNKNOWN_US 700u
-#define KIT_INDICATOR_STEP_US 400u
+#define KIT_INDICATOR_UNKNOWN_US 600u
+#define KIT_INDICATOR_STEP_US 600u
 uint32_t kit_indicator_compare(int floor);
 #endif

@@ -15,12 +15,13 @@ FreeRTOS usa SysTick. Não utilizar configuração F103 de `washmachine`.
   regulador, pinout dos conectores e USB de dados real.
 - **Movimento:** motor CC com redução é a proposta. Definir tensão nominal,
   corrente em vazio, nominal, partida e bloqueio, torque, redução e eixo.
-- **Botões de andar:** três botões de pulso NA de 12 mm (T, 1, 2) na IHM, ligados ao GND.
+- **Botões de andar:** três PB-02 de pulso NA, furação nominal de 16 mm (T, 1, 2), ligados a PB3/PB4/PB15 e GND. A tampa usa furos de 16,4 mm.
+- **Parada da IHM:** AV19R com retenção, furação nominal de 19 mm (19,4 mm no STL). Ligar COM/NF entre GND e PB10; conferir que abre quando acionado. AV19R é alternado plano, diferente do cogumelo de emergência AV19-ER2. Referências dimensionais e distinção no [guia mecânico](../impressao3d/README.md).
 - **Porta:** servomotor de posição pequeno, tipo SG90 (9 g), alimentado em 5 V.
   Sinal de 50 Hz com pulso de 1,0 a 2,0 ms. Confirmar modelo, curso, corrente
   de pico e sentido de giro. Não alimentar o servo pelo regulador de 3,3 V.
-- **Indicador de andar:** segundo servo SG90, sobre a tampa da IHM, com ponteiro e
-  mostrador impressos. Sinal em PA6 (TIM3_CH1, 50 Hz). Alimentar em 5 V pela mesma
+- **Indicador de andar:** segundo servo SG90, preso por baixo da própria tampa da IHM, com ponteiro por cima e escala gravada de 162° nominais.
+  Sinal em PA6 (TIM3_CH1, 50 Hz), pulsos de 600/1200/1800/2400 µs. Alimentar em 5 V pela mesma
   fonte do servo da porta, com GND comum.
 - **Potência:** módulo de ponte H dupla L298N. Canal A: ENA em PA8 (PWM de 1 kHz),
   IN1 em PB12, IN2 em PB13, OUT1/OUT2 no motor TT. Tirar o jumper de ENA e pôr um

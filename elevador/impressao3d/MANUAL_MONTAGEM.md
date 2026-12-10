@@ -1,6 +1,6 @@
 # Manual de montagem da parte mecânica
 
-Montagem do mini elevador a partir das peças impressas desta pasta: base com a IHM, torre, cabine com porta, sensores, motor e linha. A eletrônica entra no fim, ao fechar a IHM. Versão de 29/11/2026, com o indicador de andar acrescentado em 08/12/2026 e a caixa da IHM em faces separadas em 09/12/2026, baseada no modelo 3D, **ainda não validada numa montagem real**. Anote o que não encaixar e onde a ordem puder melhorar.
+Montagem do mini elevador a partir das peças impressas desta pasta: base com a IHM, torre, cabine com porta, sensores, motor e linha. A eletrônica entra no fim, ao fechar a IHM. Revisão de 10/12/2026, com caixa compacta e servo do indicador integrado na tampa, baseada no modelo 3D, **ainda não validada numa montagem real**. Anote o que não encaixar e onde a ordem puder melhorar.
 
 Nas figuras, a peça do passo aparece em **laranja**, afastada do encaixe. O que já foi montado aparece em **cinza**, e os parafusos do passo em **dourado**.
 
@@ -10,7 +10,7 @@ Nas figuras, a peça do passo aparece em **laranja**, afastada do encaixe. O que
 
 **Ferramentas:** chave Phillips pequena e média, chave Allen se os parafusos forem de sextavado interno, alicate de bico, lixa d’água 220 a 400, estilete, paquímetro e multímetro (para conferir as microchaves).
 
-**Confira as peças impressas** contra a tabela do [README](README.md#peças-para-imprimir): 1 base, 2 segmentos, 1 emenda, 1 cabeça, 1 cabine, 1 porta, 5 grampos, 1 tambor, 1 fundo e 4 paredes da caixa da IHM (frente, trás, esquerda e direita), 1 tampa da IHM, 1 anel amarelo, 1 caixa do indicador e 1 ponteiro. Retire rebarbas e fios de plástico, principalmente nos trilhos e nas sapatas da cabine.
+**Confira as peças impressas** contra a tabela do [README](README.md#peças-para-imprimir): 1 base, 2 segmentos, 1 emenda, 1 cabeça, 1 cabine, 1 porta, 5 grampos, 1 tambor, 1 fundo e 4 paredes da caixa da IHM (frente, trás, esquerda e direita), 1 tampa da IHM com apoios do servo integrados, 1 anel amarelo de 32 mm e 1 ponteiro. Retire rebarbas e fios de plástico, principalmente nos trilhos e nas sapatas da cabine.
 
 **Separe os parafusos por passo.** Os M3 abrem rosca direto no plástico, sem porca: aperte até encostar e pare. Apertar demais espana o furo.
 
@@ -19,7 +19,7 @@ Nas figuras, a peça do passo aparece em **laranja**, afastada do encaixe. O que
 | M3 × 6 | 8 | 11 (LCD e joystick) |
 | M3 × 8 | 13 | 2, 3, 4, 8 |
 | M3 × 10 | 23 | 0 (16), 1, 11 |
-| M3 × 25 | 4 | 7, 12 (2 deles com porca) |
+| M3 × 25 | 2 | 7 |
 | M2 × 12 com porca | 10 | 4 |
 | Do servo SG90 (2 das abas e 1 do braço) | 6 | 5, 12 (3 de cada servo) |
 | Da ponta do eixo do motor TT | 1 | 7 |
@@ -43,7 +43,7 @@ Se a parede entrar apertada no rebaixo, lixe as bordas da parede, não a coluna.
 
 ![Passo 1](img/manual/passo_01.png)
 
-1. Apoie a base da torre e a caixa da IHM lado a lado numa mesa plana, com a flange da base encostada na parede direita da caixa.
+1. Use base e caixa da revisão compacta juntas. Apoie-as lado a lado numa mesa plana, com a flange da base encostada na parede direita da caixa. A caixa tem 140 mm de profundidade, fica centralizada na base de 170 mm e deixa 15 mm de base expostos na frente e atrás.
 2. Por dentro da caixa, passe três **M3 × 10** pelos furos da parede e aperte na flange.
 3. Confira que as duas peças apoiam por igual na mesa, sem balançar, e que a passagem de cabos da flange fica alinhada com a da parede.
 
@@ -135,19 +135,19 @@ Se a parede entrar apertada no rebaixo, lixe as bordas da parede, não a coluna.
 
 1. Passe os cabos da torre (motor, servo e 5 microchaves) pela passagem da junção para dentro da caixa. Prenda o cabo do servo na cabine e no meio da coluna com abraçadeiras, num laço por trás, com folga para todo o curso.
 2. Cole as protoboards de 400 e de 170 pontos nos encaixes do fundo e monte a eletrônica conforme o [passo a passo do colega](../docs/INSTRUCOES_COLEGA.md) e o [diagrama pino a pino](../docs/DIAGRAMA_KIT_BANCADA.svg).
-3. Na tampa: prenda o LCD e o joystick nos pilares com **M3 × 6**. Rosqueie os botões T, 1 e 2 e a emergência, com o anel amarelo embaixo dela. Encaixe o LED.
-4. Ainda não feche a tampa: o indicador de andar (passo 12) é preso por baixo dela.
+3. Na tampa: prenda o LCD e o joystick nos pilares com **M3 × 6**. A escala do indicador já está gravada nela. Instale os três PB-02 na fila T/1/2 e o AV19R no furo PARADA, com o anel amarelo por cima. Aperte as porcas por baixo sem esmagar o plástico. Furos: 16,4 mm (PB-02) e 19,4 mm (AV19R).
+4. Ainda não feche a tampa: o servo do indicador (passo 12) é preso por baixo dela. Ligue o contato NF do AV19R a PB10 e GND e os contatos NA dos PB-02 a PB3/PB4/PB15 e GND. Ao acionar PARADA, o NF deve abrir. O AV19R é alternado com retenção; não confundir com o cogumelo AV19-ER2.
 
 ## Passo 12 · Indicador de andar
 
 ![Passo 12](img/manual/passo_12.png)
 
-1. **Se a tampa foi impressa antes de 08/12/2026**, ela não tem os furos do indicador. Apoie a caixa do indicador no canto de trás à direita da tampa, com o mostrador para cima e o lado reto paralelo à borda de trás. O centro do semicírculo (onde fica o eixo do servo) deve ficar a 48 mm da borda direita e a 15 mm da borda de trás. Os furos das colunas ficam 32 mm de cada lado dele, na mesma linha. Marque os dois furos pelas colunas e marque o furo do cabo 16 mm à frente do centro do semicírculo. Fure com 3,5 mm nas colunas e com 8 mm no cabo.
-2. Encaixe o segundo servo SG90 por cima no rasgo do mostrador, com o eixo no centro do semicírculo, o corpo para a direita e as abas apoiadas no mostrador. Prenda pelas abas com os dois parafusos do servo.
-3. Passe o cabo do servo pelo furo de 8 mm para dentro da caixa da IHM.
-4. Prenda a caixa do indicador na tampa com dois **M3 × 25** de cima para baixo, com porca por baixo da tampa.
-5. Ligue a eletrônica e grave o firmware: ao ligar, o servo vai para a posição “?” (pulso de 0,7 ms). Encaixe o braço reto do servo no rebaixo do ponteiro e monte o ponteiro no eixo apontando para o “?”. Prenda pelo parafuso central.
-6. Faça a referência: o ponteiro deve ir para T. Se for para o lado contrário do mostrador, o servo gira ao contrário do previsto: recompile o firmware com `-DKIT_INDICATOR_MIRROR`, como diz a [validação do indicador](../docs/VALIDACAO_INDICADOR_2026-12-08.md).
+1. Use a tampa compacta desta revisão. Ela já tem dois apoios internos, o furo do ressalto do eixo e a escala de 162°; a antiga caixa elevada do indicador não é usada.
+2. Com a tampa virada, apresente o SG90 por dentro da caixa: eixo no furo circular e corpo estendido para a direita de quem olha o painel por cima. Encoste as abas na face inferior dos apoios e aperte os dois parafusos do servo **de baixo para cima**. Os apoios ficam 8 mm abaixo da tampa; os furos cegos têm 6,5 mm úteis. Confira a penetração dos parafusos reais para não atravessar o painel.
+3. Deixe o cabo inteiramente dentro da IHM, com folga para abrir a tampa. Reserve a região abaixo do servo; a L298N fica atrás, à direita, à frente do servo (volume reservado de 50 × 45 × 30 mm). Confira conectores e dissipador antes de fechar.
+4. Grave o firmware atualizado de 10/12/2026 e teste inicialmente sem ponteiro. Os pulsos de “?”, T, 1 e 2 são 600, 1200, 1800 e 2400 µs, respectivamente. O ângulo real depende do SG90: confira que chega às quatro posições sem forçar os batentes.
+5. Na posição “?”, encaixe o braço reto no rebaixo inferior do ponteiro e fixe no eixo, apontando para a marca “?”. O ponteiro deve ficar cerca de 2,5 mm acima da tampa e não tocar nas letras.
+6. Faça a referência e confira T, 1 e 2. Se o sentido estiver invertido, use `KIT_INDICATOR_MIRROR`; os pulsos passam a 2400, 1800, 1200 e 600 µs. Se os intervalos não coincidirem, calibre os pulsos em `kit_signals.h` e as marcas em `ihm.scad` antes de imprimir a versão final. Os HEX antigos não correspondem à escala ampliada.
 7. Feche a tampa com quatro **M3 × 10** nos pilares dos cantos.
 
 ---
@@ -160,6 +160,7 @@ Se a parede entrar apertada no rebaixo, lixe as bordas da parede, não a coluna.
 - [ ] Cada chave de andar clica no meio do ressalto; os fins de curso atuam antes dos batentes.
 - [ ] A linha enrola pelo lado do centro e os nós aguentam o dobro da carga.
 - [ ] Nenhum cabo fica no caminho da cabine ou da porta.
+- [ ] O AV19R interrompe o movimento e exige reset; T/1/2 chamam os andares corretos.
 - [ ] O ponteiro mostra “?” ao ligar, T depois da referência e acompanha a cabine até o 2º andar.
 
 Depois da conferência, siga o [roteiro de bancada](../docs/KIT_BANCADA.md) com o firmware de bancada, que mantém o motor desligado. O primeiro movimento com o motor só acontece depois de preencher o registro de hardware, como descreve a [revisão do projeto](../docs/REVISAO_PROJETO_2026-11-25.md#firmware).

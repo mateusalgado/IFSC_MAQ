@@ -47,9 +47,18 @@ int main(void) {
     assert(kit_servo_compare(false) == KIT_SERVO_CLOSED_US && kit_servo_compare(true) == KIT_SERVO_OPEN_US);
     assert(KIT_SERVO_CLOSED_US >= 500u && KIT_SERVO_OPEN_US <= 2500u);
     assert(KIT_SERVO_CLOSED_US != KIT_SERVO_OPEN_US && KIT_SERVO_PERIOD_US == 20000u);
-    /* Floor indicator: "?", T, 1, 2 in increasing pulses, 36 degrees apart, inside 0.5-2.5 ms. */
-    assert(kit_indicator_compare(-1) == 700u && kit_indicator_compare(0) == 1100u);
-    assert(kit_indicator_compare(1) == 1500u && kit_indicator_compare(2) == 1900u);
-    assert(kit_indicator_compare(3) == 700u && kit_indicator_compare(-5) == 700u);
+    /* Expanded dial: four positions over a nominal 162-degree sweep.
+     * Also run this test with KIT_INDICATOR_MIRROR for reversed servos. */
+#ifdef KIT_INDICATOR_MIRROR
+    const uint32_t expected[] = {2400u, 1800u, 1200u, 600u};
+#else
+    const uint32_t expected[] = {600u, 1200u, 1800u, 2400u};
+#endif
+    for (int floor = -1; floor <= 2; ++floor) {
+        uint32_t pulse = kit_indicator_compare(floor);
+        assert(pulse == expected[floor + 1]);
+        assert(pulse >= 500u && pulse <= 2500u && pulse < KIT_SERVO_PERIOD_US);
+    }
+    assert(kit_indicator_compare(3) == expected[0] && kit_indicator_compare(-5) == expected[0]);
     puts("PASS kit contacts, ADC validity, PWM, direction, L298 bench brake, door servo pulses, floor indicator pulses and HMI floor buttons");
 }

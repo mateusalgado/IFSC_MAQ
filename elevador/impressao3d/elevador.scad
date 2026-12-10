@@ -5,7 +5,7 @@
 //
 // Uso:  openscad -D "part=\"segmento\"" -o stl/segmento.stl elevador.scad
 // Pecas: base, segmento, emenda, cabeca, cabine, porta, grampo, tambor, gabarito,
-//        ihm_fundo, ihm_parede_frente/tras/esq/dir, ihm_tampa, anel_parada, indicador, ponteiro, montagem, colisao, manual (com passo)
+//        ihm_fundo, ihm_parede_frente/tras/esq/dir, ihm_tampa, indicador, ponteiro, montagem, colisao, manual (com passo)
 //
 // Unidades em mm. X = largura, Y = frente(-)/fundo(+), Z = altura.
 // A face da frente da coluna fica em y = 0.
@@ -592,9 +592,9 @@ else if (part == "ihm_parede_frente") ihm_parede_impressao("frente");
 else if (part == "ihm_parede_tras") ihm_parede_impressao("tras");
 else if (part == "ihm_parede_esq") ihm_parede_impressao("esq");
 else if (part == "ihm_parede_dir") ihm_parede_impressao("dir");
-else if (part == "ihm_tampa") rotate([180, 0, 0]) ihm_tampa();
+else if (part == "ihm_tampa") tampa_impressao();
 else if (part == "anel_parada") anel_parada();
-else if (part == "indicador") indicador_impressao();
+else if (part == "indicador") indicador_explodido();
 else if (part == "ponteiro") ponteiro_impressao();
 else if (part == "base") base();
 else if (part == "segmento") segmento();

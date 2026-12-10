@@ -3,6 +3,7 @@
 param([string]$OpenScad = "C:\Program Files\OpenSCAD\openscad.com")
 
 $ErrorActionPreference = "Stop"
+$PSNativeCommandArgumentPassing = "Legacy" # quoting do OpenSCAD, tambem no PowerShell 7
 $dir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $scad = Join-Path $dir "elevador.scad"
 $out = Join-Path $dir "img\manual"
@@ -21,8 +22,8 @@ $cameras = [ordered]@{
     "8" = "0,-10,385,62,0,25,620"
     "9" = "-30,-30,200,65,0,25,1080"
     "10" = "45,-20,180,75,0,40,420"
-    "11" = "-140,-25,70,55,0,25,900"
-    "12" = "52,60,60,55,0,20,330"
+    "11" = "-125,-25,70,55,0,25,820"
+    "12" = "0,0,-5,65,0,20,440"
 }
 
 foreach ($p in $cameras.Keys) {
