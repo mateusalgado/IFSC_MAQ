@@ -2,7 +2,7 @@
 
 # Máquinas e Acionamentos — IFSC
 
-Mini elevador didático de três andares, desenvolvido por Mateus Salgado Barboza Costa com STM32F411CEU6 e FreeRTOS.
+Mini elevador didático de três andares, desenvolvido por Mateus Salgado Barboza Costa com STM32F411CEU6 e FreeRTOS. **Projeto encerrado em 17/12/2026.** Esta é a versão final.
 
 **Para quem vai montar e testar, comece pelo [passo a passo do colega](elevador/docs/INSTRUCOES_COLEGA.md).** Ele explica como baixar os arquivos, separar as peças, montar na protoboard, gravar o código pronto e testar o percurso térreo → 2º → térreo.
 

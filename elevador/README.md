@@ -5,7 +5,8 @@
 ## Máquinas e Acionamentos · Cabine com motor CC, porta e indicador de andar com servomotores, STM32F411 e FreeRTOS
 
 > Aluno: Mateus Salgado Barboza Costa  
-> Instituto Federal de Santa Catarina · 04/11/2026
+> Instituto Federal de Santa Catarina · 04/11/2026  
+> **Projeto encerrado em 17/12/2026 · versão final**
 
 A cabine atende térreo, primeiro e segundo andar. O projeto usa três motores de dois tipos: um motor CC com redução sobe e desce a cabine em três velocidades, um servomotor abre e fecha a porta e outro servomotor move o ponteiro do indicador de andar na IHM, como nos elevadores antigos. O operador usa uma IHM ao lado da torre: escolhe o destino pelo joystick ou por um botão de andar, escolhe a velocidade pelo eixo lateral do joystick, acompanha a viagem no LCD e tem um botão de emergência. O [atendimento a cada requisito do enunciado](docs/ATENDIMENTO_REQUISITOS.md) está num documento próprio. O experimento de MAQ compara como carga e sentido afetam corrente, tempo e deslocamento após a detecção do andar.
 
