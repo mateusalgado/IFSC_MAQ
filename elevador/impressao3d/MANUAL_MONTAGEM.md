@@ -163,7 +163,7 @@ Se a parede entrar apertada no rebaixo, lixe as bordas da parede, não a coluna.
 - [ ] O AV19R interrompe o movimento e exige reset; T/1/2 chamam os andares corretos.
 - [ ] O ponteiro mostra “?” ao ligar, T depois da referência e acompanha a cabine até o 2º andar.
 
-Depois da conferência, siga o [roteiro de bancada](../docs/KIT_BANCADA.md) com o firmware de bancada, que mantém o motor desligado. O primeiro movimento com o motor só acontece depois de preencher o registro de hardware, como descreve a [revisão do projeto](../docs/REVISAO_PROJETO_2026-11-25.md#firmware).
+Depois da conferência, siga o [roteiro de bancada](../docs/KIT_BANCADA.md) com o firmware de bancada, que mantém o motor desligado. O primeiro movimento com o motor só acontece depois de preencher o registro de hardware, como descreve a [revisão do projeto](../docs/historico/REVISAO_PROJETO_2026-11-25.md#firmware).
 
 ## Problemas comuns
 

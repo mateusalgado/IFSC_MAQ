@@ -23,4 +23,4 @@ SHA-256 do HEX publicado: `eca7227a66fa98d76a39af39b47ce1028e6fb2ff7a2263f7c0c9a
 
 ## Não verificado
 
-Nada disto foi medido em placa. Falta conferir na bancada (TC07 e TC08 em [testes](../testes.md)): o sentido do eixo X do joystick montado na tampa, os 20/25/30% em PA8, PB9 acompanhando a viagem e o ventilador real girando com a potência liberada. Os percentuais das velocidades precisam ser recalibrados com o motor TT e a carga reais.
+Nada disto foi medido em placa. Falta conferir na bancada (TC07 e TC08 em [testes](../../testes.md)): o sentido do eixo X do joystick montado na tampa, os 20/25/30% em PA8, PB9 acompanhando a viagem e o ventilador real girando com a potência liberada. Os percentuais das velocidades precisam ser recalibrados com o motor TT e a carga reais.

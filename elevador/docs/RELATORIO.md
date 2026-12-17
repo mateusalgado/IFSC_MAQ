@@ -119,7 +119,7 @@ após definir e calibrar a medição.
 ## 6. Resultados desta entrega
 
 Na entrega original, 24 grupos automatizados passaram no computador (26 após a
-inclusão da porta, ver [registro de 18/11/2026](VALIDACAO_PORTA_2026-11-18.md)), incluindo integração das
+inclusão da porta, ver [registro de 18/11/2026](historico/VALIDACAO_PORTA_2026-11-18.md)), incluindo integração das
 entradas brutas até a FSM. A execução com AddressSanitizer e UndefinedBehaviorSanitizer
 também passou. O firmware foi compilado e ligado para Cortex-M4F/STM32F411 com as
 dependências reais do laboratório. Os comandos, ambiente e limites estão em

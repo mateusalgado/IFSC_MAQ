@@ -96,7 +96,7 @@ O passo a passo completo, com uma figura por etapa, parafusos de cada passo, aju
 
 - **Deslizamento.** Plástico correndo em plástico é o maior risco desta estrutura. Só o gabarito diz se a folga de 0,35 mm serve. Um pouco de lubrificante seco de PTFE nos trilhos ajuda.
 - **Cabine em balanço.** O peso do servo e da porta fica na frente e de um lado, o que tende a inclinar a cabine e prender as sapatas. Se acontecer, deslocar a alça da linha para o lado do servo.
-- **Retenção.** A redução do motor TT não é autotravante: a cabine pode descer sozinha quando o motor para. Testar com carga; a [revisão](../docs/REVISAO_PROJETO_2026-11-25.md) traz as correções.
+- **Retenção.** A redução do motor TT não é autotravante: a cabine pode descer sozinha quando o motor para. Testar com carga; a [revisão](../docs/historico/REVISAO_PROJETO_2026-11-25.md) traz as correções.
 - **Cabo do servo.** Acompanha a cabine e ainda não tem guia nem presilha.
 - **Cotas.** Motor, servo, microchave, LCD, joystick e botões usam valores nominais, não medidos.
 

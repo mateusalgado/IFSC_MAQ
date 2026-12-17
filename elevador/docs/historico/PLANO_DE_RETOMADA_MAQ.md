@@ -5,8 +5,8 @@ Plano de retomada para Máquinas e Acionamentos · 04/11/2026
 ## Onde trabalhar
 
 Abra a pasta `MAQ/elevador` como raiz do projeto. O código ativo está em
-[`src/`](../src), [`include/`](../include), [`ports/stm32f411/`](../ports/stm32f411)
-e [`tests/`](../tests). A pasta `arquivo/publicacao-mic2/` é histórica.
+[`src/`](../../src), [`include/`](../../include), [`ports/stm32f411/`](../../ports/stm32f411)
+e [`tests/`](../../tests). A pasta `arquivo/publicacao-mic2/` é histórica.
 Trate a base de HAL, FreeRTOS e USB em `../../MIC2/labRTOS/ex_Barry_USB_STM32F411CE`
 como dependência de leitura. A pasta local do elevador ainda não é um repositório
 Git. Antes de publicar futuramente, conferir o destino de MAQ e o conteúdo a incluir.
@@ -14,7 +14,7 @@ Git. Antes de publicar futuramente, conferir o destino de MAQ e o conteúdo a in
 Atualização de 06/11/2026 — o destino escolhido é
 [IFSC_MAQ](https://github.com/mateusalgado/IFSC_MAQ). O projeto é publicado sob
 `elevador/` e a cópia histórica fornece a base de leitura para a compilação
-em outros computadores. Consulte o [roteiro de montagem e gravação](INSTRUCOES_COLEGA.md).
+em outros computadores. Consulte o [roteiro de montagem e gravação](../INSTRUCOES_COLEGA.md).
 
 ## Objetivo da maquete
 
@@ -29,8 +29,8 @@ após detectar o andar. O percentual de PWM representa o comando aplicado.
 
 ## 1. Primeira sessão do agente — reproduzir a base
 
-1. Ler o [README](../README.md), a [arquitetura](ARQUITETURA.md), a
-   [integração](INTEGRACAO.md) e o [registro anterior](VALIDACAO.md).
+1. Ler o [README](../../README.md), a [arquitetura](../ARQUITETURA.md), a
+   [integração](../INTEGRACAO.md) e o [registro anterior](../VALIDACAO.md).
 2. Conferir código e testes de referência, viagens nos dois sentidos, parada,
    timeout, sensores incoerentes, reconhecimento de falhas e reversão.
    Identificar a única tarefa autorizada a comandar a saída do motor.
@@ -65,7 +65,7 @@ na preparação dos ensaios enquanto a estrutura 3D está em definição.
 - Confrontar tensão e correntes nominal, de partida e de bloqueio com limites
   do driver, da fonte e das proteções. Consultar
   `../PWM/DriverDeMotor.pdsprj` como referência para o circuito de potência.
-- Fechar [hardware e pinagem](HARDWARE.md) após escolher os componentes e
+- Fechar [hardware e pinagem](../HARDWARE.md) após escolher os componentes e
   verificar níveis lógicos e conflitos com USB, SWD, ADC, I²C e timer PWM.
 
 **Critério para avançar.** Conjunto mecânico, motor, driver, alimentação,
@@ -87,7 +87,7 @@ estado das saídas em falha validados e registrados em bancada.
 
 ## 4. Ensaiar a cabine e fechar o relatório
 
-Seguir o [roteiro de bancada](BANCADA.md). Começar com cabine vazia,
+Seguir o [roteiro de bancada](../BANCADA.md). Começar com cabine vazia,
 retenção verificada e referência em baixa velocidade. Validar primeiro um
 trecho entre andares vizinhos, depois as viagens nos dois sentidos e a
 parada nos três andares. Confirmar que a recuperação de falha exige
@@ -96,6 +96,6 @@ reconhecimento e nova referência quando a posição foi perdida.
 Comparar subida e descida no mesmo trecho, primeiro com cabine vazia e depois
 com uma carga conhecida dentro do limite dimensionado. Registrar massa,
 sentido, comando PWM, tensão, corrente, tempo e deslocamento após o sensor.
-Incluir instrumentos, repetições e fotos no [relatório](RELATORIO.md).
+Incluir instrumentos, repetições e fotos no [relatório](../RELATORIO.md).
 A medição inicial pode ser feita com instrumentos de bancada. Encoder,
 medição embarcada de corrente e controle PI ficam para uma etapa posterior.

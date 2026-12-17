@@ -12,9 +12,9 @@ Os IDs abaixo identificam **candidatos de projeto**. A coluna de estoque só dev
 
 | Peça | Referência já documentada ou adotada para a bancada | Estoque, modelo real e foto |
 |---|---|---|
-| Cabine e guias | Cabine leve com paradas no térreo, 1º e 2º. Uso de contrapeso pendente. [Plano](PLANO_DE_RETOMADA_MAQ.md) | Pendente |
+| Cabine e guias | Cabine leve com paradas no térreo, 1º e 2º. Uso de contrapeso pendente. [Plano](historico/PLANO_DE_RETOMADA_MAQ.md) | Pendente |
 | T1 · transmissão | Tambor/cabo, correia ou fuso dependem da estrutura escolhida. Mancais e acoplamento pendentes. [Mecânica](HARDWARE.md) | Pendente |
-| M1 · motor/redutor | Proposta MAQ de motor CC com redução. Candidato de kit TT 3–6 V. [Plano](PLANO_DE_RETOMADA_MAQ.md) · [Exemplar de referência 3777](https://www.adafruit.com/product/3777) | Pendente |
+| M1 · motor/redutor | Proposta MAQ de motor CC com redução. Candidato de kit TT 3–6 V. [Plano](historico/PLANO_DE_RETOMADA_MAQ.md) · [Exemplar de referência 3777](https://www.adafruit.com/product/3777) | Pendente |
 | M2 · servo da porta | Servomotor de posição tipo SG90, 5 V, sinal em PB8. Porta e suporte nos modelos de [impressão 3D](../impressao3d/README.md). [Hardware](HARDWARE.md) | Pendente |
 | B0/B1/B2 · botões de andar | Botões de pulso NA de 12 mm (T, 1, 2) na IHM, em PB3, PB4 e PB15. | Pendente |
 | P1 · emergência | Botão cogumelo de 22 mm com trava, contato NF, na IHM. | Pendente |
@@ -22,7 +22,7 @@ Os IDs abaixo identificam **candidatos de projeto**. A coluna de estoque só dev
 | R1 · retenção | Deve sustentar a cabine sem alimentação. Mecanismo e capacidade pendentes. [Bancada](BANCADA.md) | Pendente |
 | C1 · controle | Alvo STM32F411CEU6, HSE 25 MHz, com SWD e USB. Conferir marcação, cristal, regulador e pinos expostos. [Hardware](HARDWARE.md) · [Clock do firmware](../ports/stm32f411/main.c) | Pendente |
 | D1 · driver | Módulo L298N, canal A (cabine; canal B livre), entradas acionadas em 3,3 V. [Perfil de bancada](KIT_BANCADA.md) | Pendente |
-| F1 · fonte | Lógica regulada e alimentação de motor a dimensionar por corrente de partida, bloqueio e dissipação. [Plano](PLANO_DE_RETOMADA_MAQ.md) | Pendente |
+| F1 · fonte | Lógica regulada e alimentação de motor a dimensionar por corrente de partida, bloqueio e dissipação. [Plano](historico/PLANO_DE_RETOMADA_MAQ.md) | Pendente |
 | S0/S1/S2 e LI/LS | Necessários 3 sensores de andar e 2 fins de curso independentes. Perfil de bancada com contatos secos. [Hardware](HARDWARE.md) · [Perfil](KIT_BANCADA.md) | Pendente |
 | P1 · parada | Botão acessível, contato de diagnóstico e corte da potência independente do software. [Hardware](HARDWARE.md) | Pendente |
 | J1 / LCD1 | Joystick analógico com botão e LCD 16×2. Para o kit, joystick tipo KY-023 e backpack PCF8574AT (A0–A2 abertos, endereço 0x3F). [Hardware](HARDWARE.md) · [Perfil](KIT_BANCADA.md) | Pendente |
@@ -93,7 +93,7 @@ O perfil D1 usa ENA (PWM), IN1 e IN2 no canal A. O canal B fica livre. A L298 n�
 
 ## 5. Metas e decisão
 
-**Objetivo documentado.** Comparar subida e descida no mesmo trecho com cabine vazia e carga conhecida, registrando corrente, tempo e deslocamento após o sensor. [Plano MAQ](PLANO_DE_RETOMADA_MAQ.md)
+**Objetivo documentado.** Comparar subida e descida no mesmo trecho com cabine vazia e carga conhecida, registrando corrente, tempo e deslocamento após o sensor. [Plano MAQ](historico/PLANO_DE_RETOMADA_MAQ.md)
 
 **Metas numéricas pendentes de definição.** Carga útil máxima pretendida ____ kg · tempo desejado térreo–1º / 1º–2º ____ / ____ s · viagens por minuto ____ · tolerância de parada ____ mm.
 

@@ -1,6 +1,6 @@
 # Revisão do projeto e próximos passos · 25/11/2026
 
-> **Atualização de 26/11/2026.** A equipe decidiu por uma estrutura toda impressa, sem varões nem tábua, com a IHM aparafusada na base da torre. Isso substitui as decisões 1 e 2 abaixo. O modelo atual está em [impressao3d](../impressao3d/README.md), e os itens sobre a torre toda impressa (deslizamento, cabine em balanço) passam a valer para ele. Os demais pontos continuam válidos.
+> **Atualização de 26/11/2026.** A equipe decidiu por uma estrutura toda impressa, sem varões nem tábua, com a IHM aparafusada na base da torre. Isso substitui as decisões 1 e 2 abaixo. O modelo atual está em [impressao3d](../../impressao3d/README.md), e os itens sobre a torre toda impressa (deslizamento, cabine em balanço) passam a valer para ele. Os demais pontos continuam válidos.
 
 Revisão geral do mini elevador com foco no 3D, para orientar o início da montagem. Cobre a versão atual: torres da v2 com porta, IHM nova e firmware com os botões de andar. Os pontos estão em ordem de prioridade dentro de cada seção.
 
@@ -83,8 +83,8 @@ A cabine de varões com porta e servo deve ficar perto de 100 g. Com 100 g de ca
 ## Documentação
 
 - As duas torres têm READMEs quase iguais. Ao arquivar a impressa, sobra um só guia de montagem.
-- O [passo a passo do colega](INSTRUCOES_COLEGA.md) cobre só a bancada sem motor. Falta um roteiro de montagem completa: torre, IHM, cabos e primeiro movimento.
-- A [ficha da etapa 2](FICHA_LEVANTAMENTO_ETAPA_2.md) é o lugar para registrar as medidas das peças compradas. Preencher conforme forem chegando.
+- O [passo a passo do colega](../INSTRUCOES_COLEGA.md) cobre só a bancada sem motor. Falta um roteiro de montagem completa: torre, IHM, cabos e primeiro movimento.
+- A [ficha da etapa 2](../FICHA_LEVANTAMENTO_ETAPA_2.md) é o lugar para registrar as medidas das peças compradas. Preencher conforme forem chegando.
 
 ## Roteiro para começar
 

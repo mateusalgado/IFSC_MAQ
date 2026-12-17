@@ -25,12 +25,12 @@ O [guia de montagem](docs/KIT_BANCADA.md) traz cada ligação, o arquivo para gr
 
 ## Evidências
 
-- [Base de 27/10/2026](docs/VALIDACAO.md) e [reprodução de 04/11/2026](docs/VALIDACAO_MAQ_2026-11-04.md).
-- [Validação da versão com o kit](docs/VALIDACAO_KIT.md), incluindo alcance dos testes e pendências físicas.
-- [Validação da porta com servomotor, 18/11/2026](docs/VALIDACAO_PORTA_2026-11-18.md).
-- [Validação da IHM, 25/11/2026](docs/VALIDACAO_IHM_2026-11-25.md).
-- [Validação das velocidades e do ventilador, 02/12/2026](docs/VALIDACAO_VELOCIDADE_VENTILADOR_2026-12-02.md).
-- [Troca da ponte para a L298N, 08/12/2026](docs/VALIDACAO_L298N_2026-12-08.md).
-- [Indicador de andar com servomotor, 08/12/2026](docs/VALIDACAO_INDICADOR_2026-12-08.md).
+- [Base de 27/10/2026](docs/VALIDACAO.md) e [reprodução de 04/11/2026](docs/historico/VALIDACAO_MAQ_2026-11-04.md).
+- [Validação da versão com o kit](docs/historico/VALIDACAO_KIT.md), incluindo alcance dos testes e pendências físicas.
+- [Validação da porta com servomotor, 18/11/2026](docs/historico/VALIDACAO_PORTA_2026-11-18.md).
+- [Validação da IHM, 25/11/2026](docs/historico/VALIDACAO_IHM_2026-11-25.md).
+- [Validação das velocidades e do ventilador, 02/12/2026](docs/historico/VALIDACAO_VELOCIDADE_VENTILADOR_2026-12-02.md).
+- [Troca da ponte para a L298N, 08/12/2026](docs/historico/VALIDACAO_L298N_2026-12-08.md).
+- [Indicador de andar com servomotor, 08/12/2026](docs/historico/VALIDACAO_INDICADOR_2026-12-08.md).
 
 [← Retroceder](implementacao.md) · [Sumário](README.md) · [Voltar à capa →](README.md)

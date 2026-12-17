@@ -1,6 +1,6 @@
 # Validação do indicador de andar com servomotor · 08/12/2026
 
-Registro histórico. A revisão de 10/12/2026 integra o servo por baixo da tampa e amplia a escala para 162° nominais, com pulsos de 600/1200/1800/2400 µs em PA6. O modelo atual e a montagem estão no [guia mecânico](../impressao3d/README.md); os valores e peças abaixo descrevem a versão anterior.
+Registro histórico. A revisão de 10/12/2026 integra o servo por baixo da tampa e amplia a escala para 162° nominais, com pulsos de 600/1200/1800/2400 µs em PA6. O modelo atual e a montagem estão no [guia mecânico](../../impressao3d/README.md); os valores e peças abaixo descrevem a versão anterior.
 
 ## O que mudou
 
@@ -24,4 +24,4 @@ Registro histórico. A revisão de 10/12/2026 integra o servo por baixo da tampa
 
 ## Não verificado
 
-Nada foi medido em placa. Falta conferir o sentido de giro do SG90 real, o ângulo de cada pulso contra as marcas do mostrador e a folga do ponteiro sobre o corpo do servo. O roteiro é o TC08 em [testes](../testes.md).
+Nada foi medido em placa. Falta conferir o sentido de giro do SG90 real, o ângulo de cada pulso contra as marcas do mostrador e a folga do ponteiro sobre o corpo do servo. O roteiro é o TC08 em [testes](../../testes.md).

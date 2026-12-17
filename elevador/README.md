@@ -42,21 +42,25 @@ indefinido. Não usar `-DNDEBUG`, pois os testes empregam `assert`.
 - [Componentes, pinagem provisória e decisões pendentes](docs/HARDWARE.md).
 - [Montagem, calibração e roteiro de bancada](docs/BANCADA.md).
 - [Evidências e limites da validação](docs/VALIDACAO.md).
-- [Validação da porta com servomotor, 18/11/2026](docs/VALIDACAO_PORTA_2026-11-18.md).
 - [Peças para impressão 3D: torre, cabine e IHM numa base única](impressao3d/README.md) e [manual de montagem](impressao3d/MANUAL_MONTAGEM.md).
 - [Versões anteriores de 3D e hardware](arquivo/versoes/README.md).
-- [Revisão do projeto e próximos passos, 25/11/2026](docs/REVISAO_PROJETO_2026-11-25.md).
-- [Validação da IHM, 25/11/2026](docs/VALIDACAO_IHM_2026-11-25.md).
+- [Tela do LCD 16×2 e códigos de falha](docs/TELA_LCD.md).
+- [Firmware pronto: bancada](firmware/kit-bancada/README.md) e [operação](firmware/kit-operacao/README.md); [compilar e gravar em outro computador](firmware/COMPILAR_E_GRAVAR.md).
+- [Histórico de validações e revisões datadas](docs/historico/README.md).
 
 ## Organização
 
 ```text
-include/              Contratos e parâmetros provisórios
+include/              Contratos e parâmetros
 src/                  FSM, entradas, motor e formatação LCD, sem HAL
 tests/                Testes determinísticos no computador
-ports/stm32f411/       Tarefas FreeRTOS, USB, port inativo e perfil de kit
+ports/stm32f411/      Tarefas FreeRTOS, USB e perfil do kit (L298N, LCD, servos)
 scripts/              Compilação ARM reproduzível
-docs/                 Relatório, montagem, decisões e evidências
+firmware/             HEX prontos (bancada e operação) e guia de gravação
+impressao3d/          Modelos OpenSCAD, STLs, imagens e manual de montagem
+docs/                 Relatório, montagem, decisões e evidências atuais
+docs/historico/       Validações e revisões datadas
+arquivo/              Versões anteriores das peças e publicação de MIC2 (dependência do build)
 ```
 
 ## Operação prevista

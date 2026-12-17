@@ -1,6 +1,6 @@
 # Retomada MAQ · 04/11/2026
 
-A etapa 1 reproduziu os resultados de [27/10/2026](VALIDACAO.md). Os mesmos 24 grupos passaram nas duas execuções. A compilação ARM ligou 51 objetos e repetiu os tamanhos das três seções. O trabalho foi feito na raiz de `MAQ/elevador`, com o código ativo e sem gravar a placa.
+A etapa 1 reproduziu os resultados de [27/10/2026](../VALIDACAO.md). Os mesmos 24 grupos passaram nas duas execuções. A compilação ARM ligou 51 objetos e repetiu os tamanhos das três seções. O trabalho foi feito na raiz de `MAQ/elevador`, com o código ativo e sem gravar a placa.
 
 ## Testes no computador
 
@@ -13,13 +13,13 @@ make sanitize
 
 O primeiro comando forçou a recompilação em C11, com as asserções habilitadas e `-Wall -Wextra -Werror -pedantic`. As duas execuções terminaram com `24 test groups passed` e código de saída zero. AddressSanitizer e UndefinedBehaviorSanitizer não emitiram diagnósticos.
 
-Conferência de [testes](../tests/test_elevator.c), [estados](../src/elevator.c) e [motor](../src/motor.c):
+Conferência de [testes](../../tests/test_elevator.c), [estados](../../src/elevator.c) e [motor](../../src/motor.c):
 
 - A partida exige referência. Os testes cobrem a busca do térreo, o início já sobre seu sensor e a viagem térreo → 2º → térreo com passagem pelo 1º andar.
 - Parada e limites têm prioridade sobre pedidos. Há casos para referência vencida (15 s), viagem vencida (20 s), sensores simultâneos, andar pulado e sensor de partida preso (2 s).
 - A falha zera a saída e invalida a referência. Com a causa removida, uma nova pressão longa reconhece a falha. Outra pressão longa solicita referência. Uma pressão iniciada antes da falha é descartada.
 - Na reversão, o PWM cai a zero no sentido original. O teste verifica os 300 ms de espera em zero antes do primeiro comando no sentido oposto.
-- A tarefa FreeRTOS [Control](../ports/stm32f411/elevator_rtos.c) é a única que chama `board_motor_write`. O [port compilado](../ports/stm32f411/board_unconfigured.c) descarta a escrita e devolve amostras com `valid=false`, condição de falha de entrada. Inicialização e panic têm funções separadas para inibir a saída.
+- A tarefa FreeRTOS [Control](../../ports/stm32f411/elevator_rtos.c) é a única que chama `board_motor_write`. O [port compilado](../../ports/stm32f411/board_unconfigured.c) descarta a escrita e devolve amostras com `valid=false`, condição de falha de entrada. Inicialização e panic têm funções separadas para inibir a saída.
 
 ## Compilação ARM
 

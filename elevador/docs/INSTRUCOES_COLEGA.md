@@ -176,6 +176,6 @@ O resultado atualizado fica em `build/f411/kit-bancada/elevador-kit-bancada.hex`
 Get-FileHash build/f411/kit-bancada/elevador-kit-bancada.hex -Algorithm SHA256
 ```
 
-Os testes de lógica podem ser executados em Linux/WSL com GCC e Make, na pasta `elevador`, usando `make -B test` e `make sanitize`. Os resultados da publicação estão no [registro de validação](VALIDACAO_PUBLICACAO_2026-11-06.md).
+Os testes de lógica podem ser executados em Linux/WSL com GCC e Make, na pasta `elevador`, usando `make -B test` e `make sanitize`. Os resultados da publicação estão no [registro de validação](historico/VALIDACAO_PUBLICACAO_2026-11-06.md).
 
 [Voltar ao guia de bancada](KIT_BANCADA.md) · [Sumário do projeto](../README.md)

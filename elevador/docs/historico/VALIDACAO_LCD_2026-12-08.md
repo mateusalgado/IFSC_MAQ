@@ -2,7 +2,7 @@
 
 ## O que mudou
 
-- **Tela com símbolos.** A linha de cima ficou fixa: `[andar] seta+destino  P porta  V barras`. A de baixo usa siglas curtas (`PRONTO`, `FECHANDO PORTA`, `OCUPADO`). Legenda completa em [TELA_LCD](TELA_LCD.md).
+- **Tela com símbolos.** A linha de cima ficou fixa: `[andar] seta+destino  P porta  V barras`. A de baixo usa siglas curtas (`PRONTO`, `FECHANDO PORTA`, `OCUPADO`). Legenda completa em [TELA_LCD](../TELA_LCD.md).
 - **Falhas com código.** `E1` a `E9`, com `SEGURE 1s=RESET` na segunda linha. O nome longo continua no USB.
 - **Caracteres próprios.** O driver do LCD grava seis símbolos na CGRAM ao iniciar: ↑, ↓, porta fechada, porta aberta, ↕ e ↔.
 - **“Pedido recusado” mais raro.** Durante referência, fechamento, viagem e chegada, só botões (clique, pressão longa, botões T/1/2) geram o aviso `OCUPADO`. Mover o joystick é ignorado. Antes, um eixo com ruído ou solto podia manter o aviso na tela o tempo todo, escondendo o estado.
@@ -22,4 +22,4 @@
 
 ## Não verificado
 
-Nada foi visto num LCD real, nem a busca de endereço num barramento I²C real. Falta conferir se os seis símbolos aparecem corretos no módulo usado (alguns módulos chineses têm a ROM A02, onde 0x7E e 0xFF são outros caracteres) e se o contraste deixa os símbolos legíveis. Também falta medir em PA8 se cada passo de 1% aparece no PWM. Os roteiros são o TC09 e o TC10 em [testes](../testes.md).
+Nada foi visto num LCD real, nem a busca de endereço num barramento I²C real. Falta conferir se os seis símbolos aparecem corretos no módulo usado (alguns módulos chineses têm a ROM A02, onde 0x7E e 0xFF são outros caracteres) e se o contraste deixa os símbolos legíveis. Também falta medir em PA8 se cada passo de 1% aparece no PWM. Os roteiros são o TC09 e o TC10 em [testes](../../testes.md).

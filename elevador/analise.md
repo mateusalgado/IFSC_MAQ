@@ -20,6 +20,6 @@ O operador tem uma cabine guiada, três paradas e um único comando de destino. 
 - **RF04 · Observar.** Exibir estado e destino no LCD e fornecer diagnóstico USB para identificar entrada, sensor e comando durante o teste.
 - **RF05 · Investigar o acionamento.** Com carga conhecida, comparar subida e descida no mesmo trecho. Registrar corrente, tempo e ultrapassagem em cada repetição. Na bancada inicial esses valores físicos ficam pendentes.
 
-O levantamento distingue massa medida, geometria do desenho e especificação elétrica do fabricante. Essas três fontes sustentam a escolha do conjunto que moverá a cabine. [Ficha de levantamento](docs/FICHA_LEVANTAMENTO_ETAPA_2.md) · [Plano de MAQ](docs/PLANO_DE_RETOMADA_MAQ.md)
+O levantamento distingue massa medida, geometria do desenho e especificação elétrica do fabricante. Essas três fontes sustentam a escolha do conjunto que moverá a cabine. [Ficha de levantamento](docs/FICHA_LEVANTAMENTO_ETAPA_2.md) · [Plano de MAQ](docs/historico/PLANO_DE_RETOMADA_MAQ.md)
 
 [← Retroceder](README.md) · [Sumário](README.md) · [Avançar →](projeto.md)

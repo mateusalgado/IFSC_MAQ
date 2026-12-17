@@ -26,7 +26,7 @@ Os arquivos preparados para o Git foram exportados para uma pasta temporária is
 1d836c23812a5383a479c9dedb3c302366683b8a5619bc2748268bebac13f651
 ```
 
-O HEX publicado fica em [firmware/kit-bancada](../firmware/kit-bancada/README.md). O [roteiro do colega](INSTRUCOES_COLEGA.md) descreve download, montagem, gravação, verificação e percurso manual.
+O HEX publicado fica em [firmware/kit-bancada](../../firmware/kit-bancada/README.md). O [roteiro do colega](../INSTRUCOES_COLEGA.md) descreve download, montagem, gravação, verificação e percurso manual.
 
 ## Ensaio físico pendente
 

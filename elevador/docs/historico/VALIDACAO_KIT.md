@@ -4,11 +4,11 @@
 
 Ubuntu/WSL, GCC 15.2.0. Na raiz de `MAQ/elevador`, `make -B test` e `make sanitize` terminaram com saída zero. Passaram os mesmos 24 grupos da [base de retomada](VALIDACAO_MAQ_2026-11-04.md) e o novo executável de testes do kit. AddressSanitizer e UndefinedBehaviorSanitizer não emitiram diagnósticos.
 
-O teste do kit verificou as máscaras dos três sensores, os três contatos NF, botão e validade da amostra do ADC. Para o comando de bancada, percorreu cinco valores de sentido (incluindo inválidos), PWM de 0 a 1000 e as três razões de parada. Em cada combinação conferiu a máscara de escrita dos pinos, o valor de comparação do timer e a inibição de STBY. As verificações usam a função de conversão chamada pelo port real. [Teste](../tests/test_kit.c) · [Conversão de sinais](../ports/stm32f411/kit/kit_signals.c)
+O teste do kit verificou as máscaras dos três sensores, os três contatos NF, botão e validade da amostra do ADC. Para o comando de bancada, percorreu cinco valores de sentido (incluindo inválidos), PWM de 0 a 1000 e as três razões de parada. Em cada combinação conferiu a máscara de escrita dos pinos, o valor de comparação do timer e a inibição de STBY. As verificações usam a função de conversão chamada pelo port real. [Teste](../../tests/test_kit.c) · [Conversão de sinais](../../ports/stm32f411/kit/kit_signals.c)
 
 ## Compilação ARM
 
-Python 3.12.14, GNU Tools for STM32 14.3.rel1. O [guia de integração](INTEGRACAO.md) contém o comando PowerShell e a seleção dos perfis. O script recompilou e ligou separadamente:
+Python 3.12.14, GNU Tools for STM32 14.3.rel1. O [guia de integração](../INTEGRACAO.md) contém o comando PowerShell e a seleção dos perfis. O script recompilou e ligou separadamente:
 
 | Perfil | Objetos ligados | text (bytes) | data (bytes) | bss (bytes) |
 |---|---:|---:|---:|---:|
@@ -21,4 +21,4 @@ ELF de bancada: `build/f411/kit-bancada/elevador-kit-bancada.elf`. SHA-256 local
 
 O construtor recusou `--profile kit-operacao` sem ficha de hardware e rejeitou uma ficha de teste cujo comando de viagem excedia o teto (saída 2 em ambos). Em uma cópia temporária das fontes, com ficha sintética exclusiva de teste, o perfil de potência compilou e ligou 53 objetos (`text=26420`, `data=332`, `bss=20416` bytes). A cópia, a ficha e o ELF de potência foram descartados ao fim da verificação.
 
-Não houve gravação, energização nem ensaio físico. O primeiro registro de LCD, USB, polaridades, watchdog e sinais reais deve ser feito na [bancada](KIT_BANCADA.md).
+Não houve gravação, energização nem ensaio físico. O primeiro registro de LCD, USB, polaridades, watchdog e sinais reais deve ser feito na [bancada](../KIT_BANCADA.md).
